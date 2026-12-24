@@ -1,0 +1,17 @@
+{
+  "name": "Letroca",
+  "short_name": "Letroca",
+  "description": "Forme todas as palavras com as letras embaralhadas.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ff6f59",
+  "theme_color": "#ff6f59",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
