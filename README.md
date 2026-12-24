@@ -35,7 +35,7 @@ O progresso fica guardado no navegador. Para levar a outro aparelho, copie o có
 
 ## Para mexer no código
 
-HTML, CSS e JavaScript, sem etapa de build. Baixe e abra o `index.html`, ou sirva a pasta com `npx serve`.
+HTML, CSS e JavaScript, sem etapa de build. Baixe e abra o `index.html`, ou sirva a pasta com `npx serve`. No Visual Studio 2026, abra `Letroca.slnx` e tecle F5 (precisa do .NET 11; ele só serve a pasta, o jogo não usa .NET).
 
 | Pasta | O que guarda |
 | --- | --- |

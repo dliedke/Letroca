@@ -1,0 +1,39 @@
+# Letroca
+
+Jogo de formar palavras em português do Brasil, com o papagaio Lero. HTML, CSS e JavaScript puros: sem framework, sem npm e sem etapa de build. As regras do jogo para quem joga estão no `README.md`.
+
+## Fluxo de trabalho
+
+- Trabalhe sempre direto no `main`, sem feature branch nem pull request.
+- **Push no `main` publica o jogo**: o GitHub Pages serve a raiz do `main` em https://dliedke.github.io/Letroca/. Rode os testes antes.
+- Ao publicar mudança em arquivo do jogo, aumente o número de `CACHE` no `sw.js`. Arquivo novo do jogo também entra na lista `ARQUIVOS`, senão falta no modo offline.
+- Textos, comentários, nomes no código e mensagens de commit são em português.
+
+## Comandos
+
+- Testes: `node --test testes/*.test.js`
+- Rodar: abra `Letroca.slnx` no Visual Studio 2026 e tecle F5, ou `dotnet run`. Sobe em http://localhost:5080.
+
+`Letroca.csproj`, `Program.cs` e `Properties/` são só um servidor de arquivos para desenvolver (.NET 11). Nada do jogo depende deles.
+
+## Arquitetura
+
+Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pendura o que exporta em `globalThis.Letroca` (`L` no código). A ordem das tags `<script>` no `index.html` é a ordem de dependência:
+
+`vendor/` → `dados/palavras.js` → `dados/fases.js` → `nucleo` → `conteudo` → `estado` → `som` → `arte` → `interface` → `telas` → `jogo` → `app`
+
+- `nucleo`, `conteudo` e `estado` não tocam no DOM, porque os testes os carregam no Node. Mantenha assim.
+- `app.js` cuida das rotas pelo `#` da URL; `L.telas[rota]` desenha cada tela.
+- `jogo.js` tem a partida dos quatro modos: `jornada`, `diario`, `relogio` e `treino`.
+
+## Cuidados
+
+- **Palavras**: por dentro circulam sem acento e em minúsculas (`L.normalizar`). Para mostrar ou falar, use `L.escrever(n)`.
+- **Dicionário** (`dados/palavras.js`): uma linha por tamanho, de 3 a 8 letras, em ordem alfabética e sem repetição entre `alvos` e `bonus`. `alvos` são exigidas no quadro; `bonus` só dão prêmio.
+- **Progresso salvo** (`localStorage`, chave `letroca:v1`): não quebre o de quem já joga. Campo novo entra em `novo()` e também em `completar()`, que refaz cada campo no tipo certo.
+- **Segurança**: as telas montam HTML com texto, e o progresso pode vir de um código colado por outra pessoa. Valide em `completar()` e use `L.esc()` em texto livre, como o nome.
+- **Sorteios do dia e da semana** usam `L.sorteador(semente)` para saírem iguais para todo mundo. Não troque por `Math.random`.
+- **Som**: só efeitos gerados na hora com Tone.js, sem música e sem arquivos de áudio. Prefira sons suaves, inclusive no erro.
+- **Fala**: enquanto o Lero fala uma palavra, nenhum efeito toca. Por isso `L.falar()` vem antes de qualquer `L.som.tocar()` do mesmo lance.
+- **Animação**: respeite `L.calmo()` (ajuste "Menos animação" e preferência do sistema).
+- `vendor/` são bibliotecas de terceiros: não edite.

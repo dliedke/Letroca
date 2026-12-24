@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Só para desenvolver no Visual Studio: F5 serve esta pasta em localhost. O jogo publicado não usa nada de .NET. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+</Project>
