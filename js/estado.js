@@ -14,7 +14,7 @@
     missoes: { dia: '', prog: [0, 0, 0], pegas: [0, 0, 0], bau: 0, semana: '', progS: [0, 0], pegasS: [0, 0] },
     medalhas: {},   // id: quantos graus já ganhou
     loja: { pecas: ['marfim'], acessorios: ['nada'], peca: 'marfim', acessorio: 'nada' },
-    ajustes: { musica: 0.6, sons: 0.8, vibrar: true, fala: false, calmo: false },
+    ajustes: { sons: 0.8, vibrar: true, fala: false, calmo: false },
     tutorial: false,
     ultima: null,   // última partida aberta, para voltar a ela depois de recarregar
   });

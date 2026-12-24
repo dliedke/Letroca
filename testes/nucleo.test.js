@@ -176,7 +176,7 @@ test('progresso adulterado não carrega HTML para as telas', () => {
   const mau = '"><img src=x onerror=alert(1)>';
   const p = { e: mau, a: [mau, 'por'], b: [mau], r: mau, d: { [mau]: [0], por: [mau, 1] }, p: mau, palavra: mau, tempo: mau };
   zerar();
-  const c = 'LETROCA1.' + btoa(JSON.stringify({ v: 1, xp: 5, sementes: mau, fases: { 'praia-0': p, [mau]: p }, diarios: { [mau]: p }, andamento: { relogio: p, treino: { ...p, palavra: 'praia' } }, recordes: { relogio: mau }, stats: { palavras: mau }, sequencia: { dias: mau, ultimo: mau }, missoes: { dia: mau, prog: [mau], semana: mau }, medalhas: { [mau]: 1, palavras: mau }, loja: { pecas: [mau], peca: mau, acessorio: mau }, ajustes: { musica: mau }, ultima: { modo: 'jornada', mundo: mau, fase: mau } }));
+  const c = 'LETROCA1.' + btoa(JSON.stringify({ v: 1, xp: 5, sementes: mau, fases: { 'praia-0': p, [mau]: p }, diarios: { [mau]: p }, andamento: { relogio: p, treino: { ...p, palavra: 'praia' } }, recordes: { relogio: mau }, stats: { palavras: mau }, sequencia: { dias: mau, ultimo: mau }, missoes: { dia: mau, prog: [mau], semana: mau }, medalhas: { [mau]: 1, palavras: mau }, loja: { pecas: [mau], peca: mau, acessorio: mau }, ajustes: { sons: mau, musica: 0.6 }, ultima: { modo: 'jornada', mundo: mau, fase: mau } }));
   assert.ok(E.importar(c));
   assert.ok(!JSON.stringify(E.s).includes('<'));
   assert.deepEqual(E.s.fases['praia-0'].a, ['por']);

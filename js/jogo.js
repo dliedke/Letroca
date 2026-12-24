@@ -55,9 +55,7 @@
   // ---------- Desenho ----------
   L.telas.jogo = (tela) => {
     if (!J) return L.ir('inicio', true);
-    const cenario = J.modo === 'jornada' ? J.mundo : J.modo === 'relogio' ? 'carnaval' : J.modo === 'diario' ? 'ladeira' : 'floresta';
-    L.fundo(cenario);
-    L.som.musica(J.modo === 'relogio' ? 'relogio' : cenario);
+    L.fundo(J.modo === 'jornada' ? J.mundo : J.modo === 'relogio' ? 'carnaval' : J.modo === 'diario' ? 'ladeira' : 'floresta');
     const titulo = J.modo === 'jornada' ? `${L.mundo(J.mundo).nome} ${J.fase + 1}` : J.modo === 'relogio' ? `Rodada ${J.g.rodada}` : NOMES[J.modo];
     const n = J.tab.letras.length, relogio = J.modo === 'relogio';
     tela.innerHTML = `<div class="jogo">
@@ -408,7 +406,7 @@
       if (J.modo === 'relogio') {
         J.g.tempo = Math.max(0, J.g.tempo - dt);
         const s = Math.ceil(J.g.tempo);
-        if (s !== segundo) { segundo = s; pintarTempo(); if (s <= 10 && s > 0) L.som.tocar('tique', s <= 3); L.som.apressar(s <= 20); }
+        if (s !== segundo) { segundo = s; pintarTempo(); if (s <= 10 && s > 0) L.som.tocar('tique', s <= 3); }
         if ((desdeSalvo += dt) > 5) { desdeSalvo = 0; E.salvar(); }
         if (J.g.tempo <= 0) return tempoAcabou();
       }
@@ -498,7 +496,6 @@
     const g = J.g, pontos = g.total + g.p, antes = E.s.recordes.relogio, recorde = pontos > antes && pontos > 0;
     J.fim = true;
     parar();
-    L.som.apressar(false);
     L.som.tocar('fim');
     L.humor($('#tela'), 'nega');
     E.s.recordes.relogio = Math.max(antes, pontos);
@@ -563,7 +560,7 @@
     }
   });
 
-  L.sairDoJogo = () => { parar(); L.som.apressar(false); E.salvar(); };
+  L.sairDoJogo = () => { parar(); E.salvar(); };
   L.temPartida = () => !!J;
   L.religar = ligar;
   L._jogo = () => J; // para os testes
