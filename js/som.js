@@ -1,10 +1,11 @@
-// Sons e música, tudo sintetizado na hora com Tone.js: nenhum arquivo de áudio.
-// Violão, marimba e sino são amostras calculadas uma vez; a banda toca padrões em semicolcheias.
+// Efeitos sonoros sintetizados na hora com Tone.js: nenhum arquivo de áudio.
+// Corda, marimba e sino são amostras calculadas uma vez, quando o som é liberado.
 (function () {
   const L = Letroca;
   const T = globalThis.Tone;
   let pronto = false, iniciando = null;
-  let I = {}, G = {}, passo = 0, faixa = null, faixaId = null, laco = null, pressa = false;
+  let sons = null;
+  const I = {};
 
   // ---------- Amostras ----------
   const amostra = (dur, f) => {
@@ -32,130 +33,16 @@
   const sino = (f) => parciais(f, 2, [[1, 0.42, 2.6], [2, 0.2, 3.6], [3.01, 0.12, 5], [5.4, 0.06, 9]]);
 
   const montar = () => {
-    G.mestre = new T.Limiter(-1.5).toDestination();
-    G.musica = new T.Gain(0).connect(G.mestre);
-    G.sons = new T.Gain(1).connect(G.mestre);
-    G.sala = new T.Reverb({ decay: 1.9, wet: 1 });
-    G.sala.connect(G.musica);
-    const eco = new T.Gain(0.22).connect(G.sala);
-    const ligar = (inst, vol) => { const g = new T.Gain(vol).connect(G.musica); inst.connect(g); g.connect(eco); return inst; };
-    const seco = (inst, vol) => inst.connect(new T.Gain(vol).connect(G.musica));
-
+    sons = new T.Gain(1).connect(new T.Limiter(-1.5).toDestination());
     const urls = (f, notas) => Object.fromEntries(notas.map((n) => [n, f(T.Frequency(n).toFrequency())]));
     const samples = { corda: urls(corda, ['A2', 'E3', 'A3', 'E4', 'A4']), marimba: urls(marimba, ['C4', 'C5', 'C6']), sino: urls(sino, ['C4', 'C5', 'C6']) };
-    I.violao = ligar(new T.Sampler({ urls: samples.corda, release: 0.25 }), 0.62);
-    I.marimba = ligar(new T.Sampler({ urls: samples.marimba }), 0.5);
-    I.flauta = ligar(new T.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.05, decay: 0.2, sustain: 0.6, release: 0.25 } }), 0.2);
-    const filtro = new T.Filter(1700, 'lowpass');
-    I.sanfona = new T.PolySynth(T.Synth, { oscillator: { type: 'fatsawtooth', count: 2, spread: 16 }, envelope: { attack: 0.03, decay: 0.1, sustain: 0.7, release: 0.08 } }).connect(filtro);
-    ligar(filtro, 0.1);
-    I.baixo = seco(new T.Synth({ oscillator: { type: 'triangle' }, envelope: { attack: 0.01, decay: 0.35, sustain: 0.35, release: 0.12 } }), 0.42);
-    I.bumbo = seco(new T.MembraneSynth({ pitchDecay: 0.03, octaves: 3, envelope: { attack: 0.002, decay: 0.32, sustain: 0, release: 0.1 } }), 0.5);
-    I.aro = ligar(new T.MembraneSynth({ pitchDecay: 0.004, octaves: 2, envelope: { attack: 0.001, decay: 0.045, sustain: 0, release: 0.02 } }), 0.2);
-    const agudos = new T.Filter(6500, 'highpass');
-    I.chocalho = new T.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.012, decay: 0.05, sustain: 0 } }).connect(agudos);
-    seco(agudos, 0.16);
-    I.triangulo = ligar(new T.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.001, decay: 0.07, sustain: 0, release: 0.05 } }), 0.06);
-
-    // Efeitos usam as mesmas amostras, direto no canal de sons.
-    I.fxMarimba = new T.Sampler({ urls: samples.marimba, volume: -3 }).connect(G.sons);
-    I.fxSino = new T.Sampler({ urls: samples.sino, volume: -5 }).connect(G.sons);
-    I.fxCorda = new T.Sampler({ urls: samples.corda, volume: -2 }).connect(G.sons);
-    I.fxSopro = new T.NoiseSynth({ volume: -20, noise: { type: 'pink' }, envelope: { attack: 0.05, decay: 0.18, sustain: 0 } }).connect(G.sons);
+    I.fxMarimba = new T.Sampler({ urls: samples.marimba, volume: -3 }).connect(sons);
+    I.fxSino = new T.Sampler({ urls: samples.sino, volume: -5 }).connect(sons);
+    I.fxCorda = new T.Sampler({ urls: samples.corda, volume: -2 }).connect(sons);
+    I.fxSopro = new T.NoiseSynth({ volume: -20, noise: { type: 'pink' }, envelope: { attack: 0.05, decay: 0.18, sustain: 0 } }).connect(sons);
     I.fxVoz = new T.Synth({ volume: -2, oscillator: { type: 'fatsawtooth', count: 2, spread: 35 }, envelope: { attack: 0.012, decay: 0.09, sustain: 0.35, release: 0.05 } });
-    I.fxVoz.chain(new T.Filter(2100, 'bandpass', { Q: 1.4 }), G.sons);
+    I.fxVoz.chain(new T.Filter(2100, 'bandpass', { Q: 1.4 }), sons);
   };
-
-  // ---------- Harmonia ----------
-  const ACORDE = {
-    M69: [4, 9, 14, 19], M9: [4, 7, 11, 14], m9: [3, 7, 10, 14], m6: [3, 7, 9, 12], 7: [4, 10, 12, 16], 13: [4, 10, 14, 21], '7b9': [4, 10, 13, 16], dim: [3, 6, 9, 12],
-  };
-  const ESCALA = { maior: [0, 2, 4, 5, 7, 9, 11], nordeste: [0, 2, 4, 6, 7, 9, 10], penta: [0, 2, 4, 7, 9] };
-  const ESTILOS = {
-    bossa: {
-      escala: 'maior', solo: 'flauta',
-      acordes: [[0, 'M69'], [0, 'M69'], [9, '7b9'], [9, '7b9'], [2, 'm9'], [7, '13'], [4, 'm9'], [9, '7b9'], [2, 'm9'], [5, 'm6'], [4, 'm9'], [3, 'dim'], [2, 'm9'], [7, '13'], [0, 'M69'], [7, '7b9']],
-      toca: { violao: 'x.....x.....x.......x.....x.....', baixo: 'r.....f.f.....r.r.....f.f.....r.', aro: 'x.....x.....x.......x.....x.....', chocalho: 'x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.' },
-      frases: ['..x...x.x.....x.x...............', 'x...x...x.....x.....x...........', '....x.x.x...x...x.......x.......'],
-    },
-    samba: {
-      escala: 'maior', solo: 'marimba',
-      acordes: [[0, 'M69'], [9, '7b9'], [2, 'm9'], [7, '13'], [0, 'M69'], [0, '7'], [5, 'M69'], [5, 'm6'], [4, 'm9'], [9, '7b9'], [2, 'm9'], [7, '13'], [0, 'M69'], [9, '7b9'], [2, 'm9'], [7, '13']],
-      toca: { violao: 'x..x..x...x..x..x..x..x...x..x..', baixo: 'r.......f.....r.r.......f.....r.', bumbo: '........x...............x.....o.', aro: 'x.x.xx.x.x.xx.x.x.x.xx.x.x.xx.x.', chocalho: 'xooxxooxxooxxooxxooxxooxxooxxoox' },
-      frases: ['x..x..x...x...x.x...............', '..x.x..x..x..x..x.......x.......', 'x.x...x..x..x...x...x...........'],
-    },
-    baiao: {
-      escala: 'nordeste', solo: 'sanfona',
-      acordes: [[0, '7'], [0, '7'], [5, '7'], [0, '7'], [0, '7'], [10, 'M69'], [5, '7'], [0, '7'], [5, '7'], [5, '7'], [0, '7'], [0, '7'], [7, 'm9'], [5, '7'], [0, '7'], [0, '7']],
-      toca: { violao: '..x...x...x...x...x...x...x...x.', baixo: 'r..r....r..f....r..r....r..f....', bumbo: 'x..x....x..x....x..x....x..x....', aro: '....x.......x.......x.......x...', triangulo: 'o.x.o.x.o.x.o.x.o.x.o.x.o.x.o.x.' },
-      frases: ['x.x.xx.xx.x.x...x...............', 'x..x..x.x.x.x...x.x.x...........', '..x.x.x.xx.xx...x.......x.......'],
-    },
-    mata: {
-      escala: 'penta', solo: 'flauta',
-      acordes: [[0, 'M9'], [0, 'M9'], [5, 'M9'], [5, 'M9'], [9, 'm9'], [9, 'm9'], [5, 'M9'], [7, '13'], [0, 'M9'], [0, 'M9'], [2, 'm9'], [2, 'm9'], [5, 'M9'], [5, 'm6'], [0, 'M9'], [0, 'M9']],
-      toca: { violao: 'x...............x.........x.....', baixo: 'r...........f...r...............', marimba: 'a..b..c...b..a..c..b..d...c..b..', chocalho: '....o.......x.......o.......x...' },
-      frases: ['x.......x...x...x...............', '....x...x.......x.....x.........', 'x...........x...x...............'],
-    },
-  };
-
-  // Compõe uma melodia que cabe nos acordes. A mesma semente dá sempre a mesma música.
-  const compor = (est, semente) => {
-    const rng = L.sorteador(semente), escala = ESCALA[est.escala], notas = {};
-    const grade = [];
-    for (let o = 0; o < 3; o++) for (const g of escala) grade.push(o * 12 + g);
-    let pos = Math.floor(grade.length / 2);
-    const forma = [0, 1, 0, 2];
-    const curvas = est.frases.map(() => Array.from({ length: 16 }, () => Math.floor(rng() * 5) - 2));
-    for (let dupla = 0; dupla < 4; dupla++) {
-      const f = forma[dupla], frase = est.frases[f], [raiz, tipo] = est.acordes[dupla * 2];
-      const doAcorde = new Set([0, ...ACORDE[tipo]].map((x) => (raiz + x) % 12));
-      [...frase].forEach((c, i) => {
-        if (c !== 'x') return;
-        pos = Math.max(3, Math.min(grade.length - 4, pos + curvas[f][i % 16]));
-        // Nota no tempo forte: escorrega até uma nota do acorde.
-        if (i % 8 === 0) for (let k = 0; k < 3; k++) { const q = pos + k; if (grade[q] !== undefined && doAcorde.has(grade[q] % 12)) { pos = q; break; } }
-        const resto = frase.slice(i + 1).search('x');
-        notas[dupla * 32 + i] = [grade[pos], Math.min(6, resto < 0 ? 6 : resto + 1)];
-      });
-    }
-    return notas;
-  };
-
-  const nota = (midi) => T.Frequency(midi, 'midi').toFrequency();
-  const DO = 48;
-
-  const tocarPasso = (t) => {
-    if (!faixa) return;
-    const { est, tom, melodia, calma } = faixa;
-    const compasso = Math.floor(passo / 16) % est.acordes.length, i = passo % 32;
-    const [raiz, tipo] = est.acordes[compasso];
-    const base = DO + tom + (raiz > 6 ? raiz - 12 : raiz), vozes = ACORDE[tipo].map((x) => base + x);
-    const p = est.toca, seg = T.Time('16n').toSeconds(), solta = () => 0.75 + Math.random() * 0.25;
-
-    if (p.violao?.[i] === 'x') vozes.forEach((m, k) => I.violao.triggerAttackRelease(nota(m), seg * 3, t + k * 0.008, solta() * 0.55));
-    const b = p.baixo?.[i];
-    if (b === 'r' || b === 'f') I.baixo.triggerAttackRelease(nota(base - 12 + (b === 'f' ? (tipo === 'dim' ? 6 : 7) - (raiz > 4 && raiz < 7 ? 12 : 0) : 0)), seg * 2.4, t, 0.8);
-    const m = p.marimba?.[i];
-    if (m && m !== '.') I.marimba.triggerAttackRelease(nota(vozes['abcd'.indexOf(m)] + 12), 0.5, t, solta() * 0.42);
-    if (p.bumbo?.[i] === 'x') I.bumbo.triggerAttackRelease(est === ESTILOS.samba ? 58 : 66, 0.2, t, 0.8);
-    else if (p.bumbo?.[i] === 'o') I.bumbo.triggerAttackRelease(74, 0.1, t, 0.35);
-    if (p.aro?.[i] === 'x') I.aro.triggerAttackRelease(est === ESTILOS.samba ? 620 : 410, 0.04, t, solta() * 0.6);
-    const c = p.chocalho?.[i];
-    if (c === 'x' || c === 'o') I.chocalho.triggerAttackRelease(0.04, t, c === 'x' ? 0.7 : 0.3);
-    const tr = p.triangulo?.[i];
-    if (tr === 'x' || tr === 'o') I.triangulo.triggerAttackRelease(5200, tr === 'x' ? 0.2 : 0.03, t, tr === 'x' ? 0.9 : 0.4);
-
-    // Oito compassos com melodia, oito só de banda, para não cansar.
-    const n = melodia[passo % 128];
-    if (n && Math.floor(passo / 128) % 2 === (calma ? 1 : 0)) {
-      const f = nota(DO + tom + n[0] + (est.solo === 'sanfona' ? 0 : 12));
-      if (est.solo === 'sanfona') I.sanfona.triggerAttackRelease(f, seg * n[1] * 0.85, t, 0.7);
-      else I[est.solo].triggerAttackRelease(f, seg * n[1] * 0.95, t, 0.6);
-    }
-    passo++;
-  };
-
-  const volumeMusica = () => L.estado.s.ajustes.musica ** 1.5 * 0.9;
 
   const S = (L.som = {
     get pronto() { return pronto; },
@@ -164,47 +51,13 @@
       if (!T || iniciando) return iniciando;
       iniciando = T.start().then(() => {
         montar();
-        laco = new T.Loop(tocarPasso, '16n').start(0);
         pronto = true;
         S.volumes();
-        const id = faixaId;
-        faixaId = null;
-        if (id) S.musica(id);
       }).catch(() => { iniciando = null; });
       return iniciando;
     },
     volumes() {
-      if (!pronto) return;
-      G.sons.gain.rampTo(L.estado.s.ajustes.sons ** 1.5, 0.05);
-      G.musica.gain.rampTo(faixa ? volumeMusica() : 0, 0.2);
-    },
-    // id: 'menu', 'relogio' ou o nome de um mundo; null para.
-    musica(id) {
-      if (id === faixaId) return;
-      faixaId = id;
-      if (!pronto) return;
-      const tr = T.getTransport();
-      G.musica.gain.cancelScheduledValues(T.now());
-      G.musica.gain.rampTo(0, 0.35);
-      clearTimeout(S._troca);
-      S._troca = setTimeout(() => {
-        tr.stop();
-        passo = 0;
-        pressa = false;
-        if (!id) { faixa = null; return; }
-        const m = id === 'menu' ? { estilo: 'bossa', tom: 0, bpm: 124 } : id === 'relogio' ? { estilo: 'samba', tom: 2, bpm: 104 } : L.mundo(id).musica;
-        const est = ESTILOS[m.estilo];
-        faixa = { est, tom: m.tom, melodia: compor(est, 'música ' + id), calma: id !== 'menu', bpm: m.bpm };
-        tr.bpm.value = m.bpm;
-        tr.start('+0.05');
-        G.musica.gain.rampTo(volumeMusica(), 0.6);
-      }, 380);
-    },
-    // Reta final do Contra o relógio: a banda acelera.
-    apressar(sim) {
-      if (!pronto || !faixa || pressa === sim) return;
-      pressa = sim;
-      T.getTransport().bpm.rampTo(faixa.bpm * (sim ? 1.22 : 1), 1.5);
+      if (pronto) sons.gain.rampTo(L.estado.s.ajustes.sons ** 1.5, 0.05);
     },
     dormir(sim) {
       if (!pronto) return;
@@ -215,9 +68,9 @@
       if (!pronto || !L.estado.s.ajustes.sons) return;
       try { EFEITOS[nome]?.(T.immediate() + 0.005, ...args); } catch { /* som nunca pode travar o jogo */ }
     },
-    _teste: { ESTILOS, compor },
   });
 
+  const nota = (midi) => T.Frequency(midi, 'midi').toFrequency();
   const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
   const toca = (inst, midi, t, v = 0.7, d = 0.4) => I[inst].triggerAttackRelease(nota(midi), d, t, v);
   const EFEITOS = {

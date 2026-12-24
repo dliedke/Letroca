@@ -12,7 +12,6 @@
     const p = E.proximaFase(), dia = L.diaDe(), hoje = E.s.diarios[dia], m = p && L.mundo(p.mundo);
     const mundoFundo = p ? p.mundo : 'espaco';
     L.fundo(mundoFundo);
-    L.som.musica('menu');
     const cont = Object.keys(E.s.fases).length;
     tela.innerHTML = `<div class="inicio">
 <h1 class="logo" aria-label="Letroca">${[...'letroca'].map((l) => `<span class="peca" aria-hidden="true">${l}</span>`).join('')}</h1>
@@ -54,7 +53,6 @@
   T.jornada = (tela) => {
     const p = E.proximaFase();
     L.fundo(p ? p.mundo : 'espaco');
-    L.som.musica('menu');
     tela.innerHTML = `<div class="pagina">${cabeca('Jornada', `${L.icone('estrela')} ${E.totalEstrelas()} de ${L.MUNDOS.length * L.FASES_POR_MUNDO * 3}`)}${L.MUNDOS.map((m) => `<section class="mundo" id="mundo-${m.id}">${L.cena(m.id)}
 <header><h2>${m.nome}</h2><span class="ficha">${L.icone('estrela')} ${E.estrelasDoMundo(m.id)} de 36</span></header>
 <div class="trilha">${L.jornada[m.id].map((w, i) => {
@@ -74,7 +72,6 @@
   };
 
   T.missoes = (tela) => {
-    L.som.musica('menu');
     const m = E.missoes(), feitas = m.dia.filter((x) => x.pega).length;
     const cartao = (x, i, tipo, premio) => `<li class="painel missao ${x.pega ? 'pega' : ''}"><h3>${x.texto}</h3><div><div class="barra" style="--p:${pct(x.prog, x.meta)};--cor:${x.pronta ? 'var(--folha)' : 'var(--coral)'}"><i></i></div></div>
 <footer>${x.pega ? '<b>Resgatada</b>' : L.premioHtml(premio)}${x.pega ? L.icone('enviar') : x.pronta ? `<button class="bt pequeno folha" data-pegar="${tipo}-${i}">Resgatar</button>` : `<b class="num">${L.fmt(x.prog)} de ${L.fmt(x.meta)}</b>`}</footer></li>`;
@@ -96,7 +93,6 @@
   };
 
   T.medalhas = (tela) => {
-    L.som.musica('menu');
     const ms = E.medalhas(), total = ms.reduce((t, m) => t + m.metas.length, 0), tem = ms.reduce((t, m) => t + m.grau, 0);
     tela.innerHTML = `<div class="pagina">${cabeca('Medalhas', `${tem} de ${total}`)}<ul class="medalhas">${ms.map((m) => {
       const grau = m.grau ? (m.secreta ? 'ouro' : L.GRAUS[m.grau - 1]) : null;
@@ -106,7 +102,6 @@
   };
 
   T.lojinha = (tela) => {
-    L.som.musica('menu');
     const s = E.s.loja;
     const item = (x, tipo, tem, usa, vitrine) => `<li class="painel item ${usa ? 'usando' : ''}"><div class="vitrine">${vitrine}</div><h3>${x.nome}</h3>${usa ? '<button class="bt pequeno claro" disabled>Em uso</button>' : tem ? `<button class="bt pequeno mar" data-item="${tipo}:${x.id}">Usar</button>` : `<button class="bt pequeno sol" data-item="${tipo}:${x.id}" aria-label="Comprar ${x.nome} por ${x.preco} sementes" ${E.s.sementes < x.preco ? 'disabled' : ''}>${L.icone('semente')} ${x.preco}</button>`}</li>`;
     tela.innerHTML = `<div class="pagina">${cabeca('Lojinha', `${L.icone('semente')} ${L.fmt(E.s.sementes)} sementes`)}
@@ -132,7 +127,6 @@
   };
 
   T.perfil = (tela) => {
-    L.som.musica('menu');
     const { nivel, atual, meta } = E.nivel(), st = E.s.stats;
     const prox = L.TITULOS.find(([n]) => n > nivel);
     const nums = [['palavras achadas', st.palavras], ['letrocas', st.letrocas], ['palavras bônus', st.bonus], ['tabuleiros completos', st.perfeitas], ['maior combo', st.comboMax], ['dias seguidos', st.sequenciaMax], ['recorde no relógio', E.s.recordes.relogio], ['missões cumpridas', st.missoes]];
@@ -165,7 +159,6 @@
   L.abrirAjustes = (aoFechar) => {
     const a = E.s.ajustes;
     const caixa = L.janela(`<h2>Ajustes</h2>
-<label class="controle" for="aj-musica">Música<input type="range" id="aj-musica" min="0" max="1" step=".05" value="${a.musica}" style="--p:${a.musica * 100}%"></label>
 <label class="controle" for="aj-sons">Sons<input type="range" id="aj-sons" min="0" max="1" step=".05" value="${a.sons}" style="--p:${a.sons * 100}%"></label>
 <label class="controle" for="aj-fala"><span>Lero repete as palavras<small>Usa a voz do seu aparelho</small></span><input type="checkbox" id="aj-fala" ${a.fala ? 'checked' : ''}></label>
 <label class="controle" for="aj-vibrar">Vibrar<input type="checkbox" id="aj-vibrar" ${a.vibrar ? 'checked' : ''}></label>

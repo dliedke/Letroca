@@ -2,16 +2,15 @@
 (function () {
   const L = Letroca;
 
-  // musica: estilo, tom e andamento tocados por js/som.js
   L.MUNDOS = [
-    { id: 'praia', nome: 'Praia', fala: 'Pé na areia e letra na mão!', musica: { estilo: 'bossa', tom: 0, bpm: 118 } },
-    { id: 'floresta', nome: 'Floresta', fala: 'Minha casa! Cuidado com a onça.', musica: { estilo: 'mata', tom: -3, bpm: 96 } },
-    { id: 'sertao', nome: 'Sertão', fala: 'Oxente, que calor bom pra pensar.', musica: { estilo: 'baiao', tom: 2, bpm: 104 } },
-    { id: 'ladeira', nome: 'Ladeira', fala: 'Sobe devagar que tem café lá em cima.', musica: { estilo: 'bossa', tom: 5, bpm: 108 } },
-    { id: 'arraial', nome: 'Arraial', fala: 'Olha a cobra! É mentira!', musica: { estilo: 'baiao', tom: -2, bpm: 120 } },
-    { id: 'pantanal', nome: 'Pantanal', fala: 'Silêncio… tem jacaré ouvindo.', musica: { estilo: 'mata', tom: 4, bpm: 88 } },
-    { id: 'carnaval', nome: 'Carnaval', fala: 'Abre alas que lá vem letra!', musica: { estilo: 'samba', tom: 0, bpm: 100 } },
-    { id: 'espaco', nome: 'Espaço', fala: 'Papagaio em órbita. Câmbio!', musica: { estilo: 'mata', tom: 7, bpm: 80 } },
+    { id: 'praia', nome: 'Praia', fala: 'Pé na areia e letra na mão!' },
+    { id: 'floresta', nome: 'Floresta', fala: 'Minha casa! Cuidado com a onça.' },
+    { id: 'sertao', nome: 'Sertão', fala: 'Oxente, que calor bom pra pensar.' },
+    { id: 'ladeira', nome: 'Ladeira', fala: 'Sobe devagar que tem café lá em cima.' },
+    { id: 'arraial', nome: 'Arraial', fala: 'Olha a cobra! É mentira!' },
+    { id: 'pantanal', nome: 'Pantanal', fala: 'Silêncio… tem jacaré ouvindo.' },
+    { id: 'carnaval', nome: 'Carnaval', fala: 'Abre alas que lá vem letra!' },
+    { id: 'espaco', nome: 'Espaço', fala: 'Papagaio em órbita. Câmbio!' },
   ];
   L.FASES_POR_MUNDO = 12;
   L.mundo = (id) => L.MUNDOS.find((m) => m.id === id);
