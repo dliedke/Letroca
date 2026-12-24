@@ -54,7 +54,7 @@ Ao publicar uma mudança, aumente o número em `CACHE` no `sw.js`.
 
 ## Créditos
 
-- Ideia do jogo: **Carlyn Care**
+- Ideia do jogo: **Carlyn Kerr**
 - Bibliotecas: [GSAP](https://gsap.com) (animações), [Tone.js](https://tonejs.github.io) (música e sons), [canvas-confetti](https://github.com/catdad/canvas-confetti) (confete)
 - Fontes: [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) e [Figtree](https://fonts.google.com/specimen/Figtree)
 - Palavras: seleção feita a partir do [VERO](https://pt-br.libreoffice.org/), corretor ortográfico do LibreOffice (LGPLv3/MPL), do br.ispell do IME-USP (GPL) e das frequências do [wordfreq](https://github.com/rspeer/wordfreq) (CC BY-SA 4.0), com revisão manual
