@@ -1,1 +1,62 @@
 # Letroca
+
+Um monte de letras embaralhadas, um papagaio tagarela e uma missão: formar **todas** as palavras possíveis. O quadro mostra quantas palavras existem de cada tamanho e quantas ainda faltam.
+
+## [▶ Jogar agora](https://dliedke.github.io/Letroca/)
+
+Funciona no celular e no computador, direto no navegador. Dá para instalar na tela inicial e jogar sem internet.
+
+![Tela inicial do Letroca, com o papagaio Lero numa praia ao pôr do sol](capturas/inicio.jpg)
+
+| No computador | No celular |
+| --- | --- |
+| ![Partida no mundo Ladeira](capturas/jogo.jpg) | <img src="capturas/celular.jpg" width="230" alt="Partida no mundo Arraial, no celular"> |
+
+## O que tem
+
+- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema.
+- **Desafio do dia**: o mesmo quadro para todo mundo, com resultado para copiar e mandar aos amigos.
+- **Contra o relógio**: rodadas cada vez maiores, e cada palavra devolve segundos.
+- **Treino**: de 5 a 8 letras, sem pressa.
+- **Progresso**: XP e níveis, missões do dia e da semana, 18 medalhas (4 secretas), combos e dias seguidos.
+- **Lojinha**: troque sementes por peças novas e roupas para o Lero.
+- **Som**: música brasileira e efeitos gerados na hora, sem arquivos de áudio. O Lero também pode repetir as palavras em voz alta (ligue em Ajustes).
+
+## Como jogar
+
+Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kbd> embaralha, <kbd>Backspace</kbd> apaga.
+
+- Valem palavras de 3 letras ou mais. Acento e cedilha não contam: C vale Ç, A vale Ã.
+- 40% das palavras dão uma estrela e abrem a próxima fase, 70% dão duas, todas dão três.
+- Usar todas as letras é uma **letroca** e vale muito mais.
+- Palavra válida, mas rara, não é exigida no quadro: vira bônus.
+
+O progresso fica guardado no navegador. Para levar a outro aparelho, copie o código na tela de perfil (toque no seu nível).
+
+## Para mexer no código
+
+HTML, CSS e JavaScript, sem etapa de build. Baixe e abra o `index.html`, ou sirva a pasta com `npx serve`.
+
+| Pasta | O que guarda |
+| --- | --- |
+| `js/nucleo.js` | regras: tabuleiro, pontos, níveis, sorteios |
+| `js/conteudo.js` | mundos, missões, medalhas e lojinha |
+| `js/estado.js` | progresso salvo |
+| `js/jogo.js`, `js/telas.js`, `js/interface.js` | partida, telas e janelas |
+| `js/som.js`, `js/arte.js` | música, efeitos e desenhos |
+| `dados/` | dicionário e fases |
+
+Faltou uma palavra, ou sobrou alguma? Edite `dados/palavras.js`: `alvos` são as exigidas, `bonus` as que só dão prêmio. As contagens se ajustam sozinhas.
+
+Testes: `node --test testes/*.test.js`
+
+Ao publicar uma mudança, aumente o número em `CACHE` no `sw.js`.
+
+## Créditos
+
+- Ideia do jogo: **Carlyn Kerr**
+- Bibliotecas: [GSAP](https://gsap.com) (animações), [Tone.js](https://tonejs.github.io) (música e sons), [canvas-confetti](https://github.com/catdad/canvas-confetti) (confete)
+- Fontes: [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) e [Figtree](https://fonts.google.com/specimen/Figtree)
+- Palavras: seleção feita a partir do [VERO](https://pt-br.libreoffice.org/), corretor ortográfico do LibreOffice (LGPLv3/MPL), do br.ispell do IME-USP (GPL) e das frequências do [wordfreq](https://github.com/rspeer/wordfreq) (CC BY-SA 4.0), com revisão manual
+
+As licenças das bibliotecas e fontes estão em `vendor/LICENCAS.md`.
