@@ -14,7 +14,7 @@ Funciona no celular e no computador, direto no navegador. Dá para instalar na t
 
 ## O que tem
 
-- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema.
+- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema, e quase todas têm uma variação: letra misteriosa, corrida, palavras de ouro, pedido do Lero…
 - **Desafio do dia**: o mesmo quadro para todo mundo, com resultado para copiar e mandar aos amigos.
 - **Contra o relógio**: rodadas cada vez maiores, e cada palavra devolve segundos.
 - **Treino**: de 5 a 8 letras, sem pressa.
@@ -27,9 +27,11 @@ Funciona no celular e no computador, direto no navegador. Dá para instalar na t
 Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kbd> embaralha, <kbd>Backspace</kbd> apaga.
 
 - Valem palavras de 3 letras ou mais. Acento e cedilha não contam: C vale Ç, A vale Ã.
+- Verbo só vale no infinitivo: *cantar* vale, *cantou* não. Plural e feminino valem.
 - 40% das palavras dão uma estrela e abrem a próxima fase, 70% dão duas, todas dão três.
 - Usar todas as letras é uma **letroca** e vale muito mais.
 - Palavra válida, mas rara, não é exigida no quadro: vira bônus.
+- Travou? Gaste sementes: uma letra (5), três letras ao acaso (6) ou uma palavra inteira (15).
 
 O progresso fica guardado no navegador. Para levar a outro aparelho, copie o código na tela de perfil (toque no seu nível).
 
@@ -46,7 +48,7 @@ HTML, CSS e JavaScript, sem etapa de build. Baixe e abra o `index.html`, ou sirv
 | `js/som.js`, `js/arte.js` | efeitos sonoros e desenhos |
 | `dados/` | dicionário e fases |
 
-Faltou uma palavra, ou sobrou alguma? Edite `dados/palavras.js`: `alvos` são as exigidas, `bonus` as que só dão prêmio. As contagens se ajustam sozinhas.
+Faltou uma palavra, ou sobrou alguma? Edite `dados/palavras.js`: `alvos` são as exigidas, `bonus` as que só dão prêmio. As contagens se ajustam sozinhas. As fases e suas variações ficam em `dados/fases.js`.
 
 Testes: `node --test testes/*.test.js`
 
@@ -57,6 +59,6 @@ Ao publicar uma mudança, aumente o número em `CACHE` no `sw.js`.
 - Ideia do jogo: **Carlyn Kerr**
 - Bibliotecas: [GSAP](https://gsap.com) (animações), [Tone.js](https://tonejs.github.io) (efeitos sonoros), [canvas-confetti](https://github.com/catdad/canvas-confetti) (confete)
 - Fontes: [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) e [Figtree](https://fonts.google.com/specimen/Figtree)
-- Palavras: seleção feita a partir do [VERO](https://pt-br.libreoffice.org/), corretor ortográfico do LibreOffice (LGPLv3/MPL), do br.ispell do IME-USP (GPL) e das frequências do [wordfreq](https://github.com/rspeer/wordfreq) (CC BY-SA 4.0), com revisão manual
+- Palavras: seleção feita a partir do [VERO](https://pt-br.libreoffice.org/), corretor ortográfico do LibreOffice (LGPLv3/MPL), do br.ispell do IME-USP (GPL) e das frequências do [wordfreq](https://github.com/rspeer/wordfreq) (CC BY-SA 4.0), com revisão manual. As conjugações foram tiradas com a ajuda do [MorphoBr](https://github.com/LR-POR/MorphoBr) (Apache 2.0) e do dicionário português do [FreeLing](https://github.com/TALP-UPC/FreeLing)
 
 As licenças das bibliotecas e fontes estão em `vendor/LICENCAS.md`.

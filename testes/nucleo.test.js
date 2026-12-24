@@ -22,7 +22,13 @@ test('dicionário: linhas separadas por tamanho, sem repetição nem palavrão',
       vistos.add(n);
     }
   });
-  assert.ok(vistos.size > 30000);
+  assert.ok(vistos.size > 20000);
+});
+
+test('dicionário: verbo só no infinitivo', () => {
+  const tem = (p) => LETROCA_PALAVRAS.alvos.concat(LETROCA_PALAVRAS.bonus).some((l) => l.split(' ').includes(p));
+  for (const p of 'cantou cantam cantava fizeram comeu comem correu dormiu falei falou andas treina troque escolho recordo discordo faça está fazendo'.split(' ')) assert.ok(!tem(p), p);
+  for (const p of 'cantar fazer comer correr dormir falar ser ter ir canto casa cansado porto janela feliz sabiá'.split(' ').filter((p) => p.length > 2)) assert.ok(tem(p), p);
 });
 
 test('tabuleiro: só palavras possíveis, incluindo a palavra-chave', () => {
@@ -47,10 +53,58 @@ test('jornada: 8 mundos de 12 fases jogáveis, sem conjunto de letras repetido',
   assert.equal(chaves.size, 96);
 });
 
+test('desafios: um por fase, sempre igual, possível e sem repetir em seguida', () => {
+  let anterior = '';
+  const vistos = new Set();
+  for (const m of L.MUNDOS) {
+    assert.equal(LETROCA_FASES.desafios[m.id].split(' ').length, L.FASES_POR_MUNDO, m.id);
+    for (let i = 0; i < L.FASES_POR_MUNDO; i++) {
+      const { tab, desafio: d } = L.montarFase(m.id, i), onde = `${m.id} ${i + 1} ${d.tipo}`;
+      assert.ok(L.DESAFIOS[d.tipo], onde);
+      assert.notEqual(d.tipo, anterior, onde);
+      assert.deepEqual(L.montarFase(m.id, i).desafio.palavras, d.palavras, onde);
+      assert.ok(tab.palavras.length >= 6 && tab.conjunto.has(L.jornada[m.id][i]), onde);
+      if (d.tipo === 'grandes') assert.ok(tab.palavras.every((n) => n.length >= 4), onde);
+      if (d.tipo === 'ouro') assert.equal(new Set(d.palavras.filter((n) => tab.conjunto.has(n))).size, 3, onde);
+      if (d.tipo === 'misterio') { const com = tab.palavras.filter((n) => n.includes(d.letra)).length; assert.ok(com > 0, onde); }
+      if (d.tipo === 'pedido') assert.ok(d.meta >= 3, onde);
+      if (d.tipo === 'corrida' || d.tipo === 'embalo') assert.ok(d.meta >= 4 && d.meta <= tab.palavras.length, onde);
+      vistos.add(anterior = d.tipo);
+    }
+  }
+  assert.equal(vistos.size, Object.keys(L.DESAFIOS).length);
+});
+
+test('desafios com meta: contam só o que vale', () => {
+  const g = (a, t = 0) => ({ a, t });
+  assert.ok(L.cumpriuDesafio({ tipo: 'corrida', meta: 2 }, g(['por', 'pro'], 30), 1));
+  assert.ok(!L.cumpriuDesafio({ tipo: 'corrida', meta: 2 }, g(['por', 'pro'], L.TEMPO_CORRIDA), 1));
+  assert.ok(L.cumpriuDesafio({ tipo: 'embalo', meta: 4 }, g([]), 4) && !L.cumpriuDesafio({ tipo: 'embalo', meta: 4 }, g([]), 3));
+  assert.ok(L.cumpriuDesafio({ tipo: 'pedido', meta: 2, letra: 'p' }, g(['por', 'topo', 'pro']), 1));
+  assert.ok(!L.cumpriuDesafio({ tipo: 'pedido', meta: 2, letra: 'p' }, g(['por', 'topo']), 1));
+  assert.ok(!L.cumpriuDesafio({ tipo: 'classica' }, g(['por']), 9));
+});
+
+test('dica de três letras: espalha, não repete e nunca completa uma palavra', () => {
+  for (let v = 0; v < 200; v++) {
+    const d = {}, abertas = (n) => d[n] || [], faltam = ['por', 'opor', 'porto', 'potro'];
+    const primeira = L.sortearLetras(faltam, abertas, 3);
+    assert.equal(new Set(primeira.map(([n]) => n)).size, 3);
+    let saem = primeira, total = 0;
+    while (saem.length) {
+      for (const [n, i] of saem) { assert.ok(!abertas(n).includes(i) && i < n.length); (d[n] ||= []).push(i); total++; }
+      saem = L.sortearLetras(faltam, abertas, 3);
+    }
+    assert.equal(total, 2 + 3 + 4 + 4);
+  }
+  assert.equal(L.sortearLetras(['por'], () => [], 3).length, 2);
+  assert.deepEqual(L.sortearLetras([], () => [], 3), []);
+});
+
 test('sorteios: toda palavra-chave rende um tabuleiro de tamanho razoável', () => {
   for (const n of L.TAMANHOS_TREINO) for (const w of LETROCA_FASES.sorteio[n].split(' ')) {
     const t = L.montarTabuleiro(w);
-    assert.ok(w.length === n && t.conjunto.has(w) && t.palavras.length >= 5 && t.palavras.length <= 58, `${w}: ${t.palavras.length}`);
+    assert.ok(w.length === n && t.conjunto.has(w) && t.palavras.length >= 6 && t.palavras.length <= 58, `${w}: ${t.palavras.length}`);
   }
 });
 
@@ -187,8 +241,8 @@ test('progresso adulterado não carrega HTML para as telas', () => {
 
 test('salvar e reler não perde nada', () => {
   zerar();
-  E.s.fases['praia-0'] = { e: 2, a: ['por'], b: ['tro'], r: ['pro'], d: { opor: [0, 2] }, p: 90, dicas: 1, rep: 2 };
-  E.s.andamento.relogio = { e: 1, a: [], b: [], r: [], d: {}, p: 3, dicas: 0, rep: 0, palavra: 'praia', usadas: ['praia'], tamanho: 5, rodada: 3, total: 700, tempo: 41.5, xp: 12, sementes: 4 };
+  E.s.fases['praia-0'] = { e: 2, a: ['por'], b: ['tro'], r: ['pro'], d: { opor: [0, 2] }, p: 90, dicas: 1, rep: 2, m: 1, t: 33.5 };
+  E.s.andamento.relogio = { e: 1, a: [], b: [], r: [], d: {}, p: 3, dicas: 0, rep: 0, m: 0, t: 0, palavra: 'praia', usadas: ['praia'], tamanho: 5, rodada: 3, total: 700, tempo: 41.5, xp: 12, sementes: 4 };
   E.s.ultima = { modo: 'jornada', mundo: 'praia', fase: 0 };
   E.s.missoes.prog = [4, 0, 1];
   const antes = JSON.parse(JSON.stringify({ ...E.s, em: 0 }));

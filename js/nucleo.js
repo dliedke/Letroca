@@ -26,11 +26,11 @@
   };
 
   // Todas as palavras-alvo que dá para formar, das curtas às longas, em ordem alfabética.
-  L.montarTabuleiro = (letras) => {
+  L.montarTabuleiro = (letras, minimo = 3) => {
     const c = contar(letras);
     const palavras = [];
     busca: for (const n of alvos.keys()) {
-      if (n.length > letras.length) continue;
+      if (n.length > letras.length || n.length < minimo) continue;
       const usado = {};
       for (const l of n) if ((usado[l] = (usado[l] || 0) + 1) > (c[l] || 0)) continue busca;
       palavras.push(n);
@@ -42,18 +42,35 @@
       if (g && g.tamanho === n.length) g.palavras.push(n);
       else grupos.push({ tamanho: n.length, palavras: [n] });
     }
-    return { letras, palavras, grupos, conjunto: new Set(palavras) };
+    return { letras, minimo, palavras, grupos, conjunto: new Set(palavras) };
   };
 
   // O que acontece quando alguém envia uma palavra.
   L.avaliar = (tab, n, achadas, bonusAchados) => {
-    if (n.length < 3) return 'curta';
+    if (n.length < tab.minimo) return 'curta';
     if (!L.cabe(n, tab.letras)) return 'letras';
     if (achadas.includes(n) || bonusAchados.includes(n)) return 'repetida';
     if (tab.conjunto.has(n)) return n.length === tab.letras.length ? 'letroca' : 'alvo';
     if (bonus.has(n) || alvos.has(n)) return 'bonus';
     if (palavroes.has(n)) return 'palavrao';
     return 'desconhecida';
+  };
+
+  // Dica das letras: casas fechadas ao acaso, em palavras diferentes enquanto der, sem nunca completar uma.
+  // abertas(n) diz quais posições da palavra já aparecem. Devolve pares [palavra, posição].
+  L.sortearLetras = (faltando, abertas, quantas, rng = Math.random) => {
+    const casas = {};
+    for (const n of faltando) {
+      const fechadas = [...n].map((_, i) => i).filter((i) => !abertas(n).includes(i));
+      if (fechadas.length > 1) casas[n] = L.embaralhar(fechadas, rng).slice(1); // uma fica sempre fechada
+    }
+    const saem = [];
+    while (saem.length < quantas) {
+      const volta = L.embaralhar(Object.keys(casas).filter((n) => casas[n].length), rng).slice(0, quantas - saem.length);
+      if (!volta.length) break;
+      for (const n of volta) saem.push([n, casas[n].pop()]);
+    }
+    return saem;
   };
 
   // ---------- Pontos ----------

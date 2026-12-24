@@ -5,7 +5,7 @@
 
   const novo = () => ({
     v: 1, em: 0, nome: '', xp: 0, sementes: 40,
-    fases: {},      // 'praia-0': { e: estrelas, a: achadas, b: bônus, r: reveladas, d: dicas, rep: vezes }
+    fases: {},      // 'praia-0': { e: estrelas, a: achadas, b: bônus, r: reveladas, d: dicas, rep: vezes, m: desafio pago, t: segundos de corrida }
     diarios: {},    // '2026-12-24': { e, p, a, b, r, d }
     andamento: {},  // partidas abertas de relógio e treino
     recordes: { relogio: 0 },
@@ -31,7 +31,7 @@
   const DIA = /^\d{4}-\d\d-\d\d$/;
 
   const partida = (x) => ({
-    e: Math.min(3, num(obj(x).e)), p: num(obj(x).p), dicas: num(obj(x).dicas), rep: num(obj(x).rep),
+    e: Math.min(3, num(obj(x).e)), p: num(obj(x).p), dicas: num(obj(x).dicas), rep: num(obj(x).rep), m: Math.min(1, num(obj(x).m)), t: num(obj(x).t),
     a: palavras(obj(x).a), b: palavras(obj(x).b), r: palavras(obj(x).r),
     d: mapa(obj(x).d, /^[a-z]{3,8}$/, (v) => lista(v).filter((n) => Number.isInteger(n) && n >= 0 && n < 8)),
   });
