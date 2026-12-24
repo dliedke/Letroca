@@ -6,6 +6,8 @@
   let pronto = false, iniciando = null;
   let sons = null;
   const I = {};
+  // Enquanto o Lero fala, os efeitos se calam. O prazo evita silêncio eterno se o navegador não avisar o fim.
+  let fala = null, falaAte = 0;
 
   // ---------- Amostras ----------
   const amostra = (dur, f) => {
@@ -65,7 +67,7 @@
       if (sim) ctx.suspend?.(); else ctx.resume?.();
     },
     tocar(nome, ...args) {
-      if (!pronto || !L.estado.s.ajustes.sons) return;
+      if (!pronto || !L.estado.s.ajustes.sons || (fala && Date.now() < falaAte)) return;
       try { EFEITOS[nome]?.(T.immediate() + 0.005, ...args); } catch { /* som nunca pode travar o jogo */ }
     },
   });
@@ -83,7 +85,7 @@
       notas.forEach((n, i) => { toca('fxCorda', b + n, t + i * 0.055, 0.8); toca('fxSino', b + 12 + n, t + i * 0.055, 0.28); });
     },
     bonus: (t) => [79, 84, 91].forEach((n, i) => toca('fxSino', n, t + i * 0.07, 0.5)),
-    erro: (t) => { toca('fxCorda', 47, t, 0.6); toca('fxCorda', 46, t + 0.09, 0.6); },
+    erro: (t) => { toca('fxMarimba', 62, t, 0.3); toca('fxMarimba', 57, t + 0.1, 0.25); },
     repetida: (t) => { toca('fxMarimba', 64, t, 0.5); toca('fxMarimba', 64, t + 0.11, 0.5); },
     letroca: (t) => {
       [0, 4, 7, 12, 16, 19, 24].forEach((n, i) => { toca('fxSino', 67 + n, t + i * 0.07, 0.55, 1.2); toca('fxCorda', 55 + n, t + i * 0.07, 0.8, 1); });
@@ -109,6 +111,7 @@
   };
 
   // Papagaio que é papagaio repete: voz do próprio aparelho, se houver uma em português.
+  // Chame antes de tocar qualquer efeito do mesmo lance: sem voz disponível, os efeitos tocam normalmente.
   L.falar = (texto) => {
     if (!L.estado.s.ajustes.fala || !('speechSynthesis' in globalThis)) return;
     try {
@@ -116,9 +119,12 @@
       if (!voz) return;
       const u = new SpeechSynthesisUtterance(texto);
       Object.assign(u, { voice: voz, lang: voz.lang, pitch: 1.9, rate: 1.15, volume: L.estado.s.ajustes.sons });
+      u.onend = u.onerror = () => { if (fala === u) fala = null; };
       speechSynthesis.cancel();
+      fala = u;
+      falaAte = Date.now() + 3000;
       speechSynthesis.speak(u);
-    } catch { /* sem voz, sem fala */ }
+    } catch { fala = null; /* sem voz, sem fala */ }
   };
   L.vibrar = (p) => { if (L.estado.s.ajustes.vibrar) try { navigator.vibrate?.(p); } catch { /* sem vibração */ } };
 })();

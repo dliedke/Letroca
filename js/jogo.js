@@ -213,6 +213,7 @@
 
   const acertar = (n, tipo) => {
     const agora = Date.now(), tela = $('#tela'), s = E.s.stats;
+    L.falar(L.escrever(n)); // antes de tudo: a fala cala os efeitos
     J.combo = tipo === 'bonus' ? J.combo : agora < J.comboAte ? J.combo + 1 : 1;
     J.comboAte = agora + L.JANELA_COMBO;
     const pontos = L.pontuar(n, tipo, J.combo);
@@ -246,7 +247,7 @@
     const estrelas = J.modo === 'relogio' ? 0 : L.estrelas(feitas(), J.tab.palavras.length);
     const novas = darEstrelas(estrelas);
 
-    // Som, fala e animação
+    // Som e animação
     pintarEscrita();
     pintarQuadro();
     pintarPlacar();
@@ -256,7 +257,6 @@
     const faltam = J.tab.palavras.length - feitas();
     L.dizer(tela, tipo === 'letroca' ? 'LETROCA!' : tipo === 'bonus' ? `“${L.escrever(n)}” é bônus! +2 sementes` : faltam === 1 ? 'Só falta uma!' : J.combo > 2 ? `Combo ${J.combo}!` : um(FALAS.alvo), tipo === 'letroca' ? 'top' : 'bom');
     L.humor(tela, 'feliz falando');
-    L.falar(L.escrever(n));
     voar(n, tipo, origem, pontos);
     novas.forEach((i, k) => setTimeout(() => {
       L.som.tocar('estrela', i);
@@ -363,6 +363,7 @@
     if (J.fim) return;
     const f = faltando(), n = f[Math.floor(Math.random() * f.length)];
     if (!n || !pagar(L.PRECO_DICA.palavra)) return;
+    L.falar(L.escrever(n)); // antes de tudo: a fala cala os efeitos
     J.g.r.push(n);
     J.g.dicas++;
     darEstrelas(J.modo === 'relogio' ? 0 : L.estrelas(feitas(), J.tab.palavras.length));
@@ -374,7 +375,6 @@
     rolarAte(v);
     v.classList.add('pisca');
     L.dizer($('#tela'), `Era “${L.escrever(n)}”.`, 'bom');
-    L.falar(L.escrever(n));
     E.conferirMedalhas();
     E.salvar();
     if (!faltando().length) concluirQuadro();
