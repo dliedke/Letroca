@@ -1,9 +1,9 @@
 // Deixa o Letroca jogável sem internet: busca a versão nova na rede e usa a cópia guardada se não houver.
-const CACHE = 'letroca-4';
+const CACHE = 'letroca-5';
 const ARQUIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/letroca.css', 'fontes/bagel-fat-one.woff2', 'fontes/figtree.woff2',
   'vendor/gsap.min.js', 'vendor/confetti.browser.js', 'vendor/Tone.js', 'dados/palavras.js', 'dados/fases.js',
-  'js/nucleo.js', 'js/conteudo.js', 'js/estado.js', 'js/som.js', 'js/arte.js', 'js/interface.js', 'js/telas.js', 'js/jogo.js', 'js/app.js',
+  'js/nucleo.js', 'js/conteudo.js', 'js/desafios.js', 'js/estado.js', 'js/som.js', 'js/arte.js', 'js/interface.js', 'js/telas.js', 'js/jogo.js', 'js/app.js',
   'icones/icone.svg', 'icones/icone-192.png', 'icones/icone-512.png',
 ];
 

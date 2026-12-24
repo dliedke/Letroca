@@ -20,9 +20,9 @@ Jogo de formar palavras em português do Brasil, com o papagaio Lero. HTML, CSS 
 
 Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pendura o que exporta em `globalThis.Letroca` (`L` no código). A ordem das tags `<script>` no `index.html` é a ordem de dependência:
 
-`vendor/` → `dados/palavras.js` → `dados/fases.js` → `nucleo` → `conteudo` → `estado` → `som` → `arte` → `interface` → `telas` → `jogo` → `app`
+`vendor/` → `dados/palavras.js` → `dados/fases.js` → `nucleo` → `conteudo` → `desafios` → `estado` → `som` → `arte` → `interface` → `telas` → `jogo` → `app`
 
-- `nucleo`, `conteudo` e `estado` não tocam no DOM, porque os testes os carregam no Node. Mantenha assim.
+- `nucleo`, `conteudo`, `desafios` e `estado` não tocam no DOM, porque os testes os carregam no Node. Mantenha assim.
 - `app.js` cuida das rotas pelo `#` da URL; `L.telas[rota]` desenha cada tela.
 - `jogo.js` tem a partida dos quatro modos: `jornada`, `diario`, `relogio` e `treino`.
 
@@ -30,7 +30,7 @@ Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pen
 
 - **Palavras**: por dentro circulam sem acento e em minúsculas (`L.normalizar`). Para mostrar ou falar, use `L.escrever(n)`.
 - **Dicionário** (`dados/palavras.js`): uma linha por tamanho, de 3 a 8 letras, em ordem alfabética e sem repetição entre `alvos` e `bonus`. `alvos` são exigidas no quadro; `bonus` só dão prêmio. **Conjugação de verbo não entra**: só o infinitivo e as formas que também são substantivo, adjetivo ou outra palavra (`canto`, `casa`, `cansado`).
-- **Variações das fases**: uma por fase em `LETROCA_FASES.desafios`, com os tipos em `L.DESAFIOS` e a montagem em `L.montarFase`. Nenhuma pode travar o avanço: estrela vem só das palavras do quadro.
+- **Variações das fases**: uma por fase em `LETROCA_FASES.desafios`, com os tipos em `L.DESAFIOS` e a montagem em `L.montarFase` (`js/desafios.js`). A fase 12 de cada mundo é sempre `chefao`. Fase `adivinha` precisa de charada em `LETROCA_FASES.charadas`. Os tipos com meta gravam `m: 1` ao pagar: trocar o tipo de uma fase já paga por outro com meta a deixa como cumprida. Nenhuma pode travar o avanço: estrela vem só das palavras do quadro.
 - **Mudou o dicionário ou uma fase?** Quem já joga tem palavras salvas do quadro antigo; `abrir()` em `jogo.js` descarta as que saíram. Não mude a ordem das fases nem a quantidade de palavras de 7 letras do sorteio (troca o desafio do dia).
 - **Progresso salvo** (`localStorage`, chave `letroca:v1`): não quebre o de quem já joga. Campo novo entra em `novo()` e também em `completar()`, que refaz cada campo no tipo certo.
 - **Segurança**: as telas montam HTML com texto, e o progresso pode vir de um código colado por outra pessoa. Valide em `completar()` e use `L.esc()` em texto livre, como o nome.

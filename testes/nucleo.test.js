@@ -5,7 +5,7 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 
 const guardado = {};
 globalThis.localStorage = { getItem: (k) => guardado[k] ?? null, setItem: (k, v) => { guardado[k] = v; } };
-for (const f of ['dados/palavras.js', 'dados/fases.js', 'js/nucleo.js', 'js/conteudo.js', 'js/estado.js'])
+for (const f of ['dados/palavras.js', 'dados/fases.js', 'js/nucleo.js', 'js/conteudo.js', 'js/desafios.js', 'js/estado.js'])
   vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), f);
 const L = globalThis.Letroca, E = L.estado;
 const zerar = () => E.trocar({});
@@ -67,6 +67,15 @@ test('desafios: um por fase, sempre igual, possível e sem repetir em seguida', 
       if (d.tipo === 'grandes') assert.ok(tab.palavras.every((n) => n.length >= 4), onde);
       if (d.tipo === 'ouro') assert.equal(new Set(d.palavras.filter((n) => tab.conjunto.has(n))).size, 3, onde);
       if (d.tipo === 'misterio') { const com = tab.palavras.filter((n) => n.includes(d.letra)).length; assert.ok(com > 0, onde); }
+      if (d.tipo === 'adivinha') assert.ok(d.charada?.length > 20 && !L.normalizar(d.charada).includes(d.chave), onde);
+      assert.equal(d.tipo === 'chefao', i === L.FASES_POR_MUNDO - 1, onde);
+      if (d.tipo === 'chefao') assert.ok(d.rival.nome && d.meta > 10 && L.cumpriuDesafio(d, { a: tab.palavras, b: [] }, {}) && !L.cumpriuDesafio(d, { a: [], b: [] }, {}), onde);
+      if (d.tipo === 'corrente') {
+        // Existe folga: dá para fazer uma corrente maior que a pedida.
+        const maior = (fim, usadas) => (usadas.length > d.meta ? usadas.length : Math.max(usadas.length, ...tab.palavras.filter((n) => (!fim || n[0] === fim) && !usadas.includes(n)).map((n) => maior(n.at(-1), [...usadas, n]))));
+        assert.ok(maior('', []) > d.meta, onde);
+      }
+      if (d.tipo === 'tropeco') assert.ok(d.meta < tab.palavras.length, onde);
       if (d.tipo === 'pedido') assert.ok(d.meta >= 3, onde);
       if (d.tipo === 'corrida' || d.tipo === 'embalo') assert.ok(d.meta >= 4 && d.meta <= tab.palavras.length, onde);
       vistos.add(anterior = d.tipo);
@@ -76,13 +85,26 @@ test('desafios: um por fase, sempre igual, possível e sem repetir em seguida', 
 });
 
 test('desafios com meta: contam só o que vale', () => {
-  const g = (a, t = 0) => ({ a, t });
-  assert.ok(L.cumpriuDesafio({ tipo: 'corrida', meta: 2 }, g(['por', 'pro'], 30), 1));
-  assert.ok(!L.cumpriuDesafio({ tipo: 'corrida', meta: 2 }, g(['por', 'pro'], L.TEMPO_CORRIDA), 1));
-  assert.ok(L.cumpriuDesafio({ tipo: 'embalo', meta: 4 }, g([]), 4) && !L.cumpriuDesafio({ tipo: 'embalo', meta: 4 }, g([]), 3));
-  assert.ok(L.cumpriuDesafio({ tipo: 'pedido', meta: 2, letra: 'p' }, g(['por', 'topo', 'pro']), 1));
-  assert.ok(!L.cumpriuDesafio({ tipo: 'pedido', meta: 2, letra: 'p' }, g(['por', 'topo']), 1));
-  assert.ok(!L.cumpriuDesafio({ tipo: 'classica' }, g(['por']), 9));
+  const g = (a, t = 0) => ({ a, t, b: [] });
+  assert.ok(L.cumpriuDesafio({ tipo: 'corrida', meta: 2 }, g(['por', 'pro'], 30), {}));
+  assert.ok(!L.cumpriuDesafio({ tipo: 'corrida', meta: 2 }, g(['por', 'pro'], L.TEMPO_CORRIDA), {}));
+  assert.ok(L.cumpriuDesafio({ tipo: 'embalo', meta: 4 }, g([]), { combo: 4 }) && !L.cumpriuDesafio({ tipo: 'embalo', meta: 4 }, g([]), { combo: 3 }));
+  assert.ok(L.cumpriuDesafio({ tipo: 'pedido', meta: 2, letra: 'p' }, g(['por', 'topo', 'pro']), {}));
+  assert.ok(!L.cumpriuDesafio({ tipo: 'pedido', meta: 2, letra: 'p' }, g(['por', 'topo']), {}));
+  assert.ok(!L.cumpriuDesafio({ tipo: 'classica' }, g(['por']), { combo: 9 }));
+  assert.ok(L.cumpriuDesafio({ tipo: 'tropeco', meta: 5 }, g([]), { certas: 5 }));
+  assert.ok(L.cumpriuDesafio({ tipo: 'adivinha', meta: 1, chave: 'porto' }, g(['porto']), {}));
+  assert.deepEqual([[], ['rua'], ['rua', 'amor', 'rato'], ['rua', 'amor', 'lua']].map(L.elos), [0, 1, 3, 1]);
+});
+
+test('neblina, golpes e baú', () => {
+  const t = L.montarTabuleiro('canoa'), g = { a: [], r: [], d: {} };
+  assert.equal(L.semNeblina(t, g).size, 0);
+  assert.equal(L.semNeblina(t, { ...g, a: [t.palavras[0]] }).size, 3);
+  assert.deepEqual([...L.semNeblina(t, { ...g, d: { canoa: [1] } })], ['canoa']);
+  assert.equal(L.semNeblina(t, { ...g, a: t.palavras }).size, t.palavras.length);
+  assert.ok(L.golpe('siri', 8) > L.golpe('sol', 8) && L.golpe('siri', 4) > L.golpe('siri', 5));
+  for (let i = 0; i < 50; i++) assert.notEqual(L.abrirBau(true), 'sementes');
 });
 
 test('dica de três letras: espalha, não repete e nunca completa uma palavra', () => {

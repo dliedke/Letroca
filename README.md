@@ -14,11 +14,11 @@ Funciona no celular e no computador, direto no navegador. Dá para instalar na t
 
 ## O que tem
 
-- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema, e quase todas têm uma variação: letra misteriosa, corrida, palavras de ouro, pedido do Lero…
+- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema, quase todas têm uma variação (macaco ladrão, maré, neblina, corrente, adivinha, baú surpresa e outras) e cada mundo termina com um chefão.
 - **Desafio do dia**: o mesmo quadro para todo mundo, com resultado para copiar e mandar aos amigos.
 - **Contra o relógio**: rodadas cada vez maiores, e cada palavra devolve segundos.
 - **Treino**: de 5 a 8 letras, sem pressa.
-- **Progresso**: XP e níveis, missões do dia e da semana, 18 medalhas (4 secretas), combos e dias seguidos.
+- **Progresso**: XP e níveis, missões do dia e da semana, 19 medalhas (4 secretas), combos e dias seguidos.
 - **Lojinha**: troque sementes por peças novas e roupas para o Lero.
 - **Som**: efeitos gerados na hora, sem arquivos de áudio. O Lero também pode repetir as palavras em voz alta (ligue em Ajustes).
 
@@ -43,6 +43,7 @@ HTML, CSS e JavaScript, sem etapa de build. Baixe e abra o `index.html`, ou sirv
 | --- | --- |
 | `js/nucleo.js` | regras: tabuleiro, pontos, níveis, sorteios |
 | `js/conteudo.js` | mundos, missões, medalhas e lojinha |
+| `js/desafios.js` | variações das fases e chefões |
 | `js/estado.js` | progresso salvo |
 | `js/jogo.js`, `js/telas.js`, `js/interface.js` | partida, telas e janelas |
 | `js/som.js`, `js/arte.js` | efeitos sonoros e desenhos |

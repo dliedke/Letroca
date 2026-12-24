@@ -57,8 +57,9 @@
 <header><h2>${m.nome}</h2><span class="ficha">${L.icone('estrela')} ${E.estrelasDoMundo(m.id)} de 36</span></header>
 <div class="trilha">${L.jornada[m.id].map((w, i) => {
       const e = E.estrelasDaFase(m.id, i), aberta = E.faseAberta(m.id, i), atual = p && p.mundo === m.id && p.fase === i, d = L.DESAFIOS[L.tipoDaFase(m.id, i)];
-      if (!aberta) return `<button class="fase fechada" disabled aria-label="Fase ${i + 1}, trancada">${L.icone('cadeado')}</button>`;
-      return `<button class="fase ${atual ? 'atual' : e === 3 ? 'perfeita' : 'feita'}" data-fase="${m.id}-${i}" aria-label="Fase ${i + 1}, ${w.length} letras, ${d.nome}, ${e} de 3 estrelas">${i + 1}${d.icone ? `<span class="tipo">${L.icone(d.icone)}</span>` : ''}<span class="es">${[1, 2, 3].map((n) => L.icone('estrela').replace('class="ic', `class="ic ${e >= n ? 'tem' : ''}`)).join('')}</span></button>`;
+      const chefao = L.tipoDaFase(m.id, i) === 'chefao', selo = chefao ? `<span class="tipo chefe">${L.rival(m.id)}</span>` : d.icone ? `<span class="tipo">${L.icone(d.icone)}</span>` : '';
+      if (!aberta) return `<button class="fase fechada" disabled aria-label="Fase ${i + 1}, trancada${chefao ? ', chefão' : ''}">${L.icone('cadeado')}${chefao ? selo : ''}</button>`;
+      return `<button class="fase ${atual ? 'atual' : e === 3 ? 'perfeita' : 'feita'}" data-fase="${m.id}-${i}" aria-label="Fase ${i + 1}, ${w.length} letras, ${d.nome}, ${e} de 3 estrelas">${i + 1}${selo}<span class="es">${[1, 2, 3].map((n) => L.icone('estrela').replace('class="ic', `class="ic ${e >= n ? 'tem' : ''}`)).join('')}</span></button>`;
     }).join('')}</div></section>`).join('')}</div>`;
     tela.onclick = (e) => {
       const b = e.target.closest('[data-fase]');
@@ -195,7 +196,7 @@ ${r('pecas', 'coral', 'Junte as letras embaralhadas e forme <b>todas as palavras
 ${r('estrela', 'roxo', 'Com 40% das palavras você ganha uma estrela e abre a próxima fase. Com 70% são duas, e com todas são três.')}
 ${r('fogo', 'mar', 'Acerte em sequência para subir o <b>combo</b>. Usar todas as letras é uma <b>letroca</b> e vale muito mais.')}
 ${r('lapis', 'mar', 'Verbo só vale no <b>infinitivo</b>: cantar vale, cantou não. Plural e feminino valem.')}
-${r('diamante', 'roxo', 'Na Jornada, o desenho no canto da fase avisa que ela tem uma <b>variação</b>: letra misteriosa, corrida, palavras de ouro…')}
+${r('diamante', 'roxo', 'Na Jornada, o desenho no canto da fase avisa que ela tem uma <b>variação</b>: macaco ladrão, maré, adivinha… No fim de cada mundo tem um <b>chefão</b>!')}
 ${r('enviar', 'folha', 'Acento e cedilha não contam: C vale Ç, A vale Ã. Palavra rara que não está no quadro vira bônus.')}
 <div class="botoes"><button class="bt" data-acao="fechar">Entendi</button></div>`, { aoFechar: depois });
   };
