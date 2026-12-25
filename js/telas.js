@@ -201,7 +201,7 @@ ${r('pecas', 'coral', 'Junte as letras embaralhadas e forme <b>todas as palavras
 ${r('estrela', 'roxo', 'Com 40% das palavras você ganha uma estrela e abre a próxima fase. Com 70% são duas, e com todas são três.')}
 ${r('fogo', 'mar', 'Acerte em sequência para subir o <b>combo</b>. Usar todas as letras é uma <b>letroca</b> e vale muito mais.')}
 ${r('lapis', 'mar', 'Verbo só vale no <b>infinitivo</b>: cantar vale, cantou não. Plural e feminino valem.')}
-${r('diamante', 'roxo', 'Na Jornada, o desenho no canto da fase avisa que ela tem uma <b>variação</b>: macaco ladrão, maré, adivinha… No fim de cada mundo tem um <b>chefão</b>!')}
+${r('diamante', 'roxo', 'Na Jornada, o desenho no canto da fase avisa que ela tem uma <b>variação</b>: curinga, macaco ladrão, pista de cores… No fim de cada mundo tem um <b>chefão</b>!')}
 ${r('enviar', 'folha', 'Acento e cedilha não contam: C vale Ç, A vale Ã. Palavra rara que não está no quadro vira bônus.')}
 <div class="botoes"><button class="bt" data-acao="fechar">Entendi</button></div>`, { aoFechar: depois });
   };

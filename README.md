@@ -14,7 +14,7 @@ Funciona no celular e no computador, direto no navegador. Dá para instalar na t
 
 ## O que tem
 
-- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema, quase todas têm uma variação (macaco ladrão, maré, neblina, corrente, adivinha, baú surpresa e outras) e cada mundo termina com um chefão.
+- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema, quase todas têm uma variação (são 27, de letra curinga e pista de cores a macaco ladrão, cofre e bingo) e cada mundo termina com um chefão.
 - **Desafio do dia**: o mesmo quadro para todo mundo, com resultado para copiar e mandar aos amigos.
 - **Contra o relógio**: rodadas cada vez maiores, e cada palavra devolve segundos.
 - **Treino**: de 5 a 8 letras, sem pressa.
@@ -31,6 +31,7 @@ Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kb
 - 40% das palavras dão uma estrela e abrem a próxima fase, 70% dão duas, todas dão três.
 - Usar todas as letras é uma **letroca** e vale muito mais.
 - Palavra válida, mas rara, não é exigida no quadro: vira bônus.
+- Na fase com **curinga**, a peça ★ vale qualquer letra, e as casas com ★ precisam dela.
 - Travou? Gaste sementes: uma letra (5), três letras ao acaso (6) ou uma palavra inteira (15).
 
 O progresso fica guardado no navegador. Para levar a outro aparelho, copie o código na tela de perfil (toque no seu nível).

@@ -11,6 +11,8 @@
   L.TEMPO_CORRIDA = 90;
   L.TEMPO_MARE = 25;
   L.MACACO = { chega: 15, fica: 12 }; // segundos até roubar e até devolver
+  L.TEMPO_MEMORIA = 6; // segundos com as letras à vista
+  L.TEMPO_GELO = 20; // derrete sozinho, para ninguém ficar preso
   L.PONTOS_ELO = 25;
 
   L.DESAFIOS = {
@@ -31,6 +33,17 @@
     premiada: { nome: 'Letra premiada', icone: 'brilho', texto: () => 'Palavra com a letra que brilha vale o dobro.' },
     tropeco: { nome: 'Sem tropeço', icone: 'escudo', texto: (d) => `Acerte ${d.meta} seguidas sem errar nenhuma.` },
     bau: { nome: 'Baú surpresa', icone: 'bau', texto: () => 'A cada 3 palavras abre um baú. O que será que tem?' },
+    curinga: { nome: 'Curinga', icone: 'curinga', texto: () => 'A peça ★ vale qualquer letra! As casas com ★ precisam dela.' },
+    cores: { nome: 'Pista de cores', icone: 'paleta', texto: () => 'A cor de cada casa é a cor da letra que mora nela.' },
+    vogais: { nome: 'Vogais de graça', icone: 'boca', texto: () => 'As vogais já estão no quadro. Só faltam as consoantes!' },
+    visita: { nome: 'Letra visitante', icone: 'mala', texto: (d) => `Com ${d.chega} palavras no quadro, chega uma letra nova!` },
+    intrusa: { nome: 'Letra intrusa', icone: 'lupa', texto: () => 'Uma destas letras não entra em nenhuma palavra do quadro. Qual?' },
+    faxina: { nome: 'Faxina', icone: 'vassoura', texto: () => 'Letra que não serve mais para nada vai embora da mesa.' },
+    cofre: { nome: 'Cofre', icone: 'cofre', texto: (d) => `Letra no mesmo lugar abre o segredo de ${d.chave.length} letras. Descubra!` },
+    gemeas: { nome: 'Gêmeas', icone: 'gemeas', texto: (d) => `Mesmo símbolo, mesmas letras em outra ordem. Complete ${d.meta} famílias!` },
+    bingo: { nome: 'Bingo', icone: 'bingo', texto: () => 'Ache uma palavra de cada tamanho e grite bingo!' },
+    memoria: { nome: 'Memória', icone: 'cartas', texto: () => 'Decore! As letras vão virar. Embaralhar mostra de novo.' },
+    gelo: { nome: 'Geada', icone: 'floco', texto: () => 'Cada palavra congela uma letra sua até a próxima.' },
     chefao: { nome: 'Chefão', icone: 'chefe', texto: () => 'Cada palavra é um golpe. As longas batem mais forte!' },
   };
   L.CHEFOES = {
@@ -62,6 +75,33 @@
     return new Set(tab.palavras.filter((n, i) => g.d[n]?.length || achadas.slice(Math.max(0, i - 2), i + 3).some(Boolean)));
   };
 
+  // Posições que a fase entrega de graça na palavra. Nunca todas, a não ser no segredo do cofre.
+  L.entregues = (d, n, g) => {
+    if (d.tipo === 'iniciais') return [0];
+    if (d.tipo === 'finais') return [n.length - 1];
+    if (d.tipo === 'vogais') return [...n].map((_, i) => i).filter((i) => 'aeiou'.includes(n[i])).slice(0, n.length - 1);
+    return d.tipo === 'cofre' && n === d.chave ? L.abertasDoCofre(n, g.a) : [];
+  };
+  // Cofre: abre a casa em que alguma palavra achada tem a mesma letra no mesmo lugar.
+  L.abertasDoCofre = (chave, achadas) => [...chave].map((_, i) => i).filter((i) => achadas.some((n) => n[i] === chave[i]));
+
+  // As letras que devem estar na mesa agora; * é o curinga. Vazio quando não falta nenhuma palavra.
+  L.mesa = (d, tab, g) => {
+    const feitas = g.a.length + g.r.length;
+    if (d.tipo === 'curinga') return tab.letras + '*';
+    if (d.tipo === 'visita') return feitas >= d.chega ? tab.letras : d.base;
+    if (d.tipo === 'intrusa') return feitas >= d.sai ? d.base : tab.letras;
+    if (d.tipo !== 'faxina') return tab.letras;
+    const falta = tab.palavras.filter((n) => !g.a.includes(n) && !g.r.includes(n));
+    return [...new Set(tab.letras)].map((l) => l.repeat(Math.max(0, ...falta.map((n) => n.split(l).length - 1)))).join('');
+  };
+  // Tira e põe peças sem mexer na ordem das que ficam. As novas entram no fim.
+  L.arrumarMesa = (ordem, mesa) => {
+    const novas = [...mesa];
+    const ficam = [...ordem].filter((l) => { const i = novas.indexOf(l); if (i >= 0) novas.splice(i, 1); return i >= 0; });
+    return ficam.join('') + novas.join('');
+  };
+
   // Quem repete a fase não ganha sementes, então o baú traz outra coisa.
   L.abrirBau = (repetindo, rng = Math.random) => {
     const tem = repetindo ? ['letra', 'dobro'] : ['sementes', 'letra', 'dobro'];
@@ -71,8 +111,40 @@
   // Tabuleiro e desafio de uma fase. Sempre iguais: o que é sorteado sai da própria fase.
   L.montarFase = (mundo, fase) => {
     const chave = L.jornada[mundo][fase], tipo = L.tipoDaFase(mundo, fase), rng = L.sorteador(`fase ${mundo} ${fase}`);
-    const tab = L.montarTabuleiro(chave, tipo === 'grandes' ? 4 : 3), t = tab.palavras.length;
-    const d = { tipo, ...L.DESAFIOS[tipo] };
+    let tab = L.montarTabuleiro(chave, tipo === 'grandes' ? 4 : 3);
+    const t = tab.palavras.length, d = { tipo, ...L.DESAFIOS[tipo] };
+    if (tipo === 'curinga') {
+      // Cinco palavras a mais, cada uma pedindo ao curinga uma letra diferente.
+      const letras = new Set();
+      d.curingas = L.embaralhar(L.quaseCabem(chave, 4, Math.min(6, chave.length - 1)), rng).filter((n) => {
+        const l = n[L.descobertas(n, chave)[0]];
+        return letras.size < 5 && !letras.has(l) && letras.add(l);
+      });
+      tab = Object.assign(L.montarQuadro(chave, [...tab.palavras, ...d.curingas]), { curinga: true });
+    }
+    if (tipo === 'visita') {
+      // A letra que traz umas oito palavras: nem visita à toa, nem multidão.
+      const ganho = (l) => L.montarTabuleiro(chave + l).palavras.length - t;
+      const [[letra]] = [...'abcdefghijlmnopqrstuvxz'].map((l) => [l, Math.abs(ganho(l) - 8)]).sort((a, b) => a[1] - b[1]);
+      Object.assign(d, { base: chave, letra, chega: Math.max(3, Math.ceil(t * 0.4)) });
+      tab = L.montarQuadro(chave + letra, L.montarTabuleiro(chave + letra).palavras, 3, chave.length);
+    }
+    if (tipo === 'intrusa') {
+      // Uma consoante que forma pouca coisa com as outras, sem ser sempre a mais esquisita.
+      const forma = (l) => L.montarTabuleiro(chave + l).palavras.length;
+      const letra = L.embaralhar([...'bcdfgjlmnprstv'].filter((l) => !chave.includes(l)).sort((a, b) => forma(a) - forma(b)).slice(0, 4), rng)[0];
+      Object.assign(d, { base: chave, letra, sai: Math.ceil(t / 2) });
+      tab = L.montarQuadro(chave + letra, tab.palavras, 3, chave.length);
+    }
+    if (tipo === 'cores') d.cores = Object.fromEntries(L.embaralhar(new Set(chave), rng).map((l, i) => [l, i % 3]));
+    if (tipo === 'cofre') Object.assign(d, { chave, meta: 1 });
+    if (tipo === 'bingo') d.meta = tab.grupos.length;
+    if (tipo === 'gemeas') {
+      const familias = {};
+      for (const n of tab.palavras) (familias[[...n].sort().join('')] ||= []).push(n);
+      d.familias = Object.values(familias).filter((f) => f.length > 1).slice(-6);
+      d.meta = Math.min(3, d.familias.length);
+    }
     if (tipo === 'ouro') {
       const longas = tab.palavras.filter((n) => n.length > 3);
       d.palavras = L.embaralhar(longas.length >= 3 ? longas : tab.palavras, rng).slice(0, 3);
@@ -109,6 +181,9 @@
     corrente: (d, g) => L.elos(g.a),
     tropeco: (d, g, vez) => vez.certas || 0,
     adivinha: (d, g) => (g.a.includes(d.chave) ? 1 : 0),
+    cofre: (d, g) => (g.a.includes(d.chave) ? 1 : 0),
+    gemeas: (d, g) => d.familias.filter((f) => f.every((n) => g.a.includes(n))).length,
+    bingo: (d, g) => new Set(g.a.map((n) => n.length)).size,
     chefao: (d, g) => g.a.reduce((s, n) => s + L.golpe(n, d.tamanho), 0) + g.b.length,
   };
   L.progressoDoDesafio = (d, g, vez = {}) => PROGRESSO[d.tipo]?.(d, g, vez) || 0;

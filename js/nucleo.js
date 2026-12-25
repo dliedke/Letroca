@@ -19,11 +19,15 @@
     for (const l of palavra) c[l] = (c[l] || 0) + 1;
     return c;
   };
-  L.cabe = (palavra, letras) => {
-    const c = contar(letras);
-    for (const l of palavra) if (!c[l]--) return false;
-    return true;
+  // Posições da palavra que as letras dadas não cobrem.
+  L.descobertas = (palavra, letras) => {
+    const c = contar(letras), fora = [];
+    [...palavra].forEach((l, i) => { if (c[l] > 0) c[l]--; else fora.push(i); });
+    return fora;
   };
+  L.cabe = (palavra, letras) => !L.descobertas(palavra, letras).length;
+  // Palavras-alvo que só precisam de uma letra a mais: as que o curinga completa.
+  L.quaseCabem = (letras, de, ate) => [...alvos.keys()].filter((n) => n.length >= de && n.length <= ate && L.descobertas(n, letras).length === 1);
 
   // Todas as palavras-alvo que dá para formar, das curtas às longas, em ordem alfabética.
   L.montarTabuleiro = (letras, minimo = 3) => {
@@ -35,25 +39,41 @@
       for (const l of n) if ((usado[l] = (usado[l] || 0) + 1) > (c[l] || 0)) continue busca;
       palavras.push(n);
     }
-    palavras.sort((a, b) => a.length - b.length || (a < b ? -1 : 1));
+    return L.montarQuadro(letras, palavras, minimo);
+  };
+  // tamanho é quantas letras fazem uma letroca. Só muda nas fases que trazem peças a mais.
+  L.montarQuadro = (letras, lista, minimo = 3, tamanho = letras.length) => {
+    const palavras = [...lista].sort((a, b) => a.length - b.length || (a < b ? -1 : 1));
     const grupos = [];
     for (const n of palavras) {
       const g = grupos[grupos.length - 1];
       if (g && g.tamanho === n.length) g.palavras.push(n);
       else grupos.push({ tamanho: n.length, palavras: [n] });
     }
-    return { letras, minimo, palavras, grupos, conjunto: new Set(palavras) };
+    return { letras, minimo, tamanho, palavras, grupos, conjunto: new Set(palavras) };
   };
 
   // O que acontece quando alguém envia uma palavra.
   L.avaliar = (tab, n, achadas, bonusAchados) => {
     if (n.length < tab.minimo) return 'curta';
-    if (!L.cabe(n, tab.letras)) return 'letras';
+    const fora = L.descobertas(n, tab.letras).length;
+    if (fora > (tab.curinga ? 1 : 0)) return 'letras';
     if (achadas.includes(n) || bonusAchados.includes(n)) return 'repetida';
-    if (tab.conjunto.has(n)) return n.length === tab.letras.length ? 'letroca' : 'alvo';
-    if (bonus.has(n) || alvos.has(n)) return 'bonus';
+    if (tab.conjunto.has(n)) return n.length === tab.tamanho ? 'letroca' : 'alvo';
+    if (bonus.has(n) || alvos.has(n)) return fora ? 'fora' : 'bonus'; // com curinga caberia meio dicionário: não paga
     if (palavroes.has(n)) return 'palavrao';
     return 'desconhecida';
+  };
+
+  // Troca o * da palavra escrita pela letra que mais ajuda: primeiro o que falta no quadro.
+  const ORDEM = ['letroca', 'alvo', 'bonus', 'repetida', 'fora', 'palavrao'];
+  L.resolverCuringa = (tab, escrito, achadas, bonusAchados, letra = '') => {
+    let melhor = escrito.replace('*', letra || 'a'), nota = ORDEM.length;
+    for (const l of letra || 'abcdefghijklmnopqrstuvwxyz') {
+      const n = escrito.replace('*', l), i = ORDEM.indexOf(L.avaliar(tab, n, achadas, bonusAchados));
+      if (i >= 0 && i < nota) { melhor = n; nota = i; }
+    }
+    return melhor;
   };
 
   // Dica das letras: casas fechadas ao acaso, em palavras diferentes enquanto der, sem nunca completar uma.

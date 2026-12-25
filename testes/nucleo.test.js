@@ -97,6 +97,79 @@ test('desafios com meta: contam só o que vale', () => {
   assert.deepEqual([[], ['rua'], ['rua', 'amor', 'rato'], ['rua', 'amor', 'lua']].map(L.elos), [0, 1, 3, 1]);
 });
 
+// Todas as fases de um tipo, já montadas.
+const fasesDe = (tipo) => L.MUNDOS.flatMap((m) => L.jornada[m.id].map((chave, i) => ({ chave, onde: `${m.id} ${i + 1}`, ...L.montarFase(m.id, i) }))).filter((f) => f.desafio.tipo === tipo);
+const vazia = (a = [], r = []) => ({ a, r, b: [], d: {}, t: 0 });
+const emOrdem = (letras) => [...letras].sort().join('');
+
+test('curinga: cada palavra a mais pede uma letra só, e o resto não paga', () => {
+  for (const { tab, desafio: d, chave, onde } of fasesDe('curinga')) {
+    assert.equal(d.curingas.length, 5, onde);
+    assert.ok(chave.length < 8, onde); // com a peça a mais, a mesa vai até 8
+    assert.equal(L.mesa(d, tab, vazia()), chave + '*', onde);
+    for (const n of tab.palavras) assert.equal(L.descobertas(n, chave).length, d.curingas.includes(n) ? 1 : 0, `${onde} ${n}`);
+    for (const n of d.curingas) {
+      const [i] = L.descobertas(n, chave), escrito = n.slice(0, i) + '*' + n.slice(i + 1);
+      assert.equal(L.avaliar(tab, n, [], []), 'alvo', n);
+      assert.ok(tab.conjunto.has(L.resolverCuringa(tab, escrito, [], [])), escrito);
+    }
+    const fora = L.quaseCabem(chave, 3, 6).find((n) => !tab.conjunto.has(n));
+    if (fora) assert.equal(L.avaliar(tab, fora, [], []), 'fora', fora);
+  }
+});
+
+test('visita e intrusa: a letra chega ou sai na hora, sem prender ninguém', () => {
+  for (const { tab, desafio: d, chave, onde } of fasesDe('visita')) {
+    assert.ok(chave.length < 8, onde);
+    const antes = tab.palavras.filter((n) => L.cabe(n, chave));
+    assert.ok(antes.length >= d.chega && antes.length < tab.palavras.length, onde);
+    assert.equal(emOrdem(L.mesa(d, tab, vazia(antes.slice(0, d.chega - 1)))), emOrdem(chave), onde);
+    assert.equal(emOrdem(L.mesa(d, tab, vazia(antes.slice(1, d.chega), antes.slice(0, 1)))), emOrdem(chave + d.letra), onde);
+    assert.equal(L.avaliar(tab, chave, [], []), 'letroca', onde);
+  }
+  for (const { tab, desafio: d, chave, onde } of fasesDe('intrusa')) {
+    assert.ok(chave.length < 8 && tab.palavras.every((n) => !n.includes(d.letra) && L.cabe(n, chave)), onde);
+    assert.equal(emOrdem(L.mesa(d, tab, vazia())), emOrdem(chave + d.letra), onde);
+    assert.equal(emOrdem(L.mesa(d, tab, vazia(tab.palavras.slice(0, d.sai)))), emOrdem(chave), onde);
+  }
+});
+
+test('faxina: só sai letra que não serve para o que falta', () => {
+  for (const { tab, desafio: d, onde } of fasesDe('faxina')) {
+    let saiu = false;
+    for (let k = 0; k < tab.palavras.length; k++) {
+      const achadas = tab.palavras.slice(-k || tab.palavras.length), mesa = L.mesa(d, tab, vazia(achadas));
+      for (const n of tab.palavras) if (!achadas.includes(n)) assert.ok(L.cabe(n, mesa), `${onde} ${n}`);
+      saiu ||= mesa.length < tab.letras.length;
+    }
+    assert.ok(saiu, onde);
+    assert.equal(L.mesa(d, tab, vazia(tab.palavras)), '', onde);
+  }
+  assert.equal(L.arrumarMesa('rapia', 'praiad'), 'rapiad');
+  assert.equal(L.arrumarMesa('rapia', 'pia'), 'api');
+});
+
+test('pistas: vogais, cores, cofre, gêmeas e bingo', () => {
+  for (const { tab, desafio: d, onde } of fasesDe('vogais')) for (const n of tab.palavras) assert.ok(L.entregues(d, n, vazia()).length < n.length, `${onde} ${n}`);
+  for (const { tab, desafio: d, onde } of fasesDe('cores')) {
+    assert.ok([...tab.letras].every((l) => [0, 1, 2].includes(d.cores[l])), onde);
+    assert.equal(new Set(Object.values(d.cores)).size, 3, onde);
+  }
+  for (const { tab, desafio: d, chave, onde } of fasesDe('cofre')) {
+    assert.equal(L.entregues(d, chave, vazia()).length, 0, onde);
+    assert.ok(L.abertasDoCofre(chave, tab.palavras.filter((n) => n !== chave)).length >= 3, onde);
+    assert.ok(!L.cumpriuDesafio(d, vazia(), {}) && L.cumpriuDesafio(d, vazia([chave]), {}), onde);
+  }
+  for (const { desafio: d, onde } of fasesDe('gemeas')) {
+    assert.ok(d.meta === 3 && d.familias.every((f) => new Set(f.map(emOrdem)).size === 1), onde);
+    assert.ok(!L.cumpriuDesafio(d, vazia(d.familias.map((f) => f[0])), {}) && L.cumpriuDesafio(d, vazia(d.familias.slice(0, 3).flat()), {}), onde);
+  }
+  for (const { tab, desafio: d, onde } of fasesDe('bingo')) {
+    const uma = tab.grupos.map((g) => g.palavras[0]);
+    assert.ok(d.meta >= 4 && L.cumpriuDesafio(d, vazia(uma), {}) && !L.cumpriuDesafio(d, vazia(uma.slice(1)), {}), onde);
+  }
+});
+
 test('neblina, golpes e baú', () => {
   const t = L.montarTabuleiro('canoa'), g = { a: [], r: [], d: {} };
   assert.equal(L.semNeblina(t, g).size, 0);

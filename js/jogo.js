@@ -9,6 +9,7 @@
     repetida: ['Essa você já achou!', 'De novo? Papagaio aqui sou eu!', 'Repetida não vale.'],
     desconhecida: ['Essa eu não conheço…', 'Hmm, não tem no meu dicionário.', 'Isso é papagaiês?'],
     letras: ['Faltou letra aí.'],
+    fora: ['Essa existe, mas não está no quadro.', 'Boa ideia, mas o quadro quer outra.'],
     palavrao: ['Opa! Tem criança no ninho!', 'Olha essa boca!', 'Tapa o ouvido, Lero!'],
   };
   const um = (l) => l[Math.floor(Math.random() * l.length)];
@@ -49,7 +50,7 @@
     // O dicionário e as fases mudam com o tempo: do progresso antigo fica só o que ainda está no quadro.
     for (const k of ['a', 'r']) g[k] = g[k].filter((n) => tab.conjunto.has(n));
     g.b = g.b.filter((n) => L.avaliar(tab, n, [], []) === 'bonus');
-    J = { ...o, g, tab, desafio, ordem: L.embaralharLetras(palavra), dedo: [], combo: 0, comboAte: 0, xp: 0, sementes: 0, acertos: [], inicio: Date.now(), certas: 0, dobro: 0, premiada: '', roubada: -1, espera: desafio.tipo === 'mare' ? L.TEMPO_MARE : L.MACACO.chega, estrelasAntes: g.e, festejou: total(tab, g) };
+    J = { ...o, g, tab, desafio, ordem: L.embaralharLetras(L.mesa(desafio, tab, g) || tab.letras), dedo: [], virou: '', virada: false, combo: 0, comboAte: 0, xp: 0, sementes: 0, acertos: [], inicio: Date.now(), certas: 0, dobro: 0, premiada: '', roubada: -1, espera: { mare: L.TEMPO_MARE, memoria: L.TEMPO_MEMORIA }[desafio.tipo] || L.MACACO.chega, estrelasAntes: g.e, festejou: total(tab, g) };
     sortearPremiada();
     if (feitas()) darEstrelas(o.modo === 'relogio' ? 0 : L.estrelas(feitas(), tab.palavras.length));
   };
@@ -62,7 +63,7 @@
     if (!J) return L.ir('inicio', true);
     L.fundo(J.modo === 'jornada' ? J.mundo : J.modo === 'relogio' ? 'carnaval' : J.modo === 'diario' ? 'ladeira' : 'floresta');
     const titulo = J.modo === 'jornada' ? `${L.mundo(J.mundo).nome} ${J.fase + 1}` : J.modo === 'relogio' ? `Rodada ${J.g.rodada}` : NOMES[J.modo];
-    const n = J.tab.letras.length, relogio = J.modo === 'relogio';
+    const relogio = J.modo === 'relogio';
     tela.innerHTML = `<div class="jogo">
 <div class="jt"><button class="redondo" data-j="sair" aria-label="Voltar">${L.icone('voltar')}</button><h1>${titulo}</h1><span class="ficha">${L.icone('semente')}<span class="num" id="sementes">${L.fmt(E.s.sementes)}</span></span><button class="redondo" data-j="pausa" aria-label="Pausa e ajustes">${L.icone('pausa')}</button></div>
 <section class="placar painel" aria-label="Placar"></section>
@@ -70,7 +71,7 @@
 <section class="mesa" aria-label="Suas letras">
 <div class="dono">${L.lero({ poleiro: false }).replace('viewBox="0 -34 250 384"', 'viewBox="20 -20 215 300"')}<p class="fala" aria-live="polite"></p><button class="bt pequeno folha seguir" data-j="seguir" hidden></button></div>
 <div class="escrita" aria-live="off"></div>
-<div class="letras ${n > 6 ? '' : 'uma'}" style="--n:${n};--col:${n > 6 ? Math.ceil(n / 2) : n}"></div>
+<div class="letras"></div>
 <div class="acoes"><button class="bt claro" data-j="apagar" aria-label="Apagar">${L.icone('apagar')}</button><button class="bt mar" data-j="embaralhar" aria-label="Embaralhar">${L.icone('embaralhar')}</button><button class="bt" data-j="enviar">Enviar</button></div>
 <div class="dicas"><button data-j="letra" aria-label="Uma letra, ${L.PRECO_DICA.letra} sementes">${L.icone('letra')}Letra <span class="preco">${L.icone('semente')}${L.PRECO_DICA.letra}</span></button><button data-j="letras" aria-label="Três letras ao acaso, ${L.PRECO_DICA.letras} sementes">${L.icone('pecas')}3 letras <span class="preco">${L.icone('semente')}${L.PRECO_DICA.letras}</span></button><button data-j="palavra">${L.icone('palavra')}Palavra <span class="preco">${L.icone('semente')}${L.PRECO_DICA.palavra}</span></button>${relogio ? `<button data-j="tempo">${L.icone('relogio')}+20 s <span class="preco">${L.icone('semente')}${L.PRECO_DICA.tempo}</span></button>` : ''}</div>
 <p class="atalhos"><kbd>Enter</kbd> envia, <kbd>Espaço</kbd> embaralha, <kbd>Backspace</kbd> apaga</p>
@@ -110,16 +111,20 @@
       return `<div class="grupo ${falta ? '' : 'completo'}" data-tam="${gr.tamanho}"><h2><em>${gr.palavras.length}</em>${gr.palavras.length > 1 ? 'palavras' : 'palavra'} de ${tamanho(gr)} letras<span>${falta ? (falta > 1 ? `faltam ${falta}` : 'falta 1') : 'completo'}</span></h2><div class="vagas">${gr.palavras.map((n) => (ve && !ve.has(n) ? '<span class="vaga nevoa" aria-hidden="true"><i></i></span>' : vaga(n, fim))).join('')}</div></div>`;
     }).join('') + `<p class="extras" ${g.b.length ? '' : 'hidden'}>${plural(g.b.length, 'bônus', 'bônus')}: ${g.b.map(L.escrever).join(', ')}</p>`;
   };
-  // Posições que já aparecem: as das dicas e a que o desafio da fase entrega.
-  const abertas = (n) => {
-    const deGraca = { iniciais: 0, finais: n.length - 1 }[J.desafio.tipo], d = J.g.d[n] || [];
-    return deGraca === undefined || d.includes(deGraca) ? d : [...d, deGraca];
-  };
+  // Posições que já aparecem: as das dicas e as que o desafio da fase entrega.
+  const abertas = (n) => [...new Set([...(J.g.d[n] || []), ...L.entregues(J.desafio, n, J.g)])];
+  const chegou = () => feitas() >= J.desafio.chega;
   const vaga = (n, fim) => {
-    const { g, tab } = J, achada = g.a.includes(n), revelada = g.r.includes(n), mostra = achada || revelada || fim;
+    const { g, tab, desafio: d } = J, achada = g.a.includes(n), revelada = g.r.includes(n), mostra = achada || revelada || fim;
     const letras = [...L.escrever(n)], dicas = abertas(n);
-    const classe = achada ? 'achada' + (n.length === tab.letras.length ? ' toda' : '') : revelada ? 'revelada' : fim ? 'perdida' : J.desafio.palavras?.includes(n) ? 'dourada' : '';
-    return `<span class="vaga ${classe}" data-n="${mostra ? n : ''}" ${mostra ? `role="img" aria-label="${L.escrever(n)}"` : 'aria-hidden="true"'}>${letras.map((l, i) => `<i class="${!mostra && dicas.includes(i) ? 'dica' : ''}">${mostra || dicas.includes(i) ? l : ''}</i>`).join('')}</span>`;
+    const classe = achada ? 'achada' + (n.length === tab.tamanho ? ' toda' : '') : revelada ? 'revelada' : fim ? 'perdida' : d.palavras?.includes(n) ? 'dourada' : d.tipo === 'visita' && !chegou() && !L.cabe(n, d.base) ? 'espera' : '';
+    const par = d.familias ? d.familias.findIndex((f) => f.includes(n)) : -1, estrela = d.curingas?.includes(n) ? L.descobertas(n, tab.letras)[0] : -1;
+    // Pistas de cada casa: a cor da letra, o lugar do curinga e o que bate com o segredo do cofre.
+    const pista = (i) => [
+      !mostra && dicas.includes(i) ? 'dica' : d.cores && !mostra ? `cor cor${d.cores[n[i]]}` : '',
+      i === estrela && 'estrela', achada && d.tipo === 'cofre' && n[i] === d.chave[i] && 'certa',
+    ].filter(Boolean).join(' ');
+    return `<span class="vaga ${classe} ${par >= 0 ? `par par${par}` : ''}" data-n="${mostra ? n : ''}" ${mostra ? `role="img" aria-label="${L.escrever(n)}"` : 'aria-hidden="true"'}>${letras.map((l, i) => `<i class="${pista(i)}">${mostra || dicas.includes(i) ? l : i === estrela ? '★' : ''}</i>`).join('')}</span>`;
   };
   const elVaga = (n) => {
     const i = J.tab.palavras.indexOf(n);
@@ -128,16 +133,25 @@
 
   // Letra misteriosa: a peça mostra “?” até aparecer numa palavra do quadro.
   const oculta = (l) => J.desafio.tipo === 'misterio' && l === J.desafio.letra && !J.fim && ![...J.g.a, ...J.g.r].some((n) => n.includes(l));
-  const face = (l) => (oculta(l) ? '?' : l);
+  const face = (l) => (oculta(l) ? '?' : l === '*' ? J.virou || '★' : l);
+  const nome = (l) => (oculta(l) ? 'misteriosa' : l === '*' ? 'curinga' : l.toUpperCase());
+  const daLetra = (l) => [E.s.loja.peca, l === '*' && 'curinga', J.desafio.cores && `cor${J.desafio.cores[l]}`];
+  const CORES = ['vermelha, círculo', 'verde, triângulo', 'amarela, quadrado'];
   const pintarLetras = () => {
-    $('.letras').innerHTML = [...J.ordem].map((l, i) => {
-      const levou = i === J.roubada, classes = [E.s.loja.peca, J.dedo.includes(i) && 'usada', oculta(l) && 'oculta', levou && 'roubada', l === J.premiada && 'premiada'].filter(Boolean).join(' ');
-      return `<button class="peca ${classes}" data-i="${i}" aria-label="${levou ? `O macaco levou o ${l.toUpperCase()}` : `Letra ${oculta(l) ? 'misteriosa' : l.toUpperCase()}${l === J.premiada ? ', vale o dobro' : ''}`}">${levou ? L.rival('macaco') : face(l)}</button>`;
+    const el = $('.letras'), t = J.ordem.length, gelo = J.desafio.tipo === 'gelo';
+    // O número de peças muda no meio da partida: visita, intrusa e faxina.
+    el.classList.toggle('uma', t <= 6);
+    el.style.setProperty('--n', t);
+    el.style.setProperty('--col', t > 6 ? Math.ceil(t / 2) : t);
+    el.innerHTML = [...J.ordem].map((l, i) => {
+      const presa = i === J.roubada, classes = [...daLetra(l), J.dedo.includes(i) && 'usada', oculta(l) && 'oculta', presa && (gelo ? 'gelada' : 'roubada'), J.virada && 'virada', l === J.premiada && 'premiada'].filter(Boolean).join(' ');
+      const dito = presa ? (gelo ? `${nome(l)} congelada` : `O macaco levou o ${nome(l)}`) : J.virada ? 'Letra virada' : l === '*' ? 'Curinga, vale qualquer letra' : `Letra ${nome(l)}${l === J.premiada ? ', vale o dobro' : ''}${J.desafio.cores ? `, ${CORES[J.desafio.cores[l]]}` : ''}`;
+      return `<button class="peca ${classes}" data-i="${i}" aria-label="${dito}">${presa && !gelo ? L.rival('macaco') : J.virada ? '' : l === '*' ? '★' : face(l)}</button>`;
     }).join('');
   };
   const pintarEscrita = () => {
     const el = $('.escrita');
-    el.innerHTML = J.dedo.length ? J.dedo.map((i, p) => `<button class="peca ${E.s.loja.peca}" data-p="${p}" aria-label="Tirar ${oculta(J.ordem[i]) ? 'a misteriosa' : J.ordem[i].toUpperCase()}">${face(J.ordem[i])}</button>`).join('') : '<span class="vazio">Toque nas letras ou digite</span>';
+    el.innerHTML = J.dedo.length ? J.dedo.map((i, p) => `<button class="peca ${daLetra(J.ordem[i]).filter(Boolean).join(' ')}" data-p="${p}" aria-label="Tirar ${nome(J.ordem[i])}">${face(J.ordem[i])}</button>`).join('') : '<span class="vazio">Toque nas letras ou digite</span>';
     document.querySelectorAll('.letras .peca').forEach((p, i) => p.classList.toggle('usada', J.dedo.includes(i)));
   };
   const pintarPlacar = () => {
@@ -160,7 +174,7 @@
     const feito = L.progressoDoDesafio(d, g, J);
     // Ao repetir a fase o prêmio não volta, mas o chefão e a charada voltam.
     const pago = d.rival || d.chave ? feito >= d.meta : !!(g.m && d.meta);
-    el.className = `desafio ${d.chave ? 'charada' : ''} ${pago ? 'cumprido' : ''}`;
+    el.className = `desafio ${d.charada ? 'charada' : ''} ${pago ? 'cumprido' : ''}`;
     if (d.rival) {
       const vida = pago ? 0 : Math.max(0, d.meta - feito);
       el.innerHTML = `${L.rival(d.mundo)}<span class="vida"><b>${d.rival.nome}</b><span class="barra" style="--p:${(vida / d.meta) * 100}"><i></i></span></span><span class="conta">${pago ? 'Vencido!' : `${vida} de vida`}</span>`;
@@ -169,6 +183,7 @@
     const conta = pago ? (d.chave ? `Era ${L.escrever(d.chave)}!` : 'Cumprido!') : CONTAS[d.tipo]?.(d, g, Math.min(feito, d.meta || 0));
     el.innerHTML = `${L.icone(d.icone)}<b>${d.nome}</b>${conta ? `<span class="conta">${conta}</span>` : ''}`;
   };
+  const casinhas = (itens, feita = Boolean) => `<span class="casinhas">${itens.map((x) => `<i class="${feita(x) ? 'feita' : ''}">${x}</i>`).join('')}</span>`;
   // O que a faixa do desafio mostra ao lado do nome.
   const CONTAS = {
     ouro: (d, g) => `${d.palavras.filter((n) => g.a.includes(n)).length} de 3`,
@@ -182,6 +197,16 @@
     adivinha: (d, g) => (g.r.includes(d.chave) ? `Era ${L.escrever(d.chave)}.` : d.charada),
     premiada: () => (J.premiada ? `${J.premiada.toUpperCase()} vale o dobro` : ''),
     tropeco: (d, g, feito) => `${feito} de ${d.meta} sem errar`,
+    curinga: (d, g) => `${d.curingas.filter((n) => g.a.includes(n)).length} de ${d.curingas.length} com ★`,
+    cores: () => 'cor da casa = cor da letra',
+    visita: (d) => (chegou() ? `O ${d.letra.toUpperCase()} chegou!` : `Chega em ${plural(d.chega - feitas(), 'palavra', 'palavras')}`),
+    intrusa: (d) => (feitas() >= d.sai ? `Era o ${d.letra.toUpperCase()}!` : `Vai embora em ${plural(d.sai - feitas(), 'palavra', 'palavras')}`),
+    faxina: () => plural(J.ordem.length, 'letra na mesa', 'letras na mesa'),
+    cofre: (d, g) => (g.r.includes(d.chave) ? `Era ${L.escrever(d.chave)}.` : casinhas([...L.escrever(d.chave)].map((l, i) => (L.abertasDoCofre(d.chave, g.a).includes(i) ? l : '')))),
+    gemeas: (d, g, feito) => `${feito} de ${d.meta} famílias`,
+    bingo: (d, g) => casinhas(J.tab.grupos.map((gr) => gr.tamanho), (t) => g.a.some((n) => n.length === t)),
+    memoria: () => (J.virada ? 'Embaralhe para espiar' : `Viram em ${Math.max(0, Math.ceil(J.espera))} s`),
+    gelo: () => (J.roubada >= 0 ? `O ${J.ordem[J.roubada].toUpperCase()} congelou!` : 'Que frio…'),
     bau: (d, g) => (J.dobro ? `Dobro em ${plural(J.dobro, 'palavra', 'palavras')}` : `Abre em ${3 - (g.a.length % 3)}`),
   };
   // Paga a meta do desafio, uma vez por fase.
@@ -226,10 +251,14 @@
     const uteis = [...new Set(faltando().join(''))], outras = uteis.filter((l) => l !== J.premiada);
     J.premiada = um(outras.length ? outras : uteis) || '';
   };
+  // Peças que podem sumir por um tempo sem deixar o quadro impossível.
+  const dispensaveis = () => {
+    const falta = faltando();
+    return [...J.ordem].map((_, i) => i).filter((i) => !J.dedo.includes(i) && falta.some((n) => L.cabe(n, J.ordem.slice(0, i) + J.ordem.slice(i + 1))));
+  };
   const roubar = () => {
     J.espera = L.MACACO.fica;
-    // Só leva letra que ainda deixa alguma palavra possível.
-    const falta = faltando(), livres = [...J.ordem].map((_, i) => i).filter((i) => !J.dedo.includes(i) && falta.some((n) => L.cabe(n, J.ordem.slice(0, i) + J.ordem.slice(i + 1))));
+    const livres = dispensaveis();
     if (!livres.length) return;
     J.roubada = um(livres);
     L.som.tocar('repetida');
@@ -245,6 +274,35 @@
     J.roubada = -1;
     pintarLetras();
     pintarDesafio();
+  };
+  const congelar = (n) => {
+    const usadas = dispensaveis().filter((i) => n.includes(J.ordem[i]));
+    if (!usadas.length) return;
+    J.roubada = um(usadas);
+    J.espera = L.TEMPO_GELO;
+    pintarLetras();
+  };
+  const virar = () => {
+    J.virada = true;
+    L.som.tocar('embaralhar');
+    pintarLetras();
+    pintarDesafio();
+    L.dizer($('#tela'), 'Viraram! Lembra onde estão?');
+    if (!L.calmo()) gsap.from('.letras .peca', { rotationY: 180, duration: 0.45, stagger: 0.05, ease: 'power2.out', clearProps: 'transform' });
+  };
+  // Põe na mesa as letras que a fase pede agora. Devolve o que o Lero tem a dizer, se algo mudou.
+  const arrumar = () => {
+    const mesa = L.mesa(J.desafio, J.tab, J.g), antes = J.ordem, nova = mesa && L.arrumarMesa(antes, mesa);
+    if (!mesa || nova === antes) return '';
+    porNaMesa(nova);
+    pintarLetras();
+    if (J.desafio.tipo === 'visita') {
+      if (!L.calmo()) gsap.from('.letras .peca:last-child', { y: -160, rotation: 200, duration: 0.8, ease: 'bounce.out', clearProps: 'all' });
+      return `Chegou o ${J.desafio.letra.toUpperCase()}! Agora tem palavra nova.`;
+    }
+    if (J.desafio.tipo === 'intrusa') return `A intrusa era o ${J.desafio.letra.toUpperCase()}! Já foi tarde.`;
+    const foram = [...L.arrumarMesa(nova, antes).slice(nova.length).toUpperCase()];
+    return `Varri o ${foram.length > 1 ? `${foram.slice(0, -1).join(', ')} e o ${foram.at(-1)}` : foram[0]}! Não ${foram.length > 1 ? 'servem' : 'serve'} mais.`;
   };
   const onda = () => {
     J.espera = L.TEMPO_MARE;
@@ -270,13 +328,19 @@
     J.dobro = 2;
     return 'No baú: 2 palavras em dobro!';
   };
-  // Macaco e maré andam pelo relógio da partida, que para quando há janela aberta.
+  // Tudo isto anda pelo relógio da partida, que para quando há janela aberta.
+  const VEZ = {
+    mare: () => onda(),
+    macaco: () => (J.roubada >= 0 ? devolver() : roubar()),
+    memoria: () => !J.virada && virar(),
+    gelo: () => devolver(),
+  };
   const andarBichos = (dt) => {
     const { tipo } = J.desafio;
-    if ((tipo !== 'macaco' && tipo !== 'mare') || !faltando().length) return;
+    if (!VEZ[tipo] || !faltando().length) return;
     const antes = Math.ceil(J.espera);
     J.espera -= dt;
-    if (J.espera <= 0) { if (tipo === 'mare') onda(); else if (J.roubada >= 0) devolver(); else roubar(); } else if (tipo === 'mare' && Math.ceil(J.espera) !== antes) pintarDesafio();
+    if (J.espera <= 0) VEZ[tipo](); else if ((tipo === 'mare' || (tipo === 'memoria' && !J.virada)) && Math.ceil(J.espera) !== antes) pintarDesafio();
   };
   const pintarCombo = () => {
     const el = $('.combo');
@@ -301,11 +365,12 @@
   };
 
   // ---------- Escrever ----------
-  const tocarPeca = (i) => {
+  const tocarPeca = (i, virou = '') => {
     if (J.fim) return;
-    if (i === J.roubada) return L.dizer($('#tela'), 'Essa está com o macaco!', 'ruim');
+    if (i === J.roubada) return L.dizer($('#tela'), J.desafio.tipo === 'gelo' ? 'Essa congelou! Ache outra palavra.' : 'Essa está com o macaco!', 'ruim');
     const p = J.dedo.indexOf(i);
     if (p >= 0) return apagar(p);
+    if (J.ordem[i] === '*') J.virou = virou; // pelo teclado, o curinga já sabe que letra é
     L.som.tocar('peca', J.dedo.length);
     L.vibrar(8);
     J.dedo.push(i);
@@ -321,16 +386,19 @@
   const embaralhar = () => {
     if (J.fim) return;
     L.som.tocar('embaralhar');
+    if (J.desafio.tipo === 'memoria') { J.virada = false; J.espera = L.TEMPO_MEMORIA; pintarDesafio(); }
     trocarLugares();
   };
-  const trocarLugares = () => {
-    const escrito = J.dedo.map((i) => J.ordem[i]), levada = J.ordem[J.roubada];
-    J.ordem = L.embaralharLetras(J.tab.letras, J.ordem);
-    // O que já estava escrito continua escrito, agora apontando para as novas posições.
-    const livres = [...J.ordem].map((l, i) => [l, i]);
-    const pegar = (l) => livres.splice(livres.findIndex(([x]) => x === l), 1)[0][1];
-    J.dedo = escrito.map(pegar);
+  // Troca as peças da mesa. O que já estava escrito continua escrito, apontando para as novas posições.
+  const porNaMesa = (ordem) => {
+    const escrito = J.dedo.map((i) => J.ordem[i]), levada = J.ordem[J.roubada], livres = [...ordem].map((l, i) => [l, i]);
+    const pegar = (l) => { const k = livres.findIndex(([x]) => x === l); return k < 0 ? -1 : livres.splice(k, 1)[0][1]; };
+    J.ordem = ordem;
+    J.dedo = escrito.map(pegar).filter((i) => i >= 0);
     J.roubada = levada ? pegar(levada) : -1;
+  };
+  const trocarLugares = () => {
+    porNaMesa(L.embaralharLetras(J.ordem, J.ordem));
     pintarLetras();
     pintarEscrita();
     if (!L.calmo()) gsap.from('.letras .peca', { x: () => gsap.utils.random(-90, 90), y: () => gsap.utils.random(-30, 30), rotation: () => gsap.utils.random(-180, 180), duration: 0.42, ease: 'back.out(1.5)', clearProps: 'transform' });
@@ -339,12 +407,13 @@
   // ---------- Enviar ----------
   const enviar = () => {
     if (J.fim || !J.dedo.length) return;
-    const n = J.dedo.map((i) => J.ordem[i]).join(''), tela = $('#tela');
+    const escrito = J.dedo.map((i) => J.ordem[i]).join(''), tela = $('#tela');
+    const n = escrito.includes('*') ? L.resolverCuringa(J.tab, escrito, [...J.g.a, ...J.g.r], J.g.b, J.virou) : escrito;
     const tipo = J.g.r.includes(n) ? 'repetida' : L.avaliar(J.tab, n, J.g.a, J.g.b);
     if (tipo === 'alvo' || tipo === 'letroca' || tipo === 'bonus') return acertar(n, tipo);
 
-    L.som.tocar(tipo === 'repetida' ? 'repetida' : tipo === 'palavrao' ? 'lero' : 'erro');
-    L.vibrar(tipo === 'repetida' ? 20 : [30, 40, 30]);
+    L.som.tocar(tipo === 'repetida' || tipo === 'fora' ? 'repetida' : tipo === 'palavrao' ? 'lero' : 'erro');
+    L.vibrar(tipo === 'repetida' || tipo === 'fora' ? 20 : [30, 40, 30]);
     L.dizer(tela, tipo === 'curta' ? `Precisa de ${J.tab.minimo} letras ou mais.` : um(FALAS[tipo]), 'ruim');
     L.humor(tela, tipo === 'palavrao' ? 'tapado' : 'nega', tipo === 'palavrao' ? 1800 : 600);
     if (tipo === 'desconhecida') { J.combo = 0; J.certas = 0; pintarCombo(); pintarDesafio(); }
@@ -353,7 +422,7 @@
     const esc = $('.escrita');
     esc.classList.remove('treme'); void esc.offsetWidth; esc.classList.add('treme');
     const quem = J;
-    if (tipo !== 'curta') setTimeout(() => { if (J === quem && J.dedo.map((i) => J.ordem[i]).join('') === n) { J.dedo = []; pintarEscrita(); } }, 330);
+    if (tipo !== 'curta') setTimeout(() => { if (J === quem && J.dedo.map((i) => J.ordem[i]).join('') === escrito) { J.dedo = []; pintarEscrita(); } }, 330);
   };
 
   const rolarAte = (v) => {
@@ -374,6 +443,9 @@
     const sementes = J.g.rep ? 0 : tipo === 'letroca' ? 5 : tipo === 'bonus' ? 2 : (n.length >= 5 ? 1 : 0) + (J.desafio.palavras?.includes(n) ? L.SEMENTES_OURO : 0);
     const misteriosa = J.desafio.tipo === 'misterio' && oculta(J.desafio.letra);
     const origem = [...document.querySelectorAll('.escrita .peca')].map((p) => p.getBoundingClientRect());
+
+    const { chave } = J.desafio, doCofre = () => (J.desafio.tipo === 'cofre' ? L.abertasDoCofre(chave, J.g.a).length : 0);
+    const abertasAntes = doCofre(), feitoAntes = L.progressoDoDesafio(J.desafio, J.g, J);
 
     J.g.p += pontos;
     J.xp += xp;
@@ -403,8 +475,11 @@
     const estrelas = J.modo === 'relogio' ? 0 : L.estrelas(feitas(), J.tab.palavras.length);
     const novas = darEstrelas(estrelas), cumpriu = conferirDesafio(), descobriu = misteriosa && !oculta(J.desafio.letra);
     const devolveu = J.roubada >= 0 && J.ordem[J.roubada].toUpperCase(), dano = !J.desafio.rival ? 0 : tipo === 'bonus' ? 1 : L.golpe(n, J.desafio.tamanho);
+    const abriu = doCofre() - abertasAntes, avancou = L.progressoDoDesafio(J.desafio, J.g, J) > feitoAntes;
     if (devolveu) devolver();
+    if (J.desafio.tipo === 'gelo' && tipo !== 'bonus') congelar(n);
     if (tipo !== 'bonus') sortearPremiada();
+    const mudouMesa = arrumar();
     const bau = J.desafio.tipo === 'bau' && tipo !== 'bonus' && J.g.a.length % 3 === 0 && faltando().length ? baus() : '';
 
     // Som e animação
@@ -419,14 +494,19 @@
     const ganhou = (J.desafio.premio || L.PREMIO_DESAFIO).sementes, caiu = dePe && L.progressoDoDesafio(J.desafio, J.g) >= J.desafio.meta, golpeou = dePe && !caiu;
     // O primeiro que valer é o que o Lero fala.
     const [, recado, tom = 'bom'] = [
-      [cumpriu || caiu, `${J.desafio.rival?.derrota || (J.desafio.chave ? 'Adivinhou!' : 'Desafio cumprido!')}${cumpriu ? ` +${ganhou} sementes` : ''}`, 'top'],
+      [cumpriu || caiu, `${J.desafio.rival?.derrota || ({ adivinha: 'Adivinhou!', cofre: 'Abriu o cofre!', bingo: 'BINGO!' }[J.desafio.tipo] || 'Desafio cumprido!')}${cumpriu ? ` +${ganhou} sementes` : ''}`, 'top'],
       [tipo === 'letroca', golpeou ? `LETROCA! Golpe de ${dano}!` : 'LETROCA!', 'top'],
       [bau, bau, 'top'],
+      [mudouMesa, mudouMesa, 'top'],
       [tipo === 'bonus', `“${L.escrever(n)}” é bônus! +2 sementes`],
       [descobriu, `A misteriosa era ${J.desafio.letra?.toUpperCase()}!`],
-      [devolveu, `O macaco devolveu o ${devolveu}!`],
+      [devolveu && J.desafio.tipo === 'macaco', `O macaco devolveu o ${devolveu}!`],
       [J.desafio.palavras?.includes(n) && !J.g.rep, `Palavra de ouro! +${L.SEMENTES_OURO} sementes`],
       [faltam === 1, 'Só falta uma!'],
+      [abriu > 0, abriu > 1 ? `Clique! ${abriu} casas do cofre abertas!` : 'Clique! Abriu uma casa do cofre!'],
+      [avancou && J.desafio.tipo === 'gemeas', 'Família completa!'],
+      [avancou && J.desafio.tipo === 'bingo', `Marquei o ${n.length} na cartela!`],
+      [J.desafio.curingas?.includes(n), `Curinga virou ${L.escrever(n)[L.descobertas(n, J.tab.letras)[0]]?.toUpperCase()}!`],
       [golpeou, dano < 2 ? 'Fez cócegas!' : dano < 4 ? 'Toma essa!' : 'Que tombo!'],
       [elos > 1, `Corrente de ${elos}!`],
       [vezes > 1, 'Valeu em dobro!'],
@@ -562,6 +642,7 @@
     J.g.dicas++;
     darEstrelas(J.modo === 'relogio' ? 0 : L.estrelas(feitas(), J.tab.palavras.length));
     L.som.tocar('dica');
+    const mudouMesa = arrumar();
     pintarLetras();
     pintarEscrita();
     pintarQuadro();
@@ -570,7 +651,7 @@
     const v = elVaga(n);
     rolarAte(v);
     v.classList.add('pisca');
-    L.dizer($('#tela'), `Era “${L.escrever(n)}”.`, 'bom');
+    L.dizer($('#tela'), `Era “${L.escrever(n)}”. ${mudouMesa}`, 'bom');
     E.conferirMedalhas();
     E.salvar();
     if (!faltando().length) concluirQuadro();
@@ -757,8 +838,10 @@
     else if (k === 'Escape') { if (J.dedo.length) { J.dedo = []; pintarEscrita(); } else pausa(); }
     else if (k.length === 1) {
       const l = L.normalizar(k);
-      const i = [...J.ordem].findIndex((x, p) => x === l && p !== J.roubada && !J.dedo.includes(p));
+      const achar = (c) => [...J.ordem].findIndex((x, p) => x === c && p !== J.roubada && !J.dedo.includes(p));
+      const i = achar(l), c = /^[a-z]$/.test(l) ? achar('*') : -1;
       if (i >= 0) tocarPeca(i);
+      else if (c >= 0) tocarPeca(c, l);
       else if (/^[a-z]$/.test(l)) { L.som.tocar('apagar'); $('.escrita').classList.remove('treme'); void $('.escrita').offsetWidth; $('.escrita').classList.add('treme'); }
     }
   });
