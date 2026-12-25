@@ -59,7 +59,7 @@
   L.tipoDaFase = (mundo, fase) => LETROCA_FASES.desafios[mundo].split(' ')[fase];
 
   // Golpe no chefão: palavra curta faz cócegas, longa derruba, e a letroca é golpe especial.
-  const GOLPE = { 3: 1, 4: 2, 5: 4, 6: 6, 7: 9, 8: 12 };
+  const GOLPE = { 3: 1, 4: 2, 5: 4, 6: 6, 7: 9, 8: 12, 9: 15, 10: 19 };
   L.golpe = (n, tamanho) => GOLPE[n.length] + (n.length === tamanho ? 5 : 0);
 
   // Quantas palavras seguidas, contando do fim, começam com a última letra da anterior.

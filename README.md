@@ -14,7 +14,7 @@ Funciona no celular e no computador, direto no navegador. Dá para instalar na t
 
 ## O que tem
 
-- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema, quase todas têm uma variação (são 27, de letra curinga e pista de cores a macaco ladrão, cofre e bingo) e cada mundo termina com um chefão.
+- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema, quase todas têm uma variação (são 27, de letra curinga e pista de cores a macaco ladrão, cofre e bingo) e cada mundo termina com um chefão. As palavras crescem no fim de cada mundo e chegam a 10 letras.
 - **Desafio do dia**: o mesmo quadro para todo mundo, com resultado para copiar e mandar aos amigos.
 - **Contra o relógio**: rodadas cada vez maiores, e cada palavra devolve segundos.
 - **Treino**: de 5 a 8 letras, sem pressa.

@@ -100,7 +100,7 @@
   };
 
   // ---------- Pontos ----------
-  const PONTOS = { 3: 30, 4: 60, 5: 100, 6: 160, 7: 240, 8: 340 };
+  const PONTOS = { 3: 30, 4: 60, 5: 100, 6: 160, 7: 240, 8: 340, 9: 460, 10: 600 };
   L.JANELA_COMBO = 15000;
   L.multiplicador = (combo) => 1 + Math.min(Math.max(combo - 1, 0), 8) * 0.25;
   L.pontuar = (n, tipo, combo) => {

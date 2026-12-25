@@ -24,7 +24,7 @@
   const num = (x, padrao = 0) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : padrao);
   const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
   const lista = (x) => (Array.isArray(x) ? x : []);
-  const palavras = (x) => lista(x).filter((p) => typeof p === 'string' && /^[a-z]{3,8}$/.test(p));
+  const palavras = (x) => lista(x).filter((p) => typeof p === 'string' && /^[a-z]{3,10}$/.test(p));
   const numeros = (modelo, x) => Object.fromEntries(Object.keys(modelo).map((k) => [k, num(obj(x)[k], modelo[k])]));
   const mapa = (x, chave, valor) => Object.fromEntries(Object.entries(obj(x)).filter(([k]) => chave.test(k)).map(([k, v]) => [k, valor(v)]).filter(([, v]) => v !== null));
   const texto = (x, forma) => (typeof x === 'string' && forma.test(x) ? x : '');
@@ -33,7 +33,7 @@
   const partida = (x) => ({
     e: Math.min(3, num(obj(x).e)), p: num(obj(x).p), dicas: num(obj(x).dicas), rep: num(obj(x).rep), m: Math.min(1, num(obj(x).m)), t: num(obj(x).t),
     a: palavras(obj(x).a), b: palavras(obj(x).b), r: palavras(obj(x).r), c: palavras(obj(x).c),
-    d: mapa(obj(x).d, /^[a-z]{3,8}$/, (v) => lista(v).filter((n) => Number.isInteger(n) && n >= 0 && n < 8)),
+    d: mapa(obj(x).d, /^[a-z]{3,10}$/, (v) => lista(v).filter((n) => Number.isInteger(n) && n >= 0 && n < 10)),
   });
   const aberta = (x) => {
     const palavra = texto(obj(x).palavra, /^[a-z]{5,8}$/);

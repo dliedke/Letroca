@@ -53,6 +53,17 @@ test('jornada: 8 mundos de 12 fases jogáveis, sem conjunto de letras repetido',
   assert.equal(chaves.size, 96);
 });
 
+test('jornada: as palavras crescem no fim de cada mundo, até 10 letras', () => {
+  let chefao = 0;
+  for (const m of L.MUNDOS) {
+    const t = L.jornada[m.id].map((w) => w.length), fim = t.slice(8);
+    assert.ok(fim.every((n, i) => !i || n >= fim[i - 1]), `${m.id}: ${t}`);
+    assert.ok(t.slice(0, 11).every((n) => n < t[11]), `${m.id}: ${t}`);
+    assert.ok(t[11] >= chefao && t[11] <= 10, `${m.id}: ${t}`);
+    chefao = t[11];
+  }
+});
+
 test('desafios: um por fase, sempre igual, possível e sem repetir em seguida', () => {
   let anterior = '';
   const vistos = new Set();
@@ -239,6 +250,7 @@ test('estrelas: 40%, 70% e 100%', () => {
 test('pontos sobem com tamanho e combo, com teto', () => {
   assert.ok(L.pontuar('casa', 'alvo', 1) > L.pontuar('asa', 'alvo', 1));
   assert.ok(L.pontuar('casa', 'alvo', 3) > L.pontuar('casa', 'alvo', 1));
+  for (let n = 4; n <= 10; n++) assert.ok(L.pontuar('a'.repeat(n), 'alvo', 1) > L.pontuar('a'.repeat(n - 1), 'alvo', 1) && L.golpe('a'.repeat(n), 11) > L.golpe('a'.repeat(n - 1), 11), n);
   assert.equal(L.multiplicador(9), 3);
   assert.equal(L.multiplicador(50), 3);
 });
@@ -353,6 +365,7 @@ test('progresso adulterado não carrega HTML para as telas', () => {
 test('salvar e reler não perde nada', () => {
   zerar();
   E.s.fases['praia-0'] = { e: 2, a: ['por'], b: ['tro'], r: ['pro'], c: ['opor'], d: { opor: [0, 2] }, p: 90, dicas: 1, rep: 2, m: 1, t: 33.5 };
+  E.s.fases['espaco-11'] = { e: 1, a: ['cintilante'], b: [], r: [], c: ['tecla'], d: { cintilante: [0, 9] }, p: 600, dicas: 2, rep: 0, m: 0, t: 0 };
   E.s.andamento.relogio = { e: 1, a: [], b: [], r: [], c: [], d: {}, p: 3, dicas: 0, rep: 0, m: 0, t: 0, palavra: 'praia', usadas: ['praia'], tamanho: 5, rodada: 3, total: 700, tempo: 41.5, xp: 12, sementes: 4 };
   E.s.ultima = { modo: 'jornada', mundo: 'praia', fase: 0 };
   E.s.missoes.prog = [4, 0, 1];

@@ -64,7 +64,7 @@
     L.fundo(J.modo === 'jornada' ? J.mundo : J.modo === 'relogio' ? 'carnaval' : J.modo === 'diario' ? 'ladeira' : 'floresta');
     const titulo = J.modo === 'jornada' ? `${L.mundo(J.mundo).nome} ${J.fase + 1}` : J.modo === 'relogio' ? `Rodada ${J.g.rodada}` : NOMES[J.modo];
     const relogio = J.modo === 'relogio';
-    tela.innerHTML = `<div class="jogo">
+    tela.innerHTML = `<div class="jogo ${J.tab.letras.length > 8 ? 'longa' : ''}">
 <div class="jt"><button class="redondo" data-j="sair" aria-label="Voltar">${L.icone('voltar')}</button><h1>${titulo}</h1><span class="ficha">${L.icone('semente')}<span class="num" id="sementes">${L.fmt(E.s.sementes)}</span></span><button class="redondo" data-j="pausa" aria-label="Pausa e ajustes">${L.icone('pausa')}</button></div>
 <section class="placar painel" aria-label="Placar"></section>
 <section class="quadro painel" aria-label="Palavras do quadro"></section>
@@ -145,7 +145,7 @@
     const el = $('.letras'), t = J.ordem.length, gelo = J.desafio.tipo === 'gelo';
     // O número de peças muda no meio da partida: visita, intrusa e faxina.
     el.classList.toggle('uma', t <= 6);
-    el.style.setProperty('--n', t);
+    $('.mesa').style.setProperty('--n', t); // vale também para a faixa da palavra escrita
     el.style.setProperty('--col', t > 6 ? Math.ceil(t / 2) : t);
     el.innerHTML = [...J.ordem].map((l, i) => {
       const presa = i === J.roubada, classes = [...daLetra(l), J.dedo.includes(i) && 'usada', oculta(l) && 'oculta', presa && (gelo ? 'gelada' : 'roubada'), J.virada && 'virada', l === J.premiada && 'premiada'].filter(Boolean).join(' ');
