@@ -336,6 +336,16 @@ test('progresso salvo com dados estranhos não derruba o jogo', () => {
   assert.equal(E.s.ajustes.sons, 0.8);
 });
 
+test('o Lero já vem falando, mas quem desligou a voz continua sem ela', () => {
+  zerar();
+  E.reler();
+  assert.equal(E.s.ajustes.fala, true);
+  E.s.ajustes.fala = false;
+  E.salvar();
+  E.reler();
+  assert.equal(E.s.ajustes.fala, false);
+});
+
 test('progresso adulterado não carrega HTML para as telas', () => {
   const mau = '"><img src=x onerror=alert(1)>';
   const p = { e: mau, a: [mau, 'por'], b: [mau], r: mau, c: [mau, 'pro'], d: { [mau]: [0], por: [mau, 1] }, p: mau, palavra: mau, tempo: mau };
