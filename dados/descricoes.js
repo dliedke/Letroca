@@ -47,8 +47,10 @@ ema|Prima brasileira do avestruz
 era|Período longo, como a dos dinossauros
 fãs|Gritam na porta do show
 fio|A pipa e o telefone antigo precisam dele
+gás|Sai do fogão e faz a bolha do refrigerante
 gel|Deixa o cabelo duro e espetado
 gol|A torcida grita quando a bola entra
+hem|O que se diz quando não se ouviu direito
 ida|A viagem antes da volta
 ímã|Gruda na porta da geladeira
 íon|Átomo com carga elétrica
@@ -65,6 +67,7 @@ mão|Tem cinco dedos e dá tchau
 mar|Água salgada que não acaba mais
 mas|Complete: eu queria ir, ___ choveu
 mau|Como é o lobo da história
+mel|A abelha faz
 mês|Janeiro é um, fevereiro é outro
 meu|Não é seu, é...
 mil|Um seguido de três zeros
@@ -82,6 +85,7 @@ olá|Palavra para cumprimentar quem chega
 opa|Dito por quem tropeçou
 ora|Complete: ___ bolas!
 ova|Cada bolinha do caviar
+ovo|A galinha bota
 pai|Ganha presente no segundo domingo de agosto
 pão|Sai quentinho da padaria
 par|Dois sapatos ou dois brincos
@@ -103,6 +107,7 @@ rim|Órgão que filtra o sangue
 rio|Água doce que corre para o mar
 rir|Reação de quem ouve uma boa piada
 rua|Por onde passam os carros
+rum|Bebida de pirata
 sai|Contrário de entra
 sal|Tempero branco que vem do mar
 são|Vem antes do João, na festa de junho
@@ -137,7 +142,9 @@ vil|Malvado, desprezível
 vip|Convidado especial, da área reservada
 vir|Contrário de ir
 vis|Malvados, desprezíveis
+voo|O que o avião faz no céu
 vós|Complete: eu, tu, ele, nós, ___
+xis|Letra que se fala ao tirar foto
 zen|Bem calmo, quase meditando
 abra|Começo da palavra mágica: ___cadabra
 açaí|Fruta roxa servida na tigela
@@ -165,6 +172,7 @@ ante|Diante de, na frente de
 anti|Complete: ___-herói
 após|O mesmo que depois
 apta|Capaz, preparada, no feminino
+apto|Pronto e capaz de fazer
 aqui|Neste lugar mesmo
 arca|Noé encheu de bichos
 arco|Dispara a flecha
@@ -184,10 +192,14 @@ auto|Peça de teatro como a da Compadecida
 aval|Garantia, aprovação de alguém
 aves|Galinha, pato e papagaio
 azul|Cor do céu sem nuvens
+baba|Escorre da boca de quem dorme de lado
 baço|Órgão que fica perto do estômago
 baía|Pedaço de mar que entra na terra
 bala|Doce embrulhado em papelzinho
+balé|Dança na ponta dos pés
+base|O que fica embaixo e sustenta tudo
 bata|Blusa larga e soltinha
+bela|A Fera se apaixonou por ela
 beta|Segunda letra do alfabeto grego
 bits|Os zeros e uns do computador
 bode|Marido da cabra
@@ -200,6 +212,7 @@ cada|Complete: ___ um com seu pedaço
 cadê|Onde está? O bebê adora esta brincadeira
 cães|Latem e abanam o rabo
 cair|Ir parar no chão sem querer
+cais|Lugar de amarrar os barcos
 caju|A castanha fica pendurada nele
 calo|Nasce no pé do sapato apertado
 cama|Móvel de dormir
@@ -251,6 +264,7 @@ duma|Contração de “de” com “uma”
 dura|Como é a pedra
 elas|Complete: nem eles, nem ___
 eles|Complete: nem elas, nem ___
+elmo|Capacete de cavaleiro medieval
 eras|Grandes períodos da história da Terra
 erro|O corretor marca de vermelho
 erva|A do chimarrão se chama mate
@@ -262,6 +276,9 @@ face|O outro nome do rosto
 fada|Tem varinha e realiza desejos
 fala|O que o papagaio tem de especial
 falo|Símbolo masculino de fertilidade na arte antiga
+fase|Cada etapa deste jogo
+feia|A bruxa das histórias costuma ser
+feio|O patinho que virou cisne
 fiel|Que não trai nem abandona
 figo|Fruta roxa por fora e vermelha por dentro
 filé|Bife sem osso
@@ -269,8 +286,10 @@ fina|Contrário de grossa
 fino|Contrário de grosso
 fins|As últimas partes das histórias
 fita|Enfeita o presente e amarra o cabelo
+fixa|Que não sai do lugar
 foca|Bicho do mar que equilibra bola no nariz
 fone|Coloca-se no ouvido para escutar música
+frei|Como se chama o frade
 fria|Como fica a sopa esquecida na mesa
 frio|Pede casaco e cobertor
 furo|O pneu com ele esvazia
@@ -299,8 +318,12 @@ ilha|Terra cercada de água por todos os lados
 iodo|Elemento químico que vai no sal de cozinha
 ioga|Aula de alongar, respirar e relaxar
 irmã|Filha da minha mãe, mas não sou eu
+isca|O pescador põe no anzol
 isto|Esta coisa aqui
 jaca|Fruta enorme de casca espinhuda
+jade|Pedra verde usada em enfeites
+jato|Avião muito rápido
+joia|Anel, colar ou brinco valioso
 juba|Cabeleira do leão
 jura|Promessa solene de amor
 juro|O banco cobra a mais no empréstimo
@@ -316,6 +339,7 @@ leão|Rei da selva
 leis|Regras feitas pelos deputados
 leoa|Rainha da selva, sem juba
 leva|Contrário de traz
+leve|Como a pena
 lida|Trabalho duro do dia a dia
 liga|Une os super-heróis: a da Justiça
 lima|Fruta parecida com a laranja, bem suave
@@ -327,6 +351,8 @@ loja|Lugar de comprar roupa ou brinquedo
 lote|Pedaço de terreno à venda
 luar|Clarão da noite que inspira seresta
 lupa|O detetive usa para ver de perto
+luta|O judô é uma
+luto|Tristeza de quem perdeu alguém
 maçã|Branca de Neve mordeu e dormiu
 maço|Conjunto de folhas ou de cenouras amarradas
 mago|Usa chapéu pontudo e faz feitiços
@@ -340,6 +366,7 @@ mata|Floresta, como a Atlântica
 mate|Xeque que acaba com o jogo
 mato|Capim que cresce sem ninguém plantar
 meio|Metade de um inteiro
+melo|Sobrenome comum, parecido com fruta
 menu|Lista de pratos do restaurante
 mero|Peixe enorme do mar, quase uma pedra
 meta|Objetivo a ser alcançado
@@ -349,10 +376,12 @@ mira|Quem atira com arco precisa ter uma boa
 mito|História de deuses, como a de Zeus
 moça|Mulher jovem
 mola|Estica, encolhe e faz pular
+mole|O contrário de duro
 mota|Como os portugueses chamam o veículo do motoqueiro
 mote|Tema que o repentista recebe para os versos
 moto|Duas rodas, capacete e vrum-vrum
 muda|Planta novinha pronta para plantar
+muro|Separa o quintal do vizinho
 nada|O contrário de tudo
 nata|Gordura que se forma por cima do leite
 nato|Que já nasceu com o talento
@@ -369,6 +398,7 @@ nota|Dó, ré ou mi
 nova|Acabou de sair da loja
 nove|Oito mais um
 nuca|Parte de trás do pescoço
+nula|Que não vale nada
 numa|Complete: era uma vez, ___ terra distante
 obra|Trabalho de pedreiro ou de artista
 ódio|O contrário de amor
@@ -391,11 +421,14 @@ papa|Mora no Vaticano
 papo|Conversa de amigos
 para|Complete: ___ sempre
 pata|O cachorro dá quando a gente pede
+pato|Faz quá-quá na lagoa
 paus|Naipe preto que parece um trevo
 peão|Vale pouco no xadrez, mas pode virar rainha
 peça|Parte do quebra-cabeça
+pega|Brincadeira de correr atrás dos outros
 pela|Complete: uma volta ___ cidade
 pele|Cobre o corpo todo
+pelo|O cachorro solta no sofá
 pena|Cobre as aves e já serviu para escrever
 pera|Fruta que tem o formato da lâmpada
 peru|Ave que vai à mesa no Natal
@@ -406,6 +439,7 @@ pisa|Rima com “brisa”: bate o pé no chão
 poça|Sobra da chuva para pular de galocha
 proa|Parte da frente do navio
 prós|Eles vêm com os contras
+pulo|O sapo dá para sair do lugar
 pura|Sem mistura
 purê|Batata amassada
 qual|Complete: ___ é o seu nome?
@@ -444,8 +478,11 @@ roer|O que o rato faz com o queijo
 rolo|Serve para abrir massa e pintar parede
 rosa|Flor com espinhos
 rota|Caminho do navio ou do avião
+rumo|Direção a seguir
 saca|Embalagem grande de café, com sessenta quilos
+saci|Pula numa perna só e usa gorro vermelho
 saco|Papai Noel carrega nas costas
+saga|História longa em vários livros
 saia|Roupa da baiana, bem rodada
 sair|Ir para fora
 sais|Usados para perfumar o banho de banheira
@@ -474,6 +511,8 @@ tais|Plural de tal
 tala|Deixa o braço quebrado bem quietinho
 talo|Parte comprida da couve
 tapa|Palmada
+tato|Sentido que usa a pele
+tatu|Bicho de casca que cava buraco
 taxa|Valor cobrado por um serviço
 táxi|Carro que se chama para uma corrida paga
 tear|Máquina de fazer tecido
@@ -484,6 +523,7 @@ tema|Assunto da redação
 teor|O conteúdo de um texto
 tese|Trabalho de quem quer virar doutor
 teto|Fica em cima da gente dentro de casa
+tevê|Passa novela, jornal e futebol
 tias|Irmãs dos pais
 time|Onze jogadores com a mesma camisa
 tina|Banheira antiga de madeira
@@ -497,6 +537,7 @@ toga|Roupa do juiz e dos romanos
 tola|Boba, ingênua
 tomo|Volume de uma obra grande
 tona|Superfície da água
+topa|Na gíria, aceita o convite
 topo|A parte mais alta
 tora|Tronco cortado da árvore
 trás|A parte que não é da frente
@@ -508,6 +549,7 @@ unha|Cresce na ponta do dedo
 unir|Juntar as partes
 urna|Recebe os votos na eleição
 urso|Dorme o inverno inteiro e ama mel
+útil|O que serve para alguma coisa
 vaca|Dá leite e faz mu
 vaga|Todo motorista procura uma para estacionar
 vago|Como fica o assento em que ninguém se sentou
@@ -517,6 +559,7 @@ vara|O pescador segura e espera
 veia|Leva o sangue ao coração
 veio|Faixa de ouro dentro da rocha
 vela|Fica acesa em cima do bolo
+veto|O presidente dá quando não aprova uma lei
 vida|O gato, dizem, tem sete
 viés|Tendência para um dos lados
 viga|Peça comprida que segura o teto
@@ -537,7 +580,9 @@ afins|Parecidos, do mesmo tipo
 ainda|Até agora
 aires|Complete: Buenos ___, a capital argentina
 alças|Partes por onde se segura a sacola
+algas|Plantas do mar que enrolam o sushi
 aliar|Juntar forças com alguém
+aliás|O mesmo que “por falar nisso”
 altar|Onde os noivos dizem sim
 amada|A querida do poeta
 amara|Rima com “arara”: tinha querido bem
@@ -570,13 +615,16 @@ aulas|Param nas férias
 aveia|Cereal do mingau
 avião|Voa, mas não bate as asas
 baião|Ritmo de Luiz Gonzaga
+baile|Festa em que se dança a noite toda
 baita|Enorme: um ___ sorvete
 balão|Voa com ar quente e leva um cesto
 banda|Grupo que toca em cima do palco
 banho|Tem sabonete, água e cantoria
 banir|Expulsar de vez
+bares|Lugares de petisco e bate-papo
 basta|Já chega!
 bater|O que se faz na porta fechada
+bauru|Sanduíche com nome de cidade paulista
 beira|A borda do rio
 benta|Dona do Sítio do Picapau Amarelo
 borda|Vem recheada em muita pizza
@@ -590,11 +638,13 @@ calar|Ficar sem dizer nada
 calha|Leva a água da chuva do telhado
 calor|Pede ventilador e sorvete
 camas|O beliche tem duas
+campo|Gramado do jogo de futebol
 canal|Troca-se com o controle remoto
 canoa|Barco estreito movido a remo
 canto|O que os passarinhos fazem de manhã
 capas|Cobrem os livros e os heróis
 caras|Custam muito, no feminino
+carga|O caminhão leva na carroceria
 caros|Custam muito
 casal|Dois namorados
 casar|Dizer sim no altar
@@ -636,6 +686,7 @@ então|Complete: e ___, o que aconteceu?
 entes|Os queridos são os da família
 entre|No meio de duas coisas
 envio|O que acontece com a carta no correio
+épico|Filme de batalhas grandiosas
 estar|Rima com “jantar”: ficar em algum lugar
 etapa|Cada fase de um caminho
 ética|Saber o que é certo e agir de acordo
@@ -644,20 +695,33 @@ euros|Dinheiro de quem viaja à França
 falho|Que tem defeito
 fatia|Pedaço de bolo ou de pizza
 fenda|Rachadura comprida
+ferir|Machucar
+ferro|Metal que enferruja
+festa|Tem bolo, música e convidados
 finas|Contrário de grossas
 fitas|Enfeitam os presentes
+fobia|Medo muito grande
+foice|Ferramenta curva de cortar mato
 folha|Verde na árvore, seca no outono
 fonte|A moeda jogada nela realiza desejo
+freio|Faz o carro parar
+frevo|Dança pernambucana de sombrinha colorida
 fugir|O que o ladrão faz ao ver a polícia
 fungo|O cogumelo é um
 gaita|Instrumento de boca, bom de blues
 galão|Vasilha grande de água ou de tinta
 galho|O passarinho pousa nele
+garra|Unha afiada do gavião
 geral|De todos, não só de alguns
+girar|Rodar como um pião
+graça|O que tem a piada boa
 grata|Como se sente a moça que diz obrigada
 grilo|Faz cri-cri à noite
+gripe|Dá febre, tosse e nariz entupido
+harpa|Instrumento de cordas dos anjos
 honra|Os cavaleiros lutavam por ela
 hotel|Hospeda quem viaja
+humor|O bom faz rir, e o mau faz cara feia
 ideal|Perfeito, do jeito que se sonha
 ideia|Nos desenhos, aparece como lâmpada acesa
 ilhas|Fernando de Noronha tem várias
@@ -686,14 +750,18 @@ levas|Grupos que chegam aos poucos
 lidar|Tratar com alguém ou com algum problema
 líder|Vai à frente do grupo
 ligar|Telefonar para alguém
+ligas|Campeonatos, como a dos Campeões
 limão|Fruta azeda da caipirinha
 limpa|Sem nenhuma sujeira
 limpo|Saiu agora do banho
 lista|Vai com a gente ao mercado
+livre|Quem saiu da gaiola está assim
+livro|Tem capa, páginas e história
 loiro|Cabelo cor de trigo
 lorde|Nobre inglês
 maçãs|Frutas da torta da vovó Donalda
 macia|Gostosa de apertar, como a almofada
+malha|Roupa de ginástica
 manhã|Hora do café e do bom-dia
 mania|Costume que a gente não larga
 manta|Cobertor leve
@@ -705,10 +773,12 @@ menor|O caçula, perto dos irmãos
 mente|Onde moram os pensamentos
 meter|Pôr para dentro
 metrô|Trem que anda debaixo da terra
+milha|Medida de distância dos americanos
 minar|Enfraquecer aos poucos
 minha|Complete: esta é ___, aquela é sua
 missa|O padre celebra aos domingos
 mista|Salada de alface, tomate e o que mais tiver
+molhe|Paredão de pedras que protege o porto
 monte|Pequena elevação de terra
 morte|Aparece com capa preta e foice
 morto|Que já não vive
@@ -726,12 +796,14 @@ nicho|Vão na parede para pôr o santo
 nobre|Conde, duque ou barão
 noiva|Chega de branco e atrasada
 odiar|Detestar com todas as forças
+oeste|O lado em que o sol se põe
 oliva|Fruto que dá azeite
 ontem|Um dia antes de hoje
 ópera|Teatro todo cantado, com soprano e tenor
 ótimo|Melhor que bom
 ouvir|O que as orelhas fazem
 pagão|Quem ainda não foi batizado
+pagar|Quitar a conta
 palma|Parte de dentro da mão
 papai|Complete: ___ Noel
 papão|Complete: bicho-___, que assusta criança
@@ -744,11 +816,13 @@ patas|O gato tem quatro
 pausa|Botão com dois risquinhos
 peças|O quebra-cabeça tem muitas
 pedal|O pé empurra e a bicicleta anda
+pegar|Segurar com a mão
 peles|Casacos antigos eram feitos delas
 penal|Código que trata dos crimes
 pesca|Precisa de anzol, isca e paciência
 piada|História curta para fazer rir
 picar|O que o mosquito faz
+pinça|Tira farpa e sobrancelha
 piora|O contrário de melhora
 pique|Brincadeira de correr e se esconder
 pista|O detetive segue, e o avião pousa nela
@@ -759,7 +833,9 @@ porto|Lugar em que os navios param
 posar|Ficar parado para a foto
 potro|Filhote de cavalo
 praça|Tem banco, coreto e pombos
+praga|Gafanhotos na plantação são uma
 praia|Tem areia, mar e guarda-sol
+prega|Dobra costurada da saia
 prosa|Conversa boa, sem ser verso
 punir|Dar castigo
 quina|Canto da mesa em que se bate o dedinho
@@ -770,6 +846,7 @@ racha|Corrida proibida de carros na rua
 radar|Flagra o carro que corre demais
 rádio|Toca música e notícias sem mostrar imagem
 raiva|O que sente quem vira Hulk
+ramal|Número interno do telefone da empresa
 rasas|Contrário de fundas
 rasos|Contrário de fundos
 ratos|O flautista de Hamelin levou todos
@@ -782,6 +859,8 @@ resto|O que sobra da divisão
 retas|Linhas que nunca fazem curva
 reter|Segurar, não deixar ir
 retos|Os ângulos de noventa graus são assim
+rever|Encontrar de novo
+revés|Azar, contratempo
 ribas|Margens altas de um rio
 ritmo|A bateria dá, e o pé acompanha
 ritos|Cerimônias que seguem regras
@@ -793,7 +872,9 @@ ruína|O que restou de um castelo antigo
 ruins|O contrário de bons
 ruiva|Moça de cabelo cor de fogo
 ruivo|De cabelo cor de fogo
+saber|Conhecer, ter aprendido
 sabiá|Ave que canta na palmeira do poema
+sabre|Espada dos Jedi
 sacar|Tirar dinheiro do banco
 sacra|Como é a música de igreja
 saias|Roupas que rodam na quadrilha
@@ -810,6 +891,7 @@ série|História em episódios que a gente maratona
 sério|Quem não está de brincadeira
 servo|Trabalhava para o senhor feudal
 setor|Parte de uma empresa
+sigla|FIFA e SUS, por exemplo
 socar|Dar murros
 sopas|Caldos para noites frias
 sorte|O trevo de quatro folhas dá
@@ -844,9 +926,11 @@ totem|Poste esculpido de alguns povos indígenas
 touca|O nadador usa na cabeça
 trair|Ser infiel a alguém
 treta|Na gíria, é confusão da boa
+trevo|Dá sorte quando tem quatro folhas
 tribo|Povo que vive junto na aldeia
 trios|Elétricos, eles puxam o Carnaval da Bahia
 trote|Brincadeira com calouro ou por telefone
+túnel|Passagem por dentro da montanha
 unção|Ato de passar óleo santo
 união|Faz a força, diz o ditado
 única|Só existe uma, sem igual
@@ -854,19 +938,26 @@ união|Faz a força, diz o ditado
 vácuo|Espaço sem nada, nem ar
 vagão|Parte do trem que leva os passageiros
 vales|Ficam entre as montanhas
+valia|O mesmo que utilidade, serventia
 varal|Roupa molhada pendurada
 velas|Uma para cada ano, no bolo
 venda|O pirata usa uma no olho
 verão|Estação do calor
 verso|Cada linha de um poema
+veste|Roupa, num jeito antigo de falar
+vetor|Seta da aula de física
+viela|Rua bem estreita
 vilão|Quer acabar com o herói
 vinda|O contrário de ida
 vinha|Plantação de uva
 vinho|Bebida feita de uva
 viola|Instrumento caipira de dez cordas
 vírus|Causa gripe e estraga computador
+visão|Sentido que usa os olhos
 visor|Parte da câmera por onde se olha
+vital|Muito importante para a vida
 vocal|A parte cantada da música
+vôlei|Esporte de saque, bloqueio e cortada
 abater|Derrubar, ou descontar do preço
 aberta|Como está a porta sem trancar
 agitar|Mexer bem o frasco antes de usar
@@ -877,6 +968,7 @@ ancião|Homem de muita idade
 animar|Alegrar quem está para baixo
 antiga|Muito velha, do tempo da vovó
 apagão|Quando a cidade inteira fica sem luz
+apegar|Criar carinho e não querer largar
 apurar|Investigar até descobrir
 aranha|Tem oito patas e inspira super-herói
 argila|Barro de fazer vaso
@@ -884,8 +976,10 @@ arroio|Riacho, no falar gaúcho
 arruda|Planta que espanta mau-olhado
 árvore|Tem raiz, tronco e copa
 astros|Brilham no céu e no cinema
+aurora|Claridade antes de o sol nascer
 avanço|Um passo para a frente
 avaria|Estrago em uma máquina
+baleia|Gigante do mar que esguicha água
 boiada|Um monte de gado na estrada
 bordão|Frase que o humorista sempre repete
 brinde|Tim-tim! Copos se encontram
@@ -921,28 +1015,37 @@ eterna|Que nunca acaba
 étnica|Que diz respeito a um povo e sua cultura
 fatais|Que causam a morte
 fatias|Pedaços da pizza
+feijão|Vai com arroz no prato
+ferver|O que a água faz a cem graus
+fervor|Paixão intensa de quem torce ou reza
 fingir|Fazer de conta
 galera|A turma toda
 gavião|Ave de rapina de olho afiado
 hérnia|Problema de quem carrega muito peso
 igreja|Tem sino, altar e missa
 inerte|Sem nenhum movimento
+jaburu|Ave grande do Pantanal, também chamada tuiuiú
 jabuti|Parece tartaruga, mas só anda na terra
 jacaré|Bocão cheio de dentes do Pantanal
 janela|Abre para o ar entrar e fecha quando chove
 lançar|Jogar longe
 lancha|Barco rápido com motor
 letras|Você embaralha aqui no jogo
+luneta|Tubo de ver de perto o que está longe
 macaco|Pula de galho em galho e come banana
 malaio|Quem nasce em Kuala Lumpur
+malhar|Fazer ginástica na academia
 manada|Bando de elefantes
 mancha|O molho de tomate deixa uma na camisa
 marcas|Pegadas são estas, deixadas na areia
 marcha|Andar de soldado, ou troca no câmbio do carro
 mascar|O que se faz com o chiclete
+matuto|Quem vive na roça, longe da cidade
+melhor|Mais que bom
 mentes|Ideias moram nelas
 mérito|Quem conquista com esforço tem
 mistas|Duplas de tênis com um homem e uma mulher
+mulher|A Maravilha é uma heroína
 nervos|Quem se irrita fica com eles à flor da pele
 nevada|Coberta de branco no inverno
 oitava|Vem logo depois da sétima
@@ -955,10 +1058,12 @@ parada|Lugar de esperar o ônibus
 passar|Usar o ferro na roupa
 passas|Uvas secas que dividem opiniões
 pastas|Guardam os arquivos no computador
+picolé|Gelado no palito
 pipoca|Companheira do cinema
 pistas|O detetive junta todas
 placas|Indicam o caminho na estrada
 planta|Vive no vaso e bebe água pela raiz
+plutão|Já foi o nono planeta
 poeira|A casa fechada junta
 quadra|Lugar do jogo de vôlei e de basquete
 quanto|Complete: ___ custa?
@@ -971,6 +1076,7 @@ raposa|Queria as uvas da fábula
 rebate|Devolve a bola no beisebol
 reinar|O que o rei faz a vida inteira
 reinos|Terras de príncipes e princesas
+relevo|Montanhas, planícies e serras de um lugar
 remoto|Tipo de controle que some no sofá
 retina|Fica no fundo do olho e capta a luz
 rodeio|Festa em que o peão monta em touro
@@ -979,6 +1085,7 @@ sátira|Humor que critica
 selfie|Foto que a gente tira da gente mesmo
 sênior|Profissional com muita experiência
 sereia|Metade moça e metade peixe
+severo|Rígido, que não deixa passar nada
 tanque|Veículo de guerra, ou lugar de lavar roupa
 tardes|Vêm depois das manhãs
 tentar|Arriscar, mesmo sem saber se vai dar certo
@@ -988,7 +1095,9 @@ tucano|Ave de bico enorme e colorido
 uniões|Casamentos são estas
 urinar|Fazer xixi
 vacina|Picada que protege da doença
+verões|Estações de calor e praia
 viação|Empresa de ônibus de viagem
+violão|Tem seis cordas e acompanha a seresta
 alegria|A Bahia tem de sobra, e o palhaço espalha
 alergia|Faz espirrar perto do gato
 apurada|Investigada, ou com bom gosto
@@ -1009,6 +1118,7 @@ canjica|Doce junino de milho branco
 cápsula|Remédio que se engole inteiro
 casarão|Moradia enorme e antiga
 chalana|Barco do Pantanal que vira canção
+cigarra|Inseto que canta alto no verão
 confete|Papelzinho colorido do Carnaval
 desfile|Modelos na passarela, escolas na avenida
 eclipse|O Sol some no meio do dia
@@ -1025,6 +1135,7 @@ gaivota|Ave branca que rouba peixe na praia
 galáxia|A nossa é a Via Láctea
 galeria|Lugar de expor quadros
 goleiro|O único que pode pegar a bola com a mão
+igarapé|Rio estreito da Amazônia
 inverso|Ao contrário
 jumento|Animal orelhudo e teimoso do sertão
 ladeira|Rua inclinada que cansa as pernas
@@ -1038,7 +1149,10 @@ mineiro|Fala uai e adora pão de queijo
 minério|O ferro sai da terra assim
 pamonha|Milho cozido dentro da palha
 pássaro|Canário ou sabiá
+piranha|Peixe de dentes afiados
+piscina|Lugar de nadar no clube
 planeta|Marte, Vênus ou Saturno
+prainha|Areia pequena à beira do rio
 púrpura|Cor entre o vermelho e o roxo
 quadril|Rebola na dança e fica abaixo da cintura
 quentão|Bebida junina com gengibre
@@ -1050,9 +1164,12 @@ repique|Tambor agudo da bateria do samba
 sanfona|Abre, fecha e toca forró
 semente|Enterrada, vira planta
 sorteio|Bingo e loteria dependem dele
+sorvete|Vem em bola, na casquinha
 telhado|Protege a casa da chuva
 treinar|O time faz isso antes do jogo
 varanda|Lugar da rede, com vista para fora
+veleiro|Barco que depende do vento
+vetores|Setas da aula de física
 ariranha|Lontra gigante dos rios brasileiros
 bandeira|A do Brasil é verde e amarela
 batucada|Som de muitos tambores juntos
@@ -1064,7 +1181,10 @@ carnaval|Festa de fevereiro com samba e folia
 curupira|Protege a mata e tem os pés virados para trás
 fantasia|Roupa de pirata ou de princesa
 figurino|As roupas dos atores da peça
+galáxias|A Via Láctea é uma entre bilhões
 jararaca|Cobra venenosa comum no Brasil
+mergulho|Salto para dentro da água
+milharal|Plantação em que mora o espantalho
 oratório|Cantinho da casa com santo e vela
 pantanal|Terra alagada do tuiuiú e do jacaré
 papagaio|Ave verde que repete tudo. Muito prazer!
@@ -1077,6 +1197,7 @@ universo|Tudo o que existe, com todas as galáxias
 vaqueiro|Cuida do gado usando chapéu de couro
 vaquinha|Juntar dinheiro entre amigos para comprar algo
 boiadeiro|Conduz o gado pela estrada tocando berrante
+fevereiro|O mês mais curto do ano
 jequitibá|Árvore gigante da Mata Atlântica
 lagartixa|Anda no teto e solta o rabo quando leva susto
 marchinha|Música de Carnaval, como Ó Abre Alas

@@ -53,12 +53,13 @@ test('jornada: 8 mundos de 12 fases jogáveis, sem conjunto de letras repetido',
   assert.equal(chaves.size, 96);
 });
 
-test('jornada: as palavras crescem no fim de cada mundo, até 10 letras', () => {
+test('jornada: as palavras crescem ao longo de cada mundo, até 10 letras', () => {
   let chefao = 0;
   for (const m of L.MUNDOS) {
-    const t = L.jornada[m.id].map((w) => w.length), fim = t.slice(8);
-    assert.ok(fim.every((n, i) => !i || n >= fim[i - 1]), `${m.id}: ${t}`);
-    assert.ok(t.slice(0, 11).every((n) => n < t[11]), `${m.id}: ${t}`);
+    const t = L.jornada[m.id].map((w) => w.length);
+    assert.ok(t.every((n, i) => !i || (n >= t[i - 1] && n <= t[i - 1] + 1)), `encolheu ou pulou um tamanho em ${m.id}: ${t}`);
+    assert.ok(t.every((n, i) => i < 4 || n > t[i - 4]), `mais de 4 fases seguidas do mesmo tamanho em ${m.id}: ${t}`);
+    assert.ok(t[11] > t[10], `${m.id}: ${t}`);
     assert.ok(t[11] >= chefao && t[11] <= 10, `${m.id}: ${t}`);
     chefao = t[11];
   }

@@ -1,17 +1,17 @@
-// jornada: a palavra-chave de cada fase, 12 por mundo, da mais fácil à mais difícil.
+// jornada: a palavra-chave de cada fase, 12 por mundo, sempre crescendo: cada uma tem o tamanho da anterior ou mais, e a última é a maior.
 // desafios: a variação de cada fase, na mesma ordem da jornada. Os tipos estão em L.DESAFIOS (js/desafios.js).
 // charadas: o que o Lero pergunta nas fases de tipo adivinha, pela palavra-chave.
 // sorteio: palavras-chave dos modos Contra o relógio, Desafio do dia e Treino, por tamanho.
 globalThis.LETROCA_FASES = {
   jornada: {
-    praia: 'porto ilhas surfe areia praia brisa pesca navio canoa sereia concha gaivota',
-    floresta: 'folha tribo jabuti galho jacare trilha selva macaco semente curupira papagaio jequitiba',
-    sertao: 'terra farinha cacto viola cangaco cordel rapadura jumento caatinga vaqueiro jararaca retirante',
-    ladeira: 'janela varanda azulejo igreja escada capela mineiro relogio artista telhado oratorio lagartixa',
-    arraial: 'balao canjica cocada arraial pacoca sanfona pamonha pipoca caipira quentao bandeira quadrilha',
-    pantanal: 'lagoa ariranha fazenda boiada chalana pantanal rebanho cavalo berrante tamandua capivara boiadeiro',
-    carnaval: 'confete repique batucada desfile figurino passista carnaval fantasia sambista purpurina marchinha cavaquinho',
-    espaco: 'galaxia eclipse energia astros meteoro planeta capsula cometa estrela universo meteorito cintilante',
+    praia: 'porto ilhas surfe baleia sereia concha picole veleiro piscina sorvete gaivota mergulho',
+    floresta: 'folha tribo jabuti gaviao jacare trilha igarape cigarra semente curupira papagaio jequitiba',
+    sertao: 'terra poeira feijao violao cangaco lampiao estrada jumento caatinga vaqueiro jararaca retirante',
+    ladeira: 'viela praca janela igreja escada capela mineiro relogio artista telhado oratorio lagartixa',
+    arraial: 'balao festa cocada matuto pacoca sanfona pamonha caipira quentao milharal bandeira quadrilha',
+    pantanal: 'lagoa campo jaburu boiada chalana piranha rebanho passaro berrante tamandua capivara boiadeiro',
+    carnaval: 'confete repique avenida desfile figurino passista carnaval fantasia fevereiro purpurina marchinha cavaquinho',
+    espaco: 'aurora luneta plutao astros meteoro planeta capsula satelite galaxias universo meteorito cintilante',
   },
   desafios: {
     praia: 'classica iniciais cores curinga visita finais memoria corrida pedido adivinha gemeas chefao',
@@ -24,18 +24,18 @@ globalThis.LETROCA_FASES = {
     espaco: 'misterio adivinha curinga cofre gelo tropeco memoria adivinha corrente cores grandes chefao',
   },
   charadas: {
-    sereia: 'Metade moça, metade peixe, e canta melhor do que eu.',
+    sorvete: 'Quanto mais calor faz, mais rápido ele some.',
     jabuti: 'Mora no mato, carrega a casa nas costas e nunca paga aluguel.',
     curupira: 'Tem os pés virados para trás e bagunça a trilha de quem caça.',
-    viola: 'Tem cordas, mas não amarra ninguém: só faz cantoria.',
+    violao: 'Tem cordas, mas não amarra ninguém: só faz cantoria.',
     jararaca: 'Não tem perna, mas todo mundo corre dela no mato.',
     telhado: 'Fica em cima de todo mundo e é o lugar preferido do gato.',
     balao: 'Vive de barriga cheia de ar e adora subir na vida.',
-    pipoca: 'Nasce milho, leva um susto quente e vira nuvem.',
+    caipira: 'Fala uai, usa chapéu de palha e proseia na porteira.',
     tamandua: 'Tem língua comprida, mas não é fofoqueiro: só quer formiga.',
     purpurina: 'Brilha na festa e só larga você na quarta-feira de cinzas.',
-    eclipse: 'A Lua entra na frente e o Sol some em pleno dia.',
-    cometa: 'Passa pelo céu de cauda longa e não é pavão.',
+    luneta: 'Tem um olho só, mas vê as crateras lá de longe.',
+    satelite: 'Dá voltas na Terra o dia todo e nunca fica tonto.',
   },
   sorteio: {
     5: 'sarro casal feira litro fardo motim apego regua calmo notar filme amplo rolar geral casco grato amaro curso carro recuo extra polar tumba lidar nosso comer opcao sujar adiar lapis piano rocha casar batom pavor nuvem perto moral vosso bando renal golpe corpo ambos honra pinto norte fumar matar usina votar calar terra agora algum canto dueto falso haver raiva frito arroz largo rampa areia abuso secao dolar galho metal pardo sinal beira lagoa super fixar moeda mundo censo russo aviso porto parte forum pilar praia curva serio lorde canal plano secar pires negar sabor bacon uniao icone senao prego copia local letra salto morar grave lutar volta usual porem forma bravo depor movel carne alias anual lugar persa folga girar vazao racao poste bispo bolso ideal epoca durao boato aonde saldo macio entao assim cargo acido seita pavao clima caldo cravo turma limao sabao anime blusa labio apelo corvo salao igual pisar surdo macho bolha pausa mural lesao canoa bossa amigo cloro passo coisa palco ordem focar arame pegar idoso balao apoio traje ligar culpa guiar major sutia latim drama praca atras ficar perna adeus placa garfo frase samba redor campo favor corda risco tampa tabua vacuo criar museu delta apice ramal massa couro borda surra calca desta pular album ganso antes armar suave baile otimo tarde cesta ponta padre tecla farol navio caber laser atlas rifle menos besta luvas roupa vazio bloco salmo timao botar tedio posse barro chato ativo torre atuar acima trato bolsa lance certo autor grama valia disso apito prata salvo carta lista saida misto levar trave etapa aluno supor letal medio magro dieta citar gerar mando rival verba bomba altar acaso etnia leste tirar saber melao vocal farto prazo nocao total natal preso livre piada bater credo mafia sueco lunar vital preco molde sopro animo virar olhar sigla mocao tango madre norma diabo monte treta torax lazer barao impor atual lavar longe globo ritmo ainda fatal oliva rodar resto poema bocas lobao tribo mudar nisto atriz freio ruina asilo pista salve grito tanto gasto fusao denso impar pulso valor quota achar estar balsa astro penal abril licao pacto silva santo manto solar sabio tufao naval obito sugar laudo nisso pesca pasta cosmo vasto poeta metro festa barca',

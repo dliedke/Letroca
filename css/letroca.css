@@ -294,7 +294,7 @@ input[type=checkbox] { appearance: none; -webkit-appearance: none; justify-self:
 }
 /* Celular baixo: aperta a mesa para sobrar quadro */
 @media (max-height: 700px) and (max-width: 559px) {
-  .jogo { gap: 6px; padding-bottom: calc(8px + var(--baixo)); } .placar { padding: 5px 12px 6px; } .quadro { padding: 10px 12px 14px; } .quadro[data-porte] { --v: 22px; } .grupo + .grupo { margin-top: 11px; }
+  .jogo { gap: 6px; padding-bottom: calc(8px + var(--baixo)); } .placar { padding: 5px 12px 6px; } .quadro { padding: 10px 12px 14px; } .resumo { margin-inline: -12px; padding-inline: 12px; } .quadro[data-porte] { --v: 22px; } .grupo + .grupo { margin-top: 11px; }
   .mesa { gap: 6px; } .dono { min-height: 44px; } .dono .lero { width: 50px; height: 58px; } .dono .fala { min-height: 34px; padding: 5px 12px; font-size: 14px; margin-bottom: 4px; } .escrita { height: min(46px, calc(var(--t) * 1.1 + 10px)); --t: min(34px, var(--cabe)); }
   .letras, .longa .letras { --t: min(50px, calc((100vw - 32px - (var(--col) - 1) * 10px) / var(--col))); gap: 10px; padding-bottom: 9px; } .letras.uma { --t: min(58px, calc((100vw - 32px - (var(--col) - 1) * 10px) / var(--col))); } .acoes .bt { min-height: 48px; } .dicas button { min-height: 40px; }
   .palco { min-height: 120px; } .palco .lero { min-height: 120px; max-height: 32vh; } .inicio { gap: 4px; padding-bottom: 12px; }
