@@ -5,6 +5,7 @@ Jogo de formar palavras em português do Brasil, com o papagaio Lero. HTML, CSS 
 ## Fluxo de trabalho
 
 - Trabalhe sempre direto no `main`, sem feature branch nem pull request.
+- **Ao terminar uma mudança, sempre faça commit, push e publique**, sem perguntar antes. Só com os testes passando; depois confira se a versão nova entrou no ar.
 - **Push no `main` publica o jogo**: o GitHub Pages serve a raiz do `main` em https://dliedke.github.io/Letroca/. Rode os testes antes.
 - Ao publicar mudança em arquivo do jogo, aumente o número de `CACHE` no `sw.js`. Arquivo novo do jogo também entra na lista `ARQUIVOS`, senão falta no modo offline.
 - Textos, comentários, nomes no código e mensagens de commit são em português.
