@@ -5,6 +5,7 @@
 
   L.mostrar = () => {
     const pedida = location.hash.slice(1), rota = ROTAS.includes(pedida) ? pedida : 'inicio', tela = $('#tela');
+    const saiu = L.rota === 'jogo' && rota !== 'jogo';
     if (L.rota === 'jogo') L.sairDoJogo();
     L.fecharSemAviso();
     L.rota = rota;
@@ -20,6 +21,7 @@
     if (!['inicio', 'jornada', 'jogo'].includes(rota)) L.fundo(E.proximaFase()?.mundo || 'espaco');
     L.pintarTopo();
     L.telas[rota](tela);
+    if (saiu) L.google.conferir();
   };
   L.ir = (rota, substituir) => {
     if (location.hash === '#' + rota) return L.mostrar();
@@ -33,6 +35,7 @@
     relogio: () => L.escolherRelogio(),
     treino: () => L.escolherTreino(),
     ajustes: () => L.abrirAjustes(),
+    entrar: () => L.google.entrar(),
   };
   $('#app').addEventListener('click', (e) => {
     const b = e.target.closest('[data-ir], [data-fazer], #menu a');
@@ -49,10 +52,10 @@
 
   E.aoMudar(() => { if (L.rota !== 'jogo') L.pintarTopo(); });
   // Outra aba do mesmo navegador salvou: usa o que ela guardou, sem sobrescrever.
-  addEventListener('storage', (e) => { if (e.key === 'letroca:v1' && e.newValue && L.rota !== 'jogo') { try { E.s = JSON.parse(e.newValue); L.mostrar(); } catch { /* ignora */ } } });
+  addEventListener('storage', (e) => { if (e.key === 'letroca:v1' && e.newValue && L.rota !== 'jogo') { E.reler(); L.mostrar(); } });
 
   L.aplicarAjustes();
-  L.mostrar();
+  L.google.iniciar(L.mostrar);
 
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

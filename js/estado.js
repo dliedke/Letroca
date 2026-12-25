@@ -5,6 +5,8 @@
 
   const novo = () => ({
     v: 1, em: 0, nome: '', xp: 0, sementes: 40,
+    gastas: 0,      // sementes já gastas: só cresce, para a mescla entre aparelhos não devolver o que foi gasto
+    zerado: 0,      // quando apagou o progresso estando no Google: o que é de antes disso não volta
     fases: {},      // 'praia-0': { e: estrelas, a: achadas, b: bônus, r: reveladas, c: descritas na dica Charada, d: dicas, rep: vezes, m: desafio pago, t: segundos de corrida }
     diarios: {},    // '2026-12-24': { e, p, a, b, r, d }
     andamento: {},  // partidas abertas de relógio e treino
@@ -19,7 +21,7 @@
     ultima: null,   // última partida aberta, para voltar a ela depois de recarregar
   });
 
-  // O progresso pode vir de um código colado por outra pessoa, e as telas montam HTML com ele.
+  // O progresso vem de fora (navegador ou Google Drive), e as telas montam HTML com ele.
   // Por isso nada entra direto: cada campo é refeito no tipo certo e o que não se reconhece fica de fora.
   const num = (x, padrao = 0) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : padrao);
   const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
@@ -48,10 +50,10 @@
     const mundo = L.MUNDOS.find((x) => x.id === u.mundo)?.id;
     return {
       ...base,
-      em: num(s.em), nome: typeof s.nome === 'string' ? s.nome.slice(0, 24) : '', xp: num(s.xp), sementes: num(s.sementes, base.sementes),
+      em: num(s.em), nome: typeof s.nome === 'string' ? s.nome.slice(0, 24) : '', xp: num(s.xp), sementes: num(s.sementes, base.sementes), gastas: num(s.gastas), zerado: num(s.zerado),
       fases: mapa(s.fases, /^[a-z]+-\d+$/, partida), diarios: mapa(s.diarios, DIA, partida), andamento: mapa(s.andamento, /^(relogio|treino)$/, aberta),
       recordes: numeros(base.recordes, s.recordes), stats: numeros(base.stats, s.stats),
-      sequencia: { dias: num(obj(s.sequencia).dias), ultimo: texto(obj(s.sequencia).ultimo, DIA) },
+      sequencia: { dias: Math.min(36500, num(obj(s.sequencia).dias)), ultimo: texto(obj(s.sequencia).ultimo, DIA) },
       missoes: { dia: texto(m.dia, DIA), prog: contas(3, m.prog), pegas: contas(3, m.pegas), bau: num(m.bau), semana: texto(m.semana, /^[\w-]{1,12}$/), progS: contas(2, m.progS), pegasS: contas(2, m.pegasS) },
       medalhas: mapa(s.medalhas, /^[a-zA-Z]+$/, (v) => Math.min(3, num(v))),
       loja: { pecas, acessorios, peca: pecas.includes(loja.peca) ? loja.peca : 'marfim', acessorio: acessorios.includes(loja.acessorio) ? loja.acessorio : 'nada' },
@@ -61,21 +63,89 @@
     };
   };
 
+  // ---------- Mescla de dois aparelhos ----------
+  // Fica sempre o melhor de cada lado. Juntar de novo o que já foi junto não muda nada, então pode repetir à vontade.
+  const maiores = (a, b) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, Math.max(a[k] || 0, b[k] || 0)]));
+  const maximos = (a, b) => a.map((x, i) => Math.max(x, b[i]));
+  // No empate vale a ordem da nuvem (b), senão dois aparelhos ficariam reenviando a mesma lista.
+  const uniao = (a, b) => [...new Set(a.length > b.length ? [...a, ...b] : [...b, ...a])];
+  const cadaChave = (a, b, juntar) => Object.fromEntries([...new Set([...Object.keys(b), ...Object.keys(a)])].map((k) => [k, a[k] && b[k] ? juntar(a[k], b[k]) : a[k] || b[k]]));
+  const juntarPartida = (a, b) => {
+    const e = Math.max(a.e, b.e), m = Math.max(a.m, b.m);
+    // Quem jogou a fase de novo zerou o quadro de propósito: vale o recomeço, com as estrelas que já tinha.
+    if (a.rep !== b.rep) return { ...(a.rep > b.rep ? a : b), e, m };
+    const achadas = uniao(a.a, b.a);
+    return { ...b, e, m, p: Math.max(a.p, b.p), t: Math.max(a.t, b.t), dicas: Math.max(a.dicas, b.dicas), a: achadas, b: uniao(a.b, b.b), r: uniao(a.r, b.r).filter((n) => !achadas.includes(n)), c: uniao(a.c, b.c), d: cadaChave(a.d, b.d, uniao) };
+  };
+  // Dias seguidos: se os dois períodos se encostam, viram um só; senão vale o mais recente.
+  const juntarSequencia = (a, b) => {
+    if (!a.dias || !b.dias || !a.ultimo || !b.ultimo) return a.dias && a.ultimo ? a : b;
+    const [antes, depois] = a.ultimo < b.ultimo ? [a, b] : [b, a], comeco = (q) => L.somarDias(q.ultimo, 1 - q.dias);
+    if (comeco(depois) > L.somarDias(antes.ultimo, 1)) return depois;
+    const inicio = [comeco(antes), comeco(depois)].sort()[0];
+    return { dias: Math.round((L.lerDia(depois.ultimo) - L.lerDia(inicio)) / 864e5) + 1, ultimo: depois.ultimo };
+  };
+  const juntarMissoes = (a, b) => {
+    const dia = a.dia === b.dia ? { dia: a.dia, prog: maximos(a.prog, b.prog), pegas: maximos(a.pegas, b.pegas), bau: Math.max(a.bau, b.bau) } : (({ dia, prog, pegas, bau }) => ({ dia, prog, pegas, bau }))(a.dia > b.dia ? a : b);
+    const semana = a.semana === b.semana ? { semana: a.semana, progS: maximos(a.progS, b.progS), pegasS: maximos(a.pegasS, b.pegasS) } : (({ semana, progS, pegasS }) => ({ semana, progS, pegasS }))(a.semana > b.semana ? a : b);
+    return { ...dia, ...semana };
+  };
+  // `daqui` é o progresso deste aparelho; `nuvem`, o do Google. `primeira`: este aparelho acabou de entrar na conta,
+  // então o progresso dele nunca foi apagado por lá e também conta.
+  L.juntar = (daqui, nuvem, primeira = false) => {
+    const a = completar(novo(), daqui), b = completar(novo(), nuvem);
+    const zerado = Math.max(a.zerado, b.zerado);
+    if (!primeira && a.zerado !== b.zerado) return { ...(a.zerado > b.zerado ? a : b), ajustes: a.ajustes, ultima: a.zerado > b.zerado ? a.ultima : null };
+    const [novoLado, velho] = a.em > b.em ? [a, b] : [b, a], gastas = Math.max(a.gastas, b.gastas);
+    return {
+      v: 1, em: novoLado.em, zerado, nome: novoLado.nome || velho.nome, xp: Math.max(a.xp, b.xp),
+      gastas, sementes: Math.max(a.sementes + a.gastas, b.sementes + b.gastas) - gastas,
+      fases: cadaChave(a.fases, b.fases, juntarPartida), diarios: cadaChave(a.diarios, b.diarios, juntarPartida),
+      andamento: primeira ? { ...velho.andamento, ...novoLado.andamento } : novoLado.andamento,
+      recordes: maiores(a.recordes, b.recordes), stats: maiores(a.stats, b.stats),
+      sequencia: juntarSequencia(a.sequencia, b.sequencia), missoes: juntarMissoes(a.missoes, b.missoes), medalhas: maiores(a.medalhas, b.medalhas),
+      loja: { ...novoLado.loja, pecas: uniao(a.loja.pecas, b.loja.pecas), acessorios: uniao(a.loja.acessorios, b.loja.acessorios) },
+      tutorial: a.tutorial || b.tutorial,
+      ajustes: a.ajustes, ultima: a.ultima, // coisas de cada aparelho
+    };
+  };
+  // O que vai para a nuvem, com as chaves em ordem para dar para comparar.
+  L.paraNuvem = (s) => {
+    const { ajustes, ultima, ...resto } = completar(novo(), s);
+    return resto;
+  };
+  const emOrdem = (x) => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((c) => [c, v[c]])) : v));
+  L.mesmoProgresso = (a, b) => emOrdem({ ...L.paraNuvem(a), em: 0 }) === emOrdem({ ...L.paraNuvem(b), em: 0 });
+
   const ler = () => {
     try { return completar(novo(), JSON.parse(localStorage.getItem(CHAVE))); } catch { return novo(); }
+  };
+
+  let gravado = '';
+  const gravar = () => {
+    gravado = JSON.stringify(E.s);
+    try { localStorage.setItem(CHAVE, gravado); } catch { /* sem armazenamento: joga só nesta visita */ }
   };
 
   const E = (L.estado = {
     s: ler(),
     ouvintes: new Set(),
     aoMudar(f) { E.ouvintes.add(f); },
+    // `em` só anda quando algo mudou de verdade: é ele que diz qual aparelho jogou por último.
     salvar() {
-      E.s.em = Date.now();
-      try { localStorage.setItem(CHAVE, JSON.stringify(E.s)); } catch { /* sem armazenamento: joga só nesta visita */ }
+      if (JSON.stringify(E.s) !== gravado) { E.s.em = Date.now(); gravar(); }
       for (const f of E.ouvintes) f();
     },
-    trocar(dados) { E.s = completar(novo(), dados); E.salvar(); },
-    apagar() { const a = E.s.ajustes; E.s = novo(); E.s.ajustes = a; E.salvar(); },
+    // Põe no lugar um progresso que veio de fora, sem fingir que foi jogado agora.
+    trocar(dados) { E.s = completar(novo(), dados); gravar(); for (const f of E.ouvintes) f(); },
+    // Outra aba do mesmo navegador salvou: usa o que ela guardou.
+    reler() { E.s = ler(); gravado = JSON.stringify(E.s); },
+    // Na conta do Google, o recomeço vale para todos os aparelhos; fora dela, entrar de novo traz o progresso de volta.
+    apagar(naConta = false) {
+      const { ajustes, zerado } = E.s;
+      E.s = { ...novo(), ajustes, zerado: naConta ? Date.now() : zerado };
+      E.salvar();
+    },
 
     // ---------- Leituras ----------
     nivel: () => L.nivelDe(E.s.xp),
@@ -114,6 +184,7 @@
     gastar(n) {
       if (E.s.sementes < n) return false;
       E.s.sementes -= n;
+      E.s.gastas += n;
       return true;
     },
 
@@ -188,24 +259,6 @@
         }
       }
     },
-
-    // ---------- Cópia de segurança ----------
-    exportar() {
-      const bytes = new TextEncoder().encode(JSON.stringify(E.s));
-      let b = '';
-      for (const x of bytes) b += String.fromCharCode(x);
-      return 'LETROCA1.' + btoa(b);
-    },
-    importar(codigo) {
-      const limpo = codigo.replace(/\s+/g, '');
-      if (!limpo.startsWith('LETROCA1.')) return false;
-      try {
-        const bytes = Uint8Array.from(atob(limpo.slice(9)), (c) => c.charCodeAt(0));
-        const dados = JSON.parse(new TextDecoder().decode(bytes));
-        if (dados?.v !== 1 || !Number.isFinite(dados.xp)) return false;
-        E.trocar(dados);
-        return true;
-      } catch { return false; }
-    },
   });
+  gravado = JSON.stringify(E.s);
 })();

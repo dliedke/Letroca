@@ -21,7 +21,7 @@ Jogo de formar palavras em português do Brasil, com o papagaio Lero. HTML, CSS 
 
 Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pendura o que exporta em `globalThis.Letroca` (`L` no código). A ordem das tags `<script>` no `index.html` é a ordem de dependência:
 
-`vendor/` → `dados/palavras.js` → `dados/fases.js` → `dados/descricoes.js` → `nucleo` → `conteudo` → `desafios` → `estado` → `som` → `arte` → `interface` → `telas` → `jogo` → `app`
+`vendor/` → `dados/palavras.js` → `dados/fases.js` → `dados/descricoes.js` → `nucleo` → `conteudo` → `desafios` → `estado` → `som` → `arte` → `interface` → `google` → `telas` → `jogo` → `app`
 
 - `nucleo`, `conteudo`, `desafios` e `estado` não tocam no DOM, porque os testes os carregam no Node. Mantenha assim.
 - `app.js` cuida das rotas pelo `#` da URL; `L.telas[rota]` desenha cada tela.
@@ -37,7 +37,9 @@ Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pen
 - **Mudou o dicionário ou uma fase?** Quem já joga tem palavras salvas do quadro antigo; `abrir()` em `jogo.js` descarta as que saíram. Não mude a ordem das fases nem a quantidade de palavras de 7 letras do sorteio (troca o desafio do dia).
 - **Descrições da dica Charada** (`dados/descricoes.js`): `palavra|descrição`, até 62 letras e sem a própria palavra. Toda palavra de quadro da Jornada precisa ter a sua (os testes conferem); nos outros modos a dica só sorteia entre as que têm.
 - **Progresso salvo** (`localStorage`, chave `letroca:v1`): não quebre o de quem já joga. Campo novo entra em `novo()` e também em `completar()`, que refaz cada campo no tipo certo.
-- **Segurança**: as telas montam HTML com texto, e o progresso pode vir de um código colado por outra pessoa. Valide em `completar()` e use `L.esc()` em texto livre, como o nome.
+- **Mescla entre aparelhos** (`L.juntar` em `js/estado.js`): fica o melhor de cada lado, e juntar de novo o mesmo progresso não pode mudar nada. Campo novo do progresso entra também aqui, com teste. Semente gasta soma em `gastas` (use `E.gastar`), senão a nuvem devolve o que foi gasto. `ajustes` e `ultima` são de cada aparelho e não vão para a nuvem.
+- **Login com Google** (`js/google.js`): OAuth por redirecionamento, sem servidor, com o mesmo cliente do neon-dungeon. Só o Client ID vai no código, **nunca o client secret**. Os URIs autorizados no Google Cloud são `https://dliedke.github.io/Letroca` e `http://localhost:5080`, sem barra no fim: mudou o endereço ou a porta, cadastre lá. Durante a partida só envia, nunca troca o progresso nem redireciona. Não revogue o token ao sair, porque isso desconecta o neon-dungeon.
+- **Segurança**: as telas montam HTML com texto, e o progresso e o nome da conta vêm de fora. Valide em `completar()` e use `L.esc()` em texto livre, como o nome.
 - **Sorteios do dia e da semana** usam `L.sorteador(semente)` para saírem iguais para todo mundo. Não troque por `Math.random`.
 - **Som**: só efeitos gerados na hora com Tone.js, sem música e sem arquivos de áudio. Prefira sons suaves, inclusive no erro. O celular pode suspender o áudio a qualquer hora: `L.som.acordar()` precisa continuar rodando em todo toque, não só no primeiro.
 - **Fala**: enquanto o Lero fala uma palavra, nenhum efeito toca. Por isso `L.falar()` vem antes de qualquer `L.som.tocar()` do mesmo lance.

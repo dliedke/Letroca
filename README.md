@@ -34,7 +34,7 @@ Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kb
 - Na fase com **curinga**, a peça ★ vale qualquer letra, e as casas com ★ precisam dela.
 - Travou? Gaste sementes: uma letra (5), três letras ao acaso (6), uma **charada** em que o Lero descreve uma palavra que falta (8) ou uma palavra inteira (15).
 
-O progresso fica guardado no navegador. Para levar a outro aparelho, copie o código na tela de perfil (toque no seu nível).
+O progresso fica guardado no navegador. Para jogar em mais de um aparelho, entre com o Google na tela inicial ou no perfil (toque no seu nível): o jogo junta os progressos e fica com o melhor de cada um. Ele é salvo numa pasta escondida do seu Google Drive, e o jogo não vê seus outros arquivos.
 
 ## Para mexer no código
 
@@ -45,7 +45,8 @@ HTML, CSS e JavaScript, sem etapa de build. Baixe e abra o `index.html`, ou sirv
 | `js/nucleo.js` | regras: tabuleiro, pontos, níveis, sorteios |
 | `js/conteudo.js` | mundos, missões, medalhas e lojinha |
 | `js/desafios.js` | variações das fases e chefões |
-| `js/estado.js` | progresso salvo |
+| `js/estado.js` | progresso salvo e mescla entre aparelhos |
+| `js/google.js` | login com Google e progresso no Google Drive |
 | `js/jogo.js`, `js/telas.js`, `js/interface.js` | partida, telas e janelas |
 | `js/som.js`, `js/arte.js` | efeitos sonoros e desenhos |
 | `dados/` | dicionário, fases e descrições da dica Charada |

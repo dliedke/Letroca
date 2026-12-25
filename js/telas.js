@@ -22,7 +22,7 @@
 <button class="modo" style="--c:var(--mar)" data-fazer="diario">${L.icone('sol')}<b>Do dia</b>${hoje?.e ? 'estrelas: ' + hoje.e + ' de 3' : 'um por dia'}</button>
 <button class="modo" style="--c:var(--roxo)" data-fazer="relogio">${L.icone('relogio')}<b>Relógio</b>${E.s.recordes.relogio ? 'recorde ' + L.fmt(E.s.recordes.relogio) : 'corra!'}</button>
 <button class="modo" style="--c:var(--folha)" data-fazer="treino">${L.icone('rede')}<b>Treino</b>sem pressa</button>
-</div></div></div>`;
+</div>${L.google.disponivel && !L.google.conectado() ? `<button class="entrar" data-fazer="entrar">${L.icone('nuvem')} Entrar com Google e salvar o progresso</button>` : ''}</div></div>`;
     $('.lero', tela).addEventListener('click', () => {
       E.s.stats.cafune++;
       L.humor(tela, 'feliz falando');
@@ -134,23 +134,13 @@
     tela.innerHTML = `<div class="pagina empilha" style="max-width:760px"><section class="painel empilha"><div class="perfil-topo">${L.lero({ poleiro: false })}<div><label class="sr" for="nome">Seu nome</label><input class="nome" id="nome" maxlength="18" placeholder="Seu nome" autocomplete="nickname" value="${L.esc(E.s.nome)}"><p style="margin-top:6px;font-weight:750;line-height:1.3">${L.tituloDe(nivel)}<br>Nível ${nivel}</p></div></div>
 <div><div class="barra" style="--p:${pct(atual, meta)};--cor:var(--roxo)"><i></i></div><p class="num" style="margin-top:5px;font-size:15px">Faltam ${L.fmt(meta - atual)} XP para o nível ${nivel + 1}.${prox ? ` No nível ${prox[0]} você vira ${prox[1]}.` : ''}</p></div></section>
 <section class="painel"><ul class="numeros">${nums.map(([n, v]) => `<li><b class="num">${L.fmt(v)}</b>${n}</li>`).join('')}</ul></section>
-<section class="painel empilha"><h2>Levar para outro aparelho</h2><p>Copie o código aqui e cole no Letroca do outro celular ou computador.</p><label class="sr" for="codigo">Código do progresso</label><textarea id="codigo" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Cole aqui um código para trazer o progresso"></textarea><div class="linha"><button class="bt pequeno mar" data-f="copiar">${L.icone('copiar')} Copiar meu código</button><button class="bt pequeno claro" data-f="trazer">Usar o código colado</button></div></section></div>`;
+${L.google.disponivel ? `<section class="painel empilha" id="conta">${L.google.painel()}</section>` : ''}</div>`;
     $('#nome', tela).addEventListener('change', (e) => { E.s.nome = e.target.value.trim(); E.salvar(); });
-    tela.onclick = async (e) => {
-      const f = e.target.closest('[data-f]')?.dataset.f, campo = $('#codigo', tela);
-      if (f === 'copiar') {
-        campo.value = E.exportar();
-        campo.select();
-        const ok = await L.copiar(campo.value);
-        L.avisar.simples(ok ? 'Código copiado' : 'Código pronto', ok ? 'Agora cole no outro aparelho.' : 'Selecione o texto e copie.', 'copiar');
-      }
-      if (f === 'trazer') {
-        if (!campo.value.trim()) return campo.focus();
-        L.confirmar('Trocar o progresso?', 'O progresso deste aparelho será substituído pelo do código.', 'Trocar', () => {
-          if (E.importar(campo.value)) { L.aplicarAjustes(); T.perfil(tela); L.pintarTopo(); L.avisar.simples('Progresso trazido', 'Pode continuar de onde parou.', 'estrela', 'nivel'); }
-          else L.avisar.simples('Código inválido', 'Confira se copiou inteiro.', 'fechar', 'erro');
-        });
-      }
+    tela.onclick = (e) => {
+      const f = e.target.closest('[data-f]')?.dataset.f;
+      if (!f) return;
+      L.som.tocar('clique');
+      L.google[f]();
     };
   };
 
@@ -169,7 +159,7 @@
       aoFechar,
       acoes: {
         regras: () => L.comoJogar(aoFechar),
-        apagar: () => L.confirmar('Apagar tudo?', 'Fases, XP, medalhas e sementes voltam ao zero. Não dá para desfazer.', 'Apagar', () => { E.apagar(); L.ir('inicio', true); }),
+        apagar: () => L.confirmar('Apagar tudo?', `Fases, XP, medalhas e sementes voltam ao zero${L.google.conectado() ? ', aqui, no Google e nos seus outros aparelhos' : ''}. Não dá para desfazer.`, 'Apagar', () => { E.apagar(L.google.conectado()); L.ir('inicio', true); }),
       },
     });
     caixa.addEventListener('input', (e) => {

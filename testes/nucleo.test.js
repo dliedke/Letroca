@@ -328,19 +328,6 @@ test('medalhas pagam uma vez por grau', () => {
   assert.equal(E.s.sementes, antes + 70);
 });
 
-test('código de progresso vai e volta, e recusa lixo', () => {
-  zerar();
-  E.s.nome = 'João da Conceição'; E.s.xp = 777;
-  const c = E.exportar();
-  zerar();
-  assert.equal(E.importar('qualquer coisa'), false);
-  assert.equal(E.importar('LETROCA1.!!!'), false);
-  assert.equal(E.s.xp, 0);
-  assert.ok(E.importar(c.slice(0, 20) + '\n' + c.slice(20)));
-  assert.equal(E.s.nome, 'João da Conceição');
-  assert.equal(E.s.xp, 777);
-});
-
 test('progresso salvo com dados estranhos não derruba o jogo', () => {
   E.trocar({ xp: 'muito', stats: null, loja: { peca: 'ouro' }, ajustes: 3 });
   assert.equal(E.s.xp, 0);
@@ -353,8 +340,8 @@ test('progresso adulterado não carrega HTML para as telas', () => {
   const mau = '"><img src=x onerror=alert(1)>';
   const p = { e: mau, a: [mau, 'por'], b: [mau], r: mau, c: [mau, 'pro'], d: { [mau]: [0], por: [mau, 1] }, p: mau, palavra: mau, tempo: mau };
   zerar();
-  const c = 'LETROCA1.' + btoa(JSON.stringify({ v: 1, xp: 5, sementes: mau, fases: { 'praia-0': p, [mau]: p }, diarios: { [mau]: p }, andamento: { relogio: p, treino: { ...p, palavra: 'praia' } }, recordes: { relogio: mau }, stats: { palavras: mau }, sequencia: { dias: mau, ultimo: mau }, missoes: { dia: mau, prog: [mau], semana: mau }, medalhas: { [mau]: 1, palavras: mau }, loja: { pecas: [mau], peca: mau, acessorio: mau }, ajustes: { sons: mau, musica: 0.6 }, ultima: { modo: 'jornada', mundo: mau, fase: mau } }));
-  assert.ok(E.importar(c));
+  guardado['letroca:v1'] = JSON.stringify({ v: 1, xp: 5, sementes: mau, fases: { 'praia-0': p, [mau]: p }, diarios: { [mau]: p }, andamento: { relogio: p, treino: { ...p, palavra: 'praia' } }, recordes: { relogio: mau }, stats: { palavras: mau }, sequencia: { dias: mau, ultimo: mau }, missoes: { dia: mau, prog: [mau], semana: mau }, medalhas: { [mau]: 1, palavras: mau }, loja: { pecas: [mau], peca: mau, acessorio: mau }, ajustes: { sons: mau, musica: 0.6 }, ultima: { modo: 'jornada', mundo: mau, fase: mau } });
+  E.reler();
   assert.ok(!JSON.stringify(E.s).includes('<'));
   assert.deepEqual(E.s.fases['praia-0'].a, ['por']);
   assert.deepEqual(E.s.fases['praia-0'].c, ['pro']);
@@ -371,6 +358,95 @@ test('salvar e reler não perde nada', () => {
   E.s.ultima = { modo: 'jornada', mundo: 'praia', fase: 0 };
   E.s.missoes.prog = [4, 0, 1];
   const antes = JSON.parse(JSON.stringify({ ...E.s, em: 0 }));
-  assert.ok(E.importar(E.exportar()));
+  E.salvar();
+  E.reler();
   assert.deepEqual({ ...E.s, em: 0 }, antes);
+});
+
+// ---------- Mescla entre aparelhos ----------
+const copia = (x) => JSON.parse(JSON.stringify(x));
+const aparelho = (mexer) => { zerar(); mexer(E.s); return copia(E.s); };
+
+test('mescla: fica o melhor de cada aparelho', () => {
+  const a = aparelho((s) => { s.em = 10; s.xp = 500; s.fases['praia-0'] = { e: 3, a: ['por', 'pro'], p: 90 }; s.fases['praia-1'] = { e: 1 }; s.medalhas = { palavras: 1 }; s.stats.palavras = 50; s.loja = { pecas: ['marfim', 'ouro'], peca: 'ouro' }; s.ajustes.sons = 0.1; });
+  const b = aparelho((s) => { s.em = 20; s.nome = 'Ana'; s.xp = 300; s.fases['praia-0'] = { e: 1, a: ['opor'], r: ['por'], p: 40 }; s.fases['praia-2'] = { e: 2 }; s.medalhas = { palavras: 2 }; s.stats.letrocas = 4; s.recordes.relogio = 900; });
+  const j = L.juntar(a, b);
+  assert.equal(j.xp, 500);
+  assert.equal(j.nome, 'Ana');
+  assert.equal(j.fases['praia-0'].e, 3);
+  assert.deepEqual([...j.fases['praia-0'].a].sort(), ['opor', 'por', 'pro']);
+  assert.deepEqual(j.fases['praia-0'].r, [], 'palavra achada não conta também como revelada');
+  assert.equal(j.fases['praia-1'].e, 1);
+  assert.equal(j.fases['praia-2'].e, 2);
+  assert.deepEqual([j.medalhas.palavras, j.stats.palavras, j.stats.letrocas, j.recordes.relogio], [2, 50, 4, 900]);
+  assert.ok(j.loja.pecas.includes('ouro'));
+  assert.equal(j.loja.peca, 'marfim', 'em uso: a de quem jogou por último');
+  assert.equal(j.ajustes.sons, 0.1, 'ajuste é de cada aparelho');
+});
+
+test('mescla: os dois lados chegam ao mesmo resultado, e repetir não muda nada', () => {
+  const a = aparelho((s) => { s.em = 10; s.xp = 5; s.sementes = 90; s.gastas = 10; s.fases['praia-0'] = { e: 1, a: ['por', 'topo'], d: { opor: [1] } }; s.sequencia = { dias: 3, ultimo: '2026-12-20' }; s.missoes.dia = '2026-12-20'; s.missoes.prog = [3, 0, 1]; });
+  const b = aparelho((s) => { s.em = 20; s.xp = 9; s.sementes = 20; s.gastas = 60; s.fases['praia-0'] = { e: 1, a: ['pro', 'porto'], d: { opor: [0], topo: [2] } }; s.sequencia = { dias: 1, ultimo: '2026-12-21' }; s.missoes.dia = '2026-12-20'; s.missoes.prog = [1, 2, 0]; });
+  const nuvem = L.juntar(a, b);
+  assert.ok(L.mesmoProgresso(L.juntar(b, nuvem), nuvem));
+  assert.ok(L.mesmoProgresso(L.juntar(a, nuvem), nuvem));
+  assert.ok(L.mesmoProgresso(L.juntar(nuvem, nuvem), nuvem));
+  assert.deepEqual(nuvem.missoes.prog, [3, 2, 1]);
+  assert.deepEqual(nuvem.sequencia, { dias: 4, ultimo: '2026-12-21' });
+});
+
+test('mescla: semente gasta não volta, e semente ganha não se perde', () => {
+  const nuvem = aparelho((s) => { s.sementes = 100; });
+  E.trocar(nuvem);
+  assert.ok(E.gastar(70));
+  assert.equal(L.juntar(E.s, nuvem).sementes, 30);
+  E.ganhar({ sementes: 5 });
+  assert.equal(L.juntar(E.s, nuvem).sementes, 35);
+  // Outro aparelho ganhou enquanto este gastava.
+  const outro = copia(nuvem);
+  outro.sementes = 120;
+  assert.equal(L.juntar(E.s, outro).sementes, 50);
+});
+
+test('mescla: fase recomeçada continua recomeçada, com as estrelas', () => {
+  const antes = aparelho((s) => { s.em = 10; s.fases['praia-0'] = { e: 3, a: ['por', 'pro'], p: 90, m: 1 }; });
+  const depois = aparelho((s) => { s.em = 5; s.fases['praia-0'] = { e: 0, a: ['por'], rep: 1 }; });
+  for (const j of [L.juntar(antes, depois), L.juntar(depois, antes)]) {
+    assert.deepEqual(j.fases['praia-0'].a, ['por']);
+    assert.deepEqual([j.fases['praia-0'].e, j.fases['praia-0'].m, j.fases['praia-0'].rep], [3, 1, 1]);
+  }
+});
+
+test('mescla: dias seguidos com buraco no meio valem os mais recentes', () => {
+  const com = (dias, ultimo) => aparelho((s) => { s.sequencia = { dias, ultimo }; });
+  assert.deepEqual(L.juntar(com(30, '2026-12-01'), com(2, '2026-12-21')).sequencia, { dias: 2, ultimo: '2026-12-21' });
+  assert.deepEqual(L.juntar(com(5, '2026-12-20'), com(8, '2026-12-21')).sequencia, { dias: 8, ultimo: '2026-12-21' });
+  assert.deepEqual(L.juntar(com(0, ''), com(2, '2026-12-21')).sequencia, { dias: 2, ultimo: '2026-12-21' });
+});
+
+test('mescla: apagar na conta vale para todos; fora dela, a nuvem traz de volta', () => {
+  const nuvem = aparelho((s) => { s.xp = 900; s.fases['praia-0'] = { e: 3 }; });
+  E.trocar(nuvem);
+  E.apagar();
+  assert.equal(L.juntar(E.s, nuvem).xp, 900);
+  E.apagar(true);
+  const apagado = copia(E.s);
+  assert.equal(L.juntar(apagado, nuvem).xp, 0);
+  assert.equal(L.juntar(nuvem, apagado).xp, 0);
+  // Aparelho que nunca esteve na conta não perde o que jogou.
+  assert.equal(L.juntar(nuvem, apagado, true).xp, 900);
+});
+
+test('mescla: nuvem estragada ou vazia não derruba nem apaga', () => {
+  const a = aparelho((s) => { s.xp = 50; s.sequencia = { dias: 2, ultimo: '2026-12-21' }; });
+  for (const lixo of [{}, [], { xp: '<b>', fases: 3, sequencia: { dias: 1e300, ultimo: '9999-99-99' }, missoes: null }]) assert.equal(L.juntar(a, lixo).xp, 50);
+});
+
+test('salvar sem mudança não finge que jogou agora', () => {
+  zerar();
+  E.salvar();
+  assert.equal(E.s.em, 0);
+  E.s.xp = 1;
+  E.salvar();
+  assert.ok(E.s.em > 0);
 });
