@@ -12,6 +12,12 @@
   const palavroes = new Set(LETROCA_PALAVRAS.palavroes.split(' '));
 
   L.escrever = (n) => alvos.get(n) || bonus.get(n) || n;
+  // O que o Lero diz da palavra na dica Charada; vazio quando ela não tem descrição.
+  let descricoes = null;
+  L.descrever = (n) => {
+    descricoes ||= new Map(LETROCA_DESCRICOES.trim().split(/\r?\n/).map((x) => { const [p, texto] = x.split('|'); return [L.normalizar(p), texto]; }));
+    return descricoes.get(n) || '';
+  };
   L.ehPalavrao = (n) => palavroes.has(n);
 
   const contar = (palavra) => {

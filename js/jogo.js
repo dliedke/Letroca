@@ -16,7 +16,7 @@
   const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
 
   // Onde cada modo guarda o tabuleiro. Mesmo formato em todos: e, a, b, r, d, p.
-  const vazio = () => ({ e: 0, a: [], b: [], r: [], d: {}, p: 0, dicas: 0, m: 0, t: 0 });
+  const vazio = () => ({ e: 0, a: [], b: [], r: [], c: [], d: {}, p: 0, dicas: 0, m: 0, t: 0 });
   const guardado = ({ modo, mundo, fase }) => {
     if (modo === 'jornada') return (E.s.fases[`${mundo}-${fase}`] ||= vazio());
     if (modo === 'diario') return (E.s.diarios[L.diaDe()] ||= vazio());
@@ -48,7 +48,7 @@
     const g = guardado(o);
     const { tab, desafio } = o.modo === 'jornada' ? L.montarFase(o.mundo, o.fase) : { tab: L.montarTabuleiro(palavra), desafio: { tipo: 'classica' } };
     // O dicionário e as fases mudam com o tempo: do progresso antigo fica só o que ainda está no quadro.
-    for (const k of ['a', 'r']) g[k] = g[k].filter((n) => tab.conjunto.has(n));
+    for (const k of ['a', 'r', 'c']) g[k] = g[k].filter((n) => tab.conjunto.has(n));
     g.b = g.b.filter((n) => L.avaliar(tab, n, [], []) === 'bonus');
     J = { ...o, g, tab, desafio, ordem: L.embaralharLetras(L.mesa(desafio, tab, g) || tab.letras), dedo: [], virou: '', virada: false, combo: 0, comboAte: 0, xp: 0, sementes: 0, acertos: [], inicio: Date.now(), certas: 0, dobro: 0, premiada: '', roubada: -1, espera: { mare: L.TEMPO_MARE, memoria: L.TEMPO_MEMORIA }[desafio.tipo] || L.MACACO.chega, estrelasAntes: g.e, festejou: total(tab, g) };
     sortearPremiada();
@@ -73,7 +73,7 @@
 <div class="escrita" aria-live="off"></div>
 <div class="letras"></div>
 <div class="acoes"><button class="bt claro" data-j="apagar" aria-label="Apagar">${L.icone('apagar')}</button><button class="bt mar" data-j="embaralhar" aria-label="Embaralhar">${L.icone('embaralhar')}</button><button class="bt" data-j="enviar">Enviar</button></div>
-<div class="dicas"><button data-j="letra" aria-label="Uma letra, ${L.PRECO_DICA.letra} sementes">${L.icone('letra')}Letra <span class="preco">${L.icone('semente')}${L.PRECO_DICA.letra}</span></button><button data-j="letras" aria-label="Três letras ao acaso, ${L.PRECO_DICA.letras} sementes">${L.icone('pecas')}3 letras <span class="preco">${L.icone('semente')}${L.PRECO_DICA.letras}</span></button><button data-j="palavra">${L.icone('palavra')}Palavra <span class="preco">${L.icone('semente')}${L.PRECO_DICA.palavra}</span></button>${relogio ? `<button data-j="tempo">${L.icone('relogio')}+20 s <span class="preco">${L.icone('semente')}${L.PRECO_DICA.tempo}</span></button>` : ''}</div>
+<div class="dicas"><button data-j="letra" aria-label="Uma letra, ${L.PRECO_DICA.letra} sementes">${L.icone('letra')}Letra <span class="preco">${L.icone('semente')}${L.PRECO_DICA.letra}</span></button><button data-j="letras" aria-label="Três letras ao acaso, ${L.PRECO_DICA.letras} sementes">${L.icone('pecas')}3 letras <span class="preco">${L.icone('semente')}${L.PRECO_DICA.letras}</span></button><button data-j="charada" aria-label="Charada: o Lero descreve uma palavra, ${L.PRECO_DICA.charada} sementes">${L.icone('balao')}Charada <span class="preco">${L.icone('semente')}${L.PRECO_DICA.charada}</span></button><button data-j="palavra">${L.icone('palavra')}Palavra <span class="preco">${L.icone('semente')}${L.PRECO_DICA.palavra}</span></button>${relogio ? `<button data-j="tempo">${L.icone('relogio')}+20 s <span class="preco">${L.icone('semente')}${L.PRECO_DICA.tempo}</span></button>` : ''}</div>
 <p class="atalhos"><kbd>Enter</kbd> envia, <kbd>Espaço</kbd> embaralha, <kbd>Backspace</kbd> apaga</p>
 </section></div>`;
     tela.onclick = (e) => {
@@ -82,8 +82,11 @@
       if (e.target.closest('.escrita .peca')) return apagar(+e.target.closest('.peca').dataset.p);
       const ate = e.target.closest('[data-ate]');
       if (ate) { const q = $('.quadro'), gr = $(`[data-tam="${ate.dataset.ate}"]`, q); return q.scrollTo({ top: gr.offsetTop - q.offsetTop - $('.resumo', q).offsetHeight - 8, behavior: L.calmo() ? 'auto' : 'smooth' }); }
+      const descrita = e.target.closest('[data-c]');
+      if (descrita) return contarCharada(J.g.c[descrita.dataset.c]);
       const b = e.target.closest('[data-j]');
       if (b) ACOES[b.dataset.j]?.();
+      else if (e.target.closest('.lero') && charada()) contarCharada(charada());
       else if (e.target.closest('.lero')) { L.som.tocar('lero'); L.humor(tela, 'feliz falando'); }
     };
     pintarQuadro();
@@ -118,13 +121,14 @@
     const { g, tab, desafio: d } = J, achada = g.a.includes(n), revelada = g.r.includes(n), mostra = achada || revelada || fim;
     const letras = [...L.escrever(n)], dicas = abertas(n);
     const classe = achada ? 'achada' + (n.length === tab.tamanho ? ' toda' : '') : revelada ? 'revelada' : fim ? 'perdida' : d.palavras?.includes(n) ? 'dourada' : d.tipo === 'visita' && !chegou() && !L.cabe(n, d.base) ? 'espera' : '';
+    const descrita = mostra ? -1 : g.c.indexOf(n);
     const par = d.familias ? d.familias.findIndex((f) => f.includes(n)) : -1, estrela = d.curingas?.includes(n) ? L.descobertas(n, tab.letras)[0] : -1;
     // Pistas de cada casa: a cor da letra, o lugar do curinga e o que bate com o segredo do cofre.
     const pista = (i) => [
       !mostra && dicas.includes(i) ? 'dica' : d.cores && !mostra ? `cor cor${d.cores[n[i]]}` : '',
       i === estrela && 'estrela', achada && d.tipo === 'cofre' && n[i] === d.chave[i] && 'certa',
     ].filter(Boolean).join(' ');
-    return `<span class="vaga ${classe} ${par >= 0 ? `par par${par}` : ''}" data-n="${mostra ? n : ''}" ${mostra ? `role="img" aria-label="${L.escrever(n)}"` : 'aria-hidden="true"'}>${letras.map((l, i) => `<i class="${pista(i)}">${mostra || dicas.includes(i) ? l : i === estrela ? '★' : ''}</i>`).join('')}</span>`;
+    return `<span class="vaga ${classe} ${par >= 0 ? `par par${par}` : ''} ${descrita >= 0 ? 'descrita' : ''}" ${descrita >= 0 ? `data-c="${descrita}"` : ''} data-n="${mostra ? n : ''}" ${mostra ? `role="img" aria-label="${L.escrever(n)}"` : 'aria-hidden="true"'}>${letras.map((l, i) => `<i class="${pista(i)}">${mostra || dicas.includes(i) ? l : i === estrela ? '★' : ''}</i>`).join('')}</span>`;
   };
   const elVaga = (n) => {
     const i = J.tab.palavras.indexOf(n);
@@ -605,8 +609,9 @@
   const faltando = () => J.tab.palavras.filter((n) => !J.g.a.includes(n) && !J.g.r.includes(n));
   const dicaLetra = () => {
     if (J.fim) return;
-    // Continua a palavra que já tem mais letras abertas; senão, a mais curta.
-    const c = faltando().filter((n) => abertas(n).length < n.length - 1).sort((a, b) => abertas(b).length - abertas(a).length || a.length - b.length)[0];
+    // Ajuda na charada da vez; sem charada, continua a palavra com mais letras abertas ou vai na mais curta.
+    const vez = charada();
+    const c = faltando().filter((n) => abertas(n).length < n.length - 1).sort((a, b) => (b === vez) - (a === vez) || abertas(b).length - abertas(a).length || a.length - b.length)[0];
     if (!c) return L.dizer($('#tela'), 'Já dei letra demais!', 'ruim');
     if (!pagar(L.PRECO_DICA.letra)) return;
     (J.g.d[c] ||= []).push([...c].findIndex((_, i) => !abertas(c).includes(i)));
@@ -632,6 +637,34 @@
     for (const [n] of saem) elVaga(n).classList.add('pisca');
     L.dizer($('#tela'), saem.length > 1 ? `${saem.length} letras ao vento!` : 'Só sobrou uma letra para dar.', 'bom');
     E.salvar();
+  };
+  // A charada da vez é a última que o Lero contou e que ainda falta achar.
+  const charada = () => { const f = faltando(); return J.g.c.filter((n) => f.includes(n)).at(-1); };
+  const textoDaCharada = (n) => `${n.length} letras: ${L.descrever(n)}`;
+  const contarCharada = (n) => {
+    J.g.c = [...J.g.c.filter((x) => x !== n), n];
+    pintarQuadro();
+    const v = elVaga(n);
+    rolarAte(v);
+    v.classList.add('pisca');
+    L.humor($('#tela'), 'feliz falando');
+    L.dizer($('#tela'), textoDaCharada(n), 'bom');
+    E.salvar();
+  };
+  const dicaCharada = () => {
+    if (J.fim) return;
+    // A resposta da fase de adivinha fica de fora: essa charada já está na tela.
+    const d = J.desafio, f = faltando().filter((n) => L.descrever(n) && !J.g.c.includes(n) && !(d.charada && n === d.chave));
+    if (!f.length) return L.dizer($('#tela'), charada() ? 'Já descrevi tudo o que sei. Toque nas casas marcadas!' : 'Das que faltam eu não sei falar. Tente outra dica.', 'ruim');
+    if (!pagar(L.PRECO_DICA.charada)) return;
+    J.g.dicas++;
+    L.som.tocar('dica');
+    contarCharada(f[Math.floor(Math.random() * f.length)]);
+  };
+  // Depois de falar outra coisa, o Lero volta à charada até a palavra aparecer.
+  const lembrarCharada = () => {
+    const n = charada(), f = $('.dono .fala');
+    if (n && performance.now() - f._em > 4000 && f.textContent !== textoDaCharada(n)) L.dizer($('#tela'), textoDaCharada(n), 'bom');
   };
   const dicaPalavra = () => {
     if (J.fim) return;
@@ -681,6 +714,7 @@
         if (r <= 0) { J.combo = 0; pintarCombo(); } else if (J.combo > 1) $('.combo .barra')?.style.setProperty('--p', (r / L.JANELA_COMBO) * 100);
       }
       andarBichos(dt);
+      lembrarCharada();
       if (J.desafio.tipo === 'corrida' && !J.g.m && J.g.t < L.TEMPO_CORRIDA) {
         const antes = Math.ceil(J.g.t);
         J.g.t += dt;
@@ -741,7 +775,7 @@
       acoes: {
         proxima: () => { L.fecharJanela(); L.jogar({ modo: 'jornada', ...seguinte }); },
         voltar: () => { L.fecharJanela(); J.fim = false; ligar(); },
-        repetir: () => { L.fecharJanela(); Object.assign(g, { a: [], b: [], r: [], d: {}, p: 0, t: 0, rep: (g.rep || 0) + 1 }); L.jogar({ modo: 'jornada', mundo: J.mundo, fase: J.fase }); },
+        repetir: () => { L.fecharJanela(); Object.assign(g, { a: [], b: [], r: [], c: [], d: {}, p: 0, t: 0, rep: (g.rep || 0) + 1 }); L.jogar({ modo: 'jornada', mundo: J.mundo, fase: J.fase }); },
         outro: () => { L.fecharJanela(); L.jogar({ modo: 'treino', nova: true, tamanho: g.tamanho }); },
         tamanho: () => { E.s.andamento.treino = null; L.escolherTreino(true); },
         copiar: async (b) => {
@@ -826,7 +860,7 @@
     if (J.modo === 'relogio') proximaRodada(); else resultado();
   };
   const sair = () => { L.som.tocar('clique'); L.ir(J.modo === 'jornada' ? 'jornada' : 'inicio'); };
-  const ACOES = { explicar, sair, pausa, seguir, apagar: () => apagar(), embaralhar, enviar, letra: dicaLetra, letras: dicaLetras, palavra: dicaPalavra, tempo: dicaTempo };
+  const ACOES = { explicar, sair, pausa, seguir, apagar: () => apagar(), embaralhar, enviar, letra: dicaLetra, letras: dicaLetras, charada: dicaCharada, palavra: dicaPalavra, tempo: dicaTempo };
 
   // Teclado do computador
   document.addEventListener('keydown', (e) => {

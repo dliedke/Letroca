@@ -5,7 +5,7 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 
 const guardado = {};
 globalThis.localStorage = { getItem: (k) => guardado[k] ?? null, setItem: (k, v) => { guardado[k] = v; } };
-for (const f of ['dados/palavras.js', 'dados/fases.js', 'js/nucleo.js', 'js/conteudo.js', 'js/desafios.js', 'js/estado.js'])
+for (const f of ['dados/palavras.js', 'dados/fases.js', 'dados/descricoes.js', 'js/nucleo.js', 'js/conteudo.js', 'js/desafios.js', 'js/estado.js'])
   vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), f);
 const L = globalThis.Letroca, E = L.estado;
 const zerar = () => E.trocar({});
@@ -196,6 +196,21 @@ test('dica de três letras: espalha, não repete e nunca completa uma palavra', 
   assert.deepEqual(L.sortearLetras([], () => [], 3), []);
 });
 
+test('charada: toda palavra da Jornada tem descrição, que não entrega a resposta', () => {
+  for (const m of L.MUNDOS) for (let i = 0; i < L.FASES_POR_MUNDO; i++) for (const n of L.montarFase(m.id, i).tab.palavras) assert.ok(L.descrever(n), `${m.id} ${i + 1} ${n}`);
+  const vistas = new Set();
+  for (const linha of LETROCA_DESCRICOES.trim().split(/\r?\n/)) {
+    const [p, texto] = linha.split('|'), n = L.normalizar(p);
+    assert.ok(!vistas.has(n), 'repetida: ' + p);
+    vistas.add(n);
+    assert.equal(L.escrever(n), p);
+    assert.ok(texto.length > 5 && texto.length <= 62 && !/[<>&]/.test(texto), linha);
+    // Nem a palavra, nem o singular ou o plural dela.
+    for (const t of texto.split(/[^\p{L}]+/u).filter(Boolean).map(L.normalizar)) assert.ok(t !== n && t !== n + 's' && t + 's' !== n, linha);
+  }
+  assert.equal(L.descrever('xyz'), '');
+});
+
 test('sorteios: toda palavra-chave rende um tabuleiro de tamanho razoável', () => {
   for (const n of L.TAMANHOS_TREINO) for (const w of LETROCA_FASES.sorteio[n].split(' ')) {
     const t = L.montarTabuleiro(w);
@@ -323,12 +338,13 @@ test('progresso salvo com dados estranhos não derruba o jogo', () => {
 
 test('progresso adulterado não carrega HTML para as telas', () => {
   const mau = '"><img src=x onerror=alert(1)>';
-  const p = { e: mau, a: [mau, 'por'], b: [mau], r: mau, d: { [mau]: [0], por: [mau, 1] }, p: mau, palavra: mau, tempo: mau };
+  const p = { e: mau, a: [mau, 'por'], b: [mau], r: mau, c: [mau, 'pro'], d: { [mau]: [0], por: [mau, 1] }, p: mau, palavra: mau, tempo: mau };
   zerar();
   const c = 'LETROCA1.' + btoa(JSON.stringify({ v: 1, xp: 5, sementes: mau, fases: { 'praia-0': p, [mau]: p }, diarios: { [mau]: p }, andamento: { relogio: p, treino: { ...p, palavra: 'praia' } }, recordes: { relogio: mau }, stats: { palavras: mau }, sequencia: { dias: mau, ultimo: mau }, missoes: { dia: mau, prog: [mau], semana: mau }, medalhas: { [mau]: 1, palavras: mau }, loja: { pecas: [mau], peca: mau, acessorio: mau }, ajustes: { sons: mau, musica: 0.6 }, ultima: { modo: 'jornada', mundo: mau, fase: mau } }));
   assert.ok(E.importar(c));
   assert.ok(!JSON.stringify(E.s).includes('<'));
   assert.deepEqual(E.s.fases['praia-0'].a, ['por']);
+  assert.deepEqual(E.s.fases['praia-0'].c, ['pro']);
   assert.deepEqual(E.s.fases['praia-0'].d, { por: [1] });
   assert.deepEqual(Object.keys(E.s.andamento), ['treino']);
   assert.equal(E.s.ultima, null);
@@ -336,8 +352,8 @@ test('progresso adulterado não carrega HTML para as telas', () => {
 
 test('salvar e reler não perde nada', () => {
   zerar();
-  E.s.fases['praia-0'] = { e: 2, a: ['por'], b: ['tro'], r: ['pro'], d: { opor: [0, 2] }, p: 90, dicas: 1, rep: 2, m: 1, t: 33.5 };
-  E.s.andamento.relogio = { e: 1, a: [], b: [], r: [], d: {}, p: 3, dicas: 0, rep: 0, m: 0, t: 0, palavra: 'praia', usadas: ['praia'], tamanho: 5, rodada: 3, total: 700, tempo: 41.5, xp: 12, sementes: 4 };
+  E.s.fases['praia-0'] = { e: 2, a: ['por'], b: ['tro'], r: ['pro'], c: ['opor'], d: { opor: [0, 2] }, p: 90, dicas: 1, rep: 2, m: 1, t: 33.5 };
+  E.s.andamento.relogio = { e: 1, a: [], b: [], r: [], c: [], d: {}, p: 3, dicas: 0, rep: 0, m: 0, t: 0, palavra: 'praia', usadas: ['praia'], tamanho: 5, rodada: 3, total: 700, tempo: 41.5, xp: 12, sementes: 4 };
   E.s.ultima = { modo: 'jornada', mundo: 'praia', fase: 0 };
   E.s.missoes.prog = [4, 0, 1];
   const antes = JSON.parse(JSON.stringify({ ...E.s, em: 0 }));

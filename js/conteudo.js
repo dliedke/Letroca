@@ -100,5 +100,5 @@
     { id: 'coroa', nome: 'Coroa', preco: 450 },
     { id: 'capacete', nome: 'Capacete espacial', preco: 600 },
   ];
-  L.PRECO_DICA = { letra: 5, letras: 6, palavra: 15, tempo: 15 };
+  L.PRECO_DICA = { letra: 5, letras: 6, charada: 8, palavra: 15, tempo: 15 };
 })();

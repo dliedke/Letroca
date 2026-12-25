@@ -202,6 +202,7 @@ ${r('estrela', 'roxo', 'Com 40% das palavras você ganha uma estrela e abre a pr
 ${r('fogo', 'mar', 'Acerte em sequência para subir o <b>combo</b>. Usar todas as letras é uma <b>letroca</b> e vale muito mais.')}
 ${r('lapis', 'mar', 'Verbo só vale no <b>infinitivo</b>: cantar vale, cantou não. Plural e feminino valem.')}
 ${r('diamante', 'roxo', 'Na Jornada, o desenho no canto da fase avisa que ela tem uma <b>variação</b>: curinga, macaco ladrão, pista de cores… No fim de cada mundo tem um <b>chefão</b>!')}
+${r('balao', 'mar', 'Travou? Com sementes você compra dicas. Na <b>charada</b>, o Lero descreve uma palavra que falta e marca o lugar dela no quadro.')}
 ${r('enviar', 'folha', 'Acento e cedilha não contam: C vale Ç, A vale Ã. Palavra rara que não está no quadro vira bônus.')}
 <div class="botoes"><button class="bt" data-acao="fechar">Entendi</button></div>`, { aoFechar: depois });
   };

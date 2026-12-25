@@ -20,7 +20,7 @@ Jogo de formar palavras em português do Brasil, com o papagaio Lero. HTML, CSS 
 
 Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pendura o que exporta em `globalThis.Letroca` (`L` no código). A ordem das tags `<script>` no `index.html` é a ordem de dependência:
 
-`vendor/` → `dados/palavras.js` → `dados/fases.js` → `nucleo` → `conteudo` → `desafios` → `estado` → `som` → `arte` → `interface` → `telas` → `jogo` → `app`
+`vendor/` → `dados/palavras.js` → `dados/fases.js` → `dados/descricoes.js` → `nucleo` → `conteudo` → `desafios` → `estado` → `som` → `arte` → `interface` → `telas` → `jogo` → `app`
 
 - `nucleo`, `conteudo`, `desafios` e `estado` não tocam no DOM, porque os testes os carregam no Node. Mantenha assim.
 - `app.js` cuida das rotas pelo `#` da URL; `L.telas[rota]` desenha cada tela.
@@ -33,6 +33,7 @@ Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pen
 - **Variações das fases**: uma por fase em `LETROCA_FASES.desafios`, com os tipos em `L.DESAFIOS` e a montagem em `L.montarFase` (`js/desafios.js`). A fase 12 de cada mundo é sempre `chefao`. Fase `adivinha` precisa de charada em `LETROCA_FASES.charadas`. Os tipos com meta gravam `m: 1` ao pagar: trocar o tipo de uma fase já paga por outro com meta a deixa como cumprida. Nenhuma pode travar o avanço: estrela vem só das palavras do quadro.
 - **Peças da mesa**: `L.mesa(d, tab, g)` diz quais letras estão na mesa agora (`*` é o curinga); `curinga`, `visita`, `intrusa` e `faxina` mudam essa conta. O tamanho da letroca é `tab.tamanho`, não `tab.letras.length`. `curinga`, `visita` e `intrusa` põem uma peça a mais, então só em fase com palavra-chave de até 7 letras. Com curinga, palavra do dicionário que não está no quadro dá `'fora'` e não paga, para ninguém juntar bônus sem fim.
 - **Mudou o dicionário ou uma fase?** Quem já joga tem palavras salvas do quadro antigo; `abrir()` em `jogo.js` descarta as que saíram. Não mude a ordem das fases nem a quantidade de palavras de 7 letras do sorteio (troca o desafio do dia).
+- **Descrições da dica Charada** (`dados/descricoes.js`): `palavra|descrição`, até 62 letras e sem a própria palavra. Toda palavra de quadro da Jornada precisa ter a sua (os testes conferem); nos outros modos a dica só sorteia entre as que têm.
 - **Progresso salvo** (`localStorage`, chave `letroca:v1`): não quebre o de quem já joga. Campo novo entra em `novo()` e também em `completar()`, que refaz cada campo no tipo certo.
 - **Segurança**: as telas montam HTML com texto, e o progresso pode vir de um código colado por outra pessoa. Valide em `completar()` e use `L.esc()` em texto livre, como o nome.
 - **Sorteios do dia e da semana** usam `L.sorteador(semente)` para saírem iguais para todo mundo. Não troque por `Math.random`.

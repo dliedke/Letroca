@@ -32,7 +32,7 @@ Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kb
 - Usar todas as letras é uma **letroca** e vale muito mais.
 - Palavra válida, mas rara, não é exigida no quadro: vira bônus.
 - Na fase com **curinga**, a peça ★ vale qualquer letra, e as casas com ★ precisam dela.
-- Travou? Gaste sementes: uma letra (5), três letras ao acaso (6) ou uma palavra inteira (15).
+- Travou? Gaste sementes: uma letra (5), três letras ao acaso (6), uma **charada** em que o Lero descreve uma palavra que falta (8) ou uma palavra inteira (15).
 
 O progresso fica guardado no navegador. Para levar a outro aparelho, copie o código na tela de perfil (toque no seu nível).
 
@@ -48,7 +48,7 @@ HTML, CSS e JavaScript, sem etapa de build. Baixe e abra o `index.html`, ou sirv
 | `js/estado.js` | progresso salvo |
 | `js/jogo.js`, `js/telas.js`, `js/interface.js` | partida, telas e janelas |
 | `js/som.js`, `js/arte.js` | efeitos sonoros e desenhos |
-| `dados/` | dicionário e fases |
+| `dados/` | dicionário, fases e descrições da dica Charada |
 
 Faltou uma palavra, ou sobrou alguma? Edite `dados/palavras.js`: `alvos` são as exigidas, `bonus` as que só dão prêmio. As contagens se ajustam sozinhas. As fases e suas variações ficam em `dados/fases.js`.
 

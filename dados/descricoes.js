@@ -1,0 +1,918 @@
+// Descrições da dica Charada: o que o Lero diz de cada palavra. Uma por linha, “palavra|descrição”.
+// Todas as palavras dos quadros da Jornada têm a sua; nos outros modos, a dica só usa as que estão aqui.
+// A descrição não pode conter a própria palavra e tem até 62 letras, para caber no balão.
+globalThis.LETROCA_DESCRICOES = `
+aço|Metal forte de panela e de trilho
+ala|Parte da escola de samba que desfila junta
+ali|Nem aqui, nem muito longe
+ama|Nome antigo da babá
+amo|Como o gênio da lâmpada chama o dono
+anã|Estrela pequena: pode ser branca ou vermelha
+ano|Demora doze meses para passar
+aro|Círculo de ferro da cesta de basquete
+asa|O avião tem duas, e eu também
+ata|Texto que registra o que se falou na reunião
+até|Complete: daqui ___ ali
+ato|Pedaço de uma peça de teatro
+ave|Bicho de penas, como eu
+avó|Mãe da mãe, craque em mimar neto
+bar|Lugar de petisco e bate-papo
+baú|Caixa em que o pirata guarda o tesouro
+bit|A menor informação do computador: zero ou um
+boa|Contrário de má
+boi|Marido da vaca
+cal|Pó branco usado para pintar muro
+cão|Melhor amigo do homem
+cem|Dez vezes dez
+chá|Bebida quente de folhas na xícara
+cio|Época em que a gata procura namorado
+clã|Grande família, como as da Escócia
+com|Contrário de sem
+cor|Azul, verde ou amarelo
+cru|Sem cozinhar, como o peixe do sushi
+daí|Desse lugar em que você está
+dar|Entregar de presente
+das|Complete: o Dia ___ Mães
+dez|A nota máxima da prova
+dia|Começa quando o sol nasce
+dor|O que faz a gente dizer ai
+eco|A montanha repete o que você grita
+ego|O dos convencidos é enorme
+eia|Grito para animar o cavalo
+eis|Complete: ___ a questão
+ela|Complete: nem ele, nem ___
+ele|Complete: nem ela, nem ___
+elo|Cada argola da corrente
+ema|Prima brasileira do avestruz
+era|Período longo, como a dos dinossauros
+fãs|Gritam na porta do show
+fio|A pipa e o telefone antigo precisam dele
+gel|Deixa o cabelo duro e espetado
+gol|A torcida grita quando a bola entra
+ida|A viagem antes da volta
+ímã|Gruda na porta da geladeira
+íon|Átomo com carga elétrica
+ira|Raiva daquelas bem grandes
+lar|Casa da gente, doce casa
+lei|Regra que todo mundo precisa cumprir
+ler|O que você faz com um livro
+lhe|Complete: eu ___ dei um presente
+lua|Brilha à noite e muda de fase
+luz|Acende no interruptor
+mãe|Tem um domingo só para ela em maio
+mal|O vilão só faz isso
+mão|Tem cinco dedos e dá tchau
+mar|Água salgada que não acaba mais
+mas|Complete: eu queria ir, ___ choveu
+mau|Como é o lobo da história
+mês|Janeiro é um, fevereiro é outro
+meu|Não é seu, é...
+mil|Um seguido de três zeros
+não|Contrário de sim
+nas|Complete: cabeça ___ nuvens
+nau|Embarcação dos tempos de Cabral
+nem|Complete: não quero isto ___ aquilo
+nos|Complete: pés ___ chinelos
+nua|Sem nenhuma roupa, no feminino
+num|Complete: era uma vez, ___ reino distante
+oba|Grito de quem gostou da novidade
+oca|Moradia indígena feita de palha
+ode|Poema que faz elogios
+olá|Palavra para cumprimentar quem chega
+opa|Dito por quem tropeçou
+ora|Complete: ___ bolas!
+ova|Cada bolinha do caviar
+pai|Ganha presente no segundo domingo de agosto
+pão|Sai quentinho da padaria
+par|Dois sapatos ou dois brincos
+pás|Ferramentas de cavar buraco
+pau|Pedaço de madeira
+pés|Calçam as meias
+pia|Lugar de lavar a louça
+pio|Som do pintinho
+pop|Estilo de música que toca em todo lugar
+por|Complete: ___ favor
+pós|Vem depois: o contrário de pré
+pré|Vem antes: o contrário de pós
+pró|A favor: o contrário de contra
+pus|Líquido amarelado do machucado infeccionado
+que|Complete: o ___ é isso?
+rei|Usa coroa e é peça do xadrez
+réu|Quem está sendo julgado
+rim|Órgão que filtra o sangue
+rio|Água doce que corre para o mar
+rir|Reação de quem ouve uma boa piada
+rua|Por onde passam os carros
+sai|Contrário de entra
+sal|Tempero branco que vem do mar
+são|Vem antes do João, na festa de junho
+sem|Contrário de com
+ser|Complete: quando crescer, quero ___ astronauta
+seu|Não é meu, é...
+sós|Sozinhos, sem companhia
+sua|Não é minha, é...
+sul|Lado oposto ao norte
+tai|Começo do nome da arte marcial lenta: ___ chi
+tal|Complete: que ___ um sorvete?
+tão|Complete: ___ grande quanto um elefante
+ter|Possuir alguma coisa
+teu|O que pertence a ti
+tia|Irmã da mãe
+tio|Irmão do pai
+toa|Complete: andar à ___
+tom|Altura da voz ou variação da cor
+tua|O que pertence a ti, no feminino
+uma|Complete: era ___ vez
+uno|Que não se divide
+uns|Complete: ___ e outros
+uso|O que se faz com a ferramenta
+vão|Espaço vazio entre duas coisas
+ver|O que os olhos fazem
+véu|Cobre o rosto da noiva
+via|Caminho por onde se passa
+vil|Malvado, desprezível
+vip|Convidado especial, da área reservada
+vir|Contrário de ir
+vis|Malvados, desprezíveis
+vós|Complete: eu, tu, ele, nós, ___
+zen|Bem calmo, quase meditando
+abra|Começo da palavra mágica: ___cadabra
+açaí|Fruta roxa servida na tigela
+ação|Filme com perseguição e explosão
+acre|Estado que tem Rio Branco como capital
+ágil|Rápido e esperto como um gato
+agir|Parar de pensar e fazer
+alas|Partes da escola de samba
+alça|A parte de segurar a bolsa
+alfa|Primeira letra do alfabeto grego
+algo|Uma coisa que não se sabe qual
+alho|Tempero que espanta vampiro
+alma|O espírito da pessoa
+alta|Como é a girafa
+alto|Como é o prédio de cem andares
+alvo|O dardo tenta acertar bem no meio
+amar|Querer muito bem a alguém
+amas|Babás de antigamente
+anão|Soneca, Dunga ou Zangado
+anel|Joia que se usa no dedo
+anos|A gente completa e sopra velinhas
+anta|O maior mamífero terrestre do Brasil
+ante|Diante de, na frente de
+anti|Complete: ___-herói
+após|O mesmo que depois
+apta|Capaz, preparada, no feminino
+arca|Noé encheu de bichos
+arco|Dispara a flecha
+área|A do goleiro tem marca de pênalti
+ares|Mudar de lugar é mudar de...
+arma|A espada é uma
+arte|Pintura, música e dança
+asas|A borboleta bate as dela
+asma|Doença que dá falta de fôlego
+ateu|Pessoa que não acredita em Deus
+ator|Trabalha na novela decorando falas
+atos|As partes de uma peça de teatro
+atum|Peixe que vem em lata
+aula|Acontece na escola, com professor
+aura|Luz que dizem haver em volta da pessoa
+auto|Peça de teatro como a da Compadecida
+aval|Garantia, aprovação de alguém
+aves|Galinha, pato e papagaio
+azul|Cor do céu sem nuvens
+baço|Órgão que fica perto do estômago
+baía|Pedaço de mar que entra na terra
+bala|Doce embrulhado em papelzinho
+bata|Blusa larga e soltinha
+beta|Segunda letra do alfabeto grego
+bola|Sem ela não tem futebol
+boné|Protege a cabeça e tem aba
+bota|Calçado de cano alto
+caça|O que o leão faz para comer
+caco|Pedaço do vaso que quebrou
+cada|Complete: ___ um com seu pedaço
+cadê|Onde está? O bebê adora esta brincadeira
+cães|Latem e abanam o rabo
+cair|Ir parar no chão sem querer
+caju|A castanha fica pendurada nele
+calo|Nasce no pé do sapato apertado
+cama|Móvel de dormir
+cana|Dá caldo e açúcar
+cano|A água da torneira passa por ele
+caos|Bagunça total
+capa|O super-herói usa voando
+capô|Tampa do motor do carro
+cara|A coroa é o outro lado da moeda
+caro|Custa muito dinheiro
+casa|Tem porta, janela e telhado
+caso|O detetive tenta resolver
+cata|Primeira parte do que gira com a brisa: ___-vento
+cava|Abertura da camisa por onde passa o braço
+cedo|Contrário de tarde
+ceia|Refeição da noite de Natal
+cela|Quarto da prisão
+cera|A abelha faz e a vela usa
+chão|É onde a gente pisa
+cine|Jeito curto de falar da sala de filmes
+clãs|Grandes famílias, como as da Escócia
+coca|Planta dos Andes de folhas verdes
+cola|Gruda papel com papel
+coma|Sono profundo de um paciente no hospital
+cone|Tem forma de casquinha de sorvete
+copa|Campeonato mundial de quatro em quatro anos
+cota|Parte que cabe a cada um
+cova|Buraco fundo na terra
+coxa|Parte da perna acima do joelho
+cria|Filhote de um animal
+crua|Sem cozinhar, como a salada
+cuja|Complete: a menina ___ mãe é médica
+cujo|Complete: o menino ___ pai é médico
+cura|Fim da doença
+dali|Daquele lugar mais adiante
+dama|Peça do baralho entre o valete e o rei
+data|Dia, mês e ano
+dela|Não é dele, é...
+dele|Não é dela, é...
+diva|Cantora famosa e poderosa
+doce|Brigadeiro, quindim ou cocada
+doer|O que o dente com cárie começa a fazer
+dote|Bens que a noiva levava ao se casar
+duma|Contração de “de” com “uma”
+dura|Como é a pedra
+elas|Complete: nem eles, nem ___
+eles|Complete: nem elas, nem ___
+eras|Grandes períodos da história da Terra
+erro|O corretor marca de vermelho
+erva|A do chimarrão se chama mate
+esta|A que fica pertinho de mim
+este|O que fica pertinho de mim
+éter|Líquido de cheiro forte, já usado em anestesia
+euro|Moeda de Portugal e da França
+face|O outro nome do rosto
+fada|Tem varinha e realiza desejos
+fala|O que o papagaio tem de especial
+falo|Símbolo masculino de fertilidade na arte antiga
+fiel|Que não trai nem abandona
+figo|Fruta roxa por fora e vermelha por dentro
+filé|Bife sem osso
+fina|Contrário de grossa
+fino|Contrário de grosso
+fins|As últimas partes das histórias
+fita|Enfeita o presente e amarra o cabelo
+foca|Bicho do mar que equilibra bola no nariz
+fone|Coloca-se no ouvido para escutar música
+fria|Como fica a sopa esquecida na mesa
+frio|Pede casaco e cobertor
+furo|O pneu com ele esvazia
+gado|Conjunto de bois e vacas
+gala|Festa chique com traje especial
+galo|Canta quando o dia nasce
+gana|Vontade enorme de conseguir algo
+gari|Deixa a rua limpa e brilha no Carnaval
+gata|Faz miau e tem bigodes
+gelo|Água dura que esfria o suco
+gene|Está no DNA e passa de pai para filho
+gera|Rima com “espera” e quer dizer produz
+gira|O que o pião faz
+gola|Parte da camisa em volta do pescoço
+gole|Pouquinho de água de uma vez só
+guri|Menino, para os gaúchos
+halo|Círculo de luz em volta da cabeça do anjo
+hera|Planta que sobe pelos muros
+hora|Tem sessenta minutos
+iate|Barco de gente rica
+ilha|Terra cercada de água por todos os lados
+isto|Esta coisa aqui
+jaca|Fruta enorme de casca espinhuda
+juba|Cabeleira do leão
+jura|Promessa solene de amor
+juro|O banco cobra a mais no empréstimo
+laço|O vaqueiro joga no boi
+lado|O quadrado tem quatro
+lago|Água parada cercada de terra
+laje|Teto de concreto, bom para churrasco
+lama|O porco adora rolar nela
+lapa|Bairro boêmio do Rio, famoso pelos arcos
+lata|Embalagem da sardinha
+lava|Sai quente do vulcão
+leão|Rei da selva
+leis|Regras feitas pelos deputados
+leoa|Rainha da selva, sem juba
+leva|Contrário de traz
+lida|Trabalho duro do dia a dia
+liga|Une os super-heróis: a da Justiça
+lima|Fruta parecida com a laranja, bem suave
+lira|Instrumento de cordas da Grécia antiga
+lisa|Sem rugas nem ondas
+lixa|Áspera, serve para alisar madeira e unha
+logo|Daqui a pouquinho
+loja|Lugar de comprar roupa ou brinquedo
+lote|Pedaço de terreno à venda
+lupa|O detetive usa para ver de perto
+maçã|Branca de Neve mordeu e dormiu
+maço|Conjunto de folhas ou de cenouras amarradas
+mago|Usa chapéu pontudo e faz feitiços
+maio|Mês das noivas
+mala|Vai cheia de roupa na viagem
+mana|Irmã, no jeito carinhoso
+mano|Irmão, no jeito carinhoso
+mapa|Mostra onde está o tesouro
+mata|Floresta, como a Atlântica
+mate|Xeque que acaba com o jogo
+mato|Capim que cresce sem ninguém plantar
+meio|Metade de um inteiro
+menu|Lista de pratos do restaurante
+mero|Peixe enorme do mar, quase uma pedra
+meta|Objetivo a ser alcançado
+mini|Bem pequenininho
+moça|Mulher jovem
+mola|Estica, encolhe e faz pular
+mota|Como os portugueses chamam o veículo do motoqueiro
+mote|Tema que o repentista recebe para os versos
+moto|Duas rodas, capacete e vrum-vrum
+muda|Planta novinha pronta para plantar
+nada|O contrário de tudo
+nata|Gordura que se forma por cima do leite
+nato|Que já nasceu com o talento
+nave|Leva o astronauta ao espaço
+nela|Dentro dela, em uma palavra só
+nele|Dentro dele, em uma palavra só
+nerd|Fã de quadrinhos, jogos e computador
+neta|A menina da vovó
+neto|O menino do vovô
+nome|O seu está na certidão
+nona|Vem depois da oitava
+nora|Mulher do filho
+nota|Dó, ré ou mi
+nova|Acabou de sair da loja
+nove|Oito mais um
+nuca|Parte de trás do pescoço
+numa|Complete: era uma vez, ___ terra distante
+obra|Trabalho de pedreiro ou de artista
+oito|Patas de uma aranha
+óleo|Usado para fritar pastel
+onça|Felino pintado das nossas matas
+opor|Colocar contra
+oral|Feito de boca, sem escrever
+orar|Falar com Deus
+orla|Calçadão à beira da praia
+oval|Tem o formato de um ovo
+paço|Palácio do rei
+pães|Francês, de forma e de queijo
+país|Brasil, Japão ou Itália
+pano|Tecido de limpar a mesa
+papo|Conversa de amigos
+para|Complete: ___ sempre
+pata|O cachorro dá quando a gente pede
+paus|Naipe preto que parece um trevo
+peão|Vale pouco no xadrez, mas pode virar rainha
+peça|Parte do quebra-cabeça
+pela|Complete: uma volta ___ cidade
+pele|Cobre o corpo todo
+pena|Cobre as aves e já serviu para escrever
+pera|Fruta que tem o formato da lâmpada
+peru|Ave que vai à mesa no Natal
+pico|Ponto mais alto da montanha
+pior|Contrário de melhor
+pipa|Voa no céu presa por uma linha
+pisa|Rima com “brisa”: bate o pé no chão
+poça|Sobra da chuva para pular de galocha
+proa|Parte da frente do navio
+prós|Eles vêm com os contras
+pura|Sem mistura
+purê|Batata amassada
+quão|Complete: ___ bonito é o amor
+rabo|O cachorro feliz abana
+raça|Poodle ou labrador
+raia|Peixe achatado que parece voar no mar
+raio|Risco de luz na tempestade
+ralo|Por onde a água do banho vai embora
+rara|Difícil de encontrar, como a figurinha
+raro|Difícil de encontrar, como o diamante
+rasa|Como é a piscina das crianças
+raso|Contrário de fundo
+rata|Rima com “lata”: fêmea que rói queijo
+rato|Rói queijo e foge do gato
+real|Dinheiro do Brasil
+rega|Banho das plantas
+reis|Três deles seguiram a estrela até Belém
+remo|Empurra a canoa
+rena|Puxa o trenó do Papai Noel
+reta|Linha sem curva
+reto|Sem curva nenhuma
+réus|Sentam-se diante do juiz
+reza|Conversa com o santo
+rica|Tem muito dinheiro
+rins|A gente tem dois, e eles filtram o sangue
+rios|Amazonas, Tietê e São Francisco
+riso|O palhaço quer arrancar da plateia
+rito|Cerimônia com regras próprias
+roça|Lugar de plantar, longe da cidade
+roer|O que o rato faz com o queijo
+rolo|Serve para abrir massa e pintar parede
+rosa|Flor com espinhos
+rota|Caminho do navio ou do avião
+saca|Embalagem grande de café, com sessenta quilos
+saco|Papai Noel carrega nas costas
+saia|Roupa da baiana, bem rodada
+sair|Ir para fora
+sais|Usados para perfumar o banho de banheira
+sala|Cômodo da televisão e do sofá
+sapo|Vira príncipe com um beijo
+seca|Falta de chuva no sertão
+seda|Tecido fino feito por uma lagarta
+sede|Vontade de beber água
+seio|Peito da mulher
+sela|Fica entre o cavaleiro e o cavalo
+seta|Mostra a direção
+sete|Cores do arco-íris
+sina|Destino que ninguém muda
+sino|Toca na torre da igreja
+site|Página da internet
+soar|Fazer barulho, como o alarme
+sofá|Móvel macio de ver televisão
+sopa|Caldo que se toma de colher
+soro|Vai na veia do paciente
+suor|Escorre de quem corre no calor
+surf|Ficar em pé na onda, em inglês
+tabu|Assunto proibido
+taça|O campeão levanta
+taco|Bate na bola da sinuca
+tais|Plural de tal
+tala|Deixa o braço quebrado bem quietinho
+talo|Parte comprida da couve
+tapa|Palmada
+tear|Máquina de fazer tecido
+teia|A aranha faz e mora nela
+tela|O pintor pinta e o celular tem
+tele|Começo do nome do aparelho de fazer ligações: ___fone
+tema|Assunto da redação
+teor|O conteúdo de um texto
+tese|Trabalho de quem quer virar doutor
+tias|Irmãs dos pais
+tina|Banheira antiga de madeira
+tios|Pais dos primos
+tira|Quadrinhos do jornal, em três cenas
+tiro|Dá a largada da corrida
+titã|Gigante da mitologia grega
+toca|Casa do coelho
+toda|Inteira, sem faltar pedaço
+toga|Roupa do juiz e dos romanos
+tola|Boba, ingênua
+tomo|Volume de uma obra grande
+tona|Superfície da água
+topo|A parte mais alta
+tora|Tronco cortado da árvore
+trás|A parte que não é da frente
+trem|Anda nos trilhos e apita
+três|Os porquinhos da história
+trio|Três músicos juntos
+tuba|Instrumento de sopro enorme e grave
+unir|Juntar as partes
+urso|Dorme o inverno inteiro e ama mel
+vaca|Dá leite e faz mu
+vala|Buraco comprido aberto no chão
+vale|Fica entre duas montanhas
+vara|O pescador segura e espera
+veia|Leva o sangue ao coração
+veio|Faixa de ouro dentro da rocha
+vela|Fica acesa em cima do bolo
+vida|O gato, dizem, tem sete
+viés|Tendência para um dos lados
+vila|O Chaves mora em uma
+vira|Dança típica de Portugal
+viro|Rima com “tiro”: mudo de posição
+voar|O que eu faço com as minhas asas
+zelo|Cuidado cheio de carinho
+abade|Chefe do mosteiro
+abalo|Tremor de terra
+abate|Desconto no preço, ou o fim do gado
+acaso|Aquilo que acontece sem ninguém planejar
+acesa|Como está a lâmpada ligada
+adiar|Deixar para depois
+afins|Parecidos, do mesmo tipo
+ainda|Até agora
+alças|Partes por onde se segura a sacola
+aliar|Juntar forças com alguém
+amada|A querida do poeta
+amara|Rima com “arara”: tinha querido bem
+ampla|Espaçosa, no feminino
+amplo|Espaçoso, com lugar de sobra
+andar|Pôr um pé na frente do outro
+ânsia|Vontade aflita, ou enjoo
+antas|Mamíferos brasileiros de focinho comprido
+árabe|Língua que se escreve da direita para a esquerda
+arara|Minha prima grande e colorida
+arcos|Disparam flechas, ou sustentam a ponte
+árdua|Difícil e cansativa
+áreas|Os quartos e a sala somam as da casa
+areia|Matéria-prima do castelo na praia
+arena|Lugar dos gladiadores
+armas|O xerife e o bandido carregam as suas
+artes|Aula de pintura e de desenho
+aspas|Sinais em volta da fala de alguém
+assar|Cozinhar no forno
+astro|Sol, planeta ou estrela
+atrás|Contrário de na frente
+átrio|Parte de cima do coração, ou pátio de entrada
+aulas|Param nas férias
+aveia|Cereal do mingau
+baião|Ritmo de Luiz Gonzaga
+baita|Enorme: um ___ sorvete
+balão|Voa com ar quente e leva um cesto
+banda|Grupo que toca em cima do palco
+banho|Tem sabonete, água e cantoria
+banir|Expulsar de vez
+bater|O que se faz na porta fechada
+beira|A borda do rio
+benta|Dona do Sítio do Picapau Amarelo
+botar|A galinha faz isso com os ovos
+brisa|Ventinho gostoso da praia
+cacau|O chocolate vem desta fruta
+cacho|Uvas e bananas vêm nele
+cacto|Planta com espinhos que guarda água
+calar|Ficar sem dizer nada
+calha|Leva a água da chuva do telhado
+calor|Pede ventilador e sorvete
+camas|O beliche tem duas
+canal|Troca-se com o controle remoto
+canoa|Barco estreito movido a remo
+canto|O que os passarinhos fazem de manhã
+capas|Cobrem os livros e os heróis
+caras|Custam muito, no feminino
+caros|Custam muito
+casal|Dois namorados
+casar|Dizer sim no altar
+cauda|A do pavão é linda
+causa|O motivo de alguma coisa
+cavar|Abrir um buraco com a pá
+cedro|Árvore de madeira cheirosa
+cento|Quantidade de salgadinhos da festa
+cinta|Aperta a barriga por baixo da roupa
+clara|Parte do ovo que não é a gema
+claro|Contrário de escuro
+clero|Os padres e os bispos
+clipe|Prende papel, ou mostra a música em vídeo
+colar|Joia que fica no pescoço
+conde|Drácula tinha este título
+conta|Chega no fim do jantar no restaurante
+cópia|Igualzinha ao original
+coral|Muitas vozes cantando juntas
+credo|Dito por quem se espantou com algo feio
+culpa|O arrependido sente
+datas|Aniversários e feriados
+deles|O que não é delas
+delta|Onde o rio se abre em leque: o do Parnaíba
+desta|Complete: ___ vez passa
+deste|Complete: não saio ___ lugar
+diabo|Tem chifres, rabo e tridente
+durar|Continuar por muito tempo
+elite|Grupo dos privilegiados
+então|Complete: e ___, o que aconteceu?
+entes|Os queridos são os da família
+entre|No meio de duas coisas
+envio|O que acontece com a carta no correio
+estar|Rima com “jantar”: ficar em algum lugar
+etapa|Cada fase de um caminho
+etnia|Povo com cultura e origem em comum
+euros|Dinheiro de quem viaja à França
+falho|Que tem defeito
+fatia|Pedaço de bolo ou de pizza
+fenda|Rachadura comprida
+finas|Contrário de grossas
+fitas|Enfeitam os presentes
+folha|Verde na árvore, seca no outono
+fonte|A moeda jogada nela realiza desejo
+fugir|O que o ladrão faz ao ver a polícia
+fungo|O cogumelo é um
+gaita|Instrumento de boca, bom de blues
+galão|Vasilha grande de água ou de tinta
+galho|O passarinho pousa nele
+geral|De todos, não só de alguns
+grilo|Faz cri-cri à noite
+honra|Os cavaleiros lutavam por ela
+hotel|Hospeda quem viaja
+ideal|Perfeito, do jeito que se sonha
+ilhas|Fernando de Noronha tem várias
+infra|Vem antes do vermelho que ninguém enxerga
+invés|Complete: ao ___ de reclamar, ajude
+irada|Muito brava, ou muito legal
+junto|Bem pertinho, sem separar
+ladra|Mulher que rouba
+lagoa|Menor que o mar: a Rodrigo de Freitas é uma
+lança|Arma comprida de São Jorge
+lares|Casas onde vivem famílias
+larga|Contrário de estreita
+laser|Luz fininha da espada das galáxias
+lavar|Passar água e sabão
+leais|Amigos que nunca traem
+leigo|Não entende do assunto
+leite|Vem da vaca e vira queijo
+lenda|História do Saci ou da Iara
+lenta|Como a tartaruga
+leste|Lado em que o sol nasce
+letra|O alfabeto tem vinte e seis
+levas|Grupos que chegam aos poucos
+lidar|Tratar com alguém ou com algum problema
+líder|Vai à frente do grupo
+ligar|Telefonar para alguém
+limão|Fruta azeda da caipirinha
+limpa|Sem nenhuma sujeira
+limpo|Saiu agora do banho
+lista|Vai com a gente ao mercado
+loiro|Cabelo cor de trigo
+lorde|Nobre inglês
+maçãs|Frutas da torta da vovó Donalda
+manhã|Hora do café e do bom-dia
+manta|Cobertor leve
+marca|Logotipo famoso no tênis
+meiga|Doce e carinhosa
+menor|O caçula, perto dos irmãos
+mente|Onde moram os pensamentos
+meter|Pôr para dentro
+metrô|Trem que anda debaixo da terra
+monte|Pequena elevação de terra
+morte|Aparece com capa preta e foice
+morto|Que já não vive
+motor|Faz o carro andar
+nação|Povo de um mesmo país
+nadar|Atravessar a piscina com os braços
+natal|Dia do Papai Noel
+naval|Batalha de afundar navios no papel
+navio|Transatlântico cheio de passageiros
+negar|Dizer que não fez
+negra|Partida que desempata o jogo
+nervo|Leva os sinais do cérebro ao corpo
+neste|Dentro deste, em uma palavra só
+nobre|Conde, duque ou barão
+noiva|Chega de branco e atrasada
+oliva|Fruto que dá azeite
+ontem|Um dia antes de hoje
+ópera|Teatro todo cantado, com soprano e tenor
+ouvir|O que as orelhas fazem
+palma|Parte de dentro da mão
+parar|O que manda o sinal vermelho
+páreo|Corrida de cavalos
+passa|Uva seca do arroz de Natal
+passo|Cada movimento de quem caminha
+pasta|Guarda papéis, ou vai na escova de dentes
+patas|O gato tem quatro
+pausa|Botão com dois risquinhos
+peças|O quebra-cabeça tem muitas
+pedal|O pé empurra e a bicicleta anda
+peles|Casacos antigos eram feitos delas
+penal|Código que trata dos crimes
+pesca|Precisa de anzol, isca e paciência
+piada|História curta para fazer rir
+picar|O que o mosquito faz
+piora|O contrário de melhora
+pique|Brincadeira de correr e se esconder
+pista|O detetive segue, e o avião pousa nela
+placa|O carro tem uma com letras e números
+plana|Lisa e reta, sem subida
+plena|Completa, cheia
+porto|Lugar em que os navios param
+posar|Ficar parado para a foto
+potro|Filhote de cavalo
+praça|Tem banco, coreto e pombos
+praia|Tem areia, mar e guarda-sol
+prosa|Conversa boa, sem ser verso
+quota|Parte que cabe a cada sócio
+ração|Comida de cachorro e de gato
+raças|Poodle, pastor e buldogue
+radar|Flagra o carro que corre demais
+raiva|O que sente quem vira Hulk
+rasas|Contrário de fundas
+rasos|Contrário de fundos
+ratos|O flautista de Hamelin levou todos
+régia|Complete: vitória-___, a planta que boia
+reino|Tem rei, castelo e súditos
+renal|Que tem a ver com os rins
+renda|Tecido delicado das rendeiras
+resto|O que sobra da divisão
+retas|Linhas que nunca fazem curva
+reter|Segurar, não deixar ir
+retos|Os ângulos de noventa graus são assim
+ribas|Margens altas de um rio
+ritos|Cerimônias que seguem regras
+rosas|Flores do Dia dos Namorados
+rosca|O parafuso tem, e a padaria vende
+rosto|Olhos, nariz e boca moram nele
+rotas|Caminhos dos navios no mapa
+ruins|O contrário de bons
+ruivo|De cabelo cor de fogo
+sacar|Tirar dinheiro do banco
+sacra|Como é a música de igreja
+saias|Roupas que rodam na quadrilha
+salve|Saudação animada: ___, galera!
+santa|Tem altar e recebe promessa
+sapos|Coaxam no brejo
+seara|Campo de cereais
+seita|Grupo religioso pequeno e fechado
+selar|Preparar o cavalo para montar
+selva|Tarzan mora lá
+sêmen|Líquido da reprodução dos animais machos
+sério|Quem não está de brincadeira
+servo|Trabalhava para o senhor feudal
+setor|Parte de uma empresa
+socar|Dar murros
+sopas|Caldos para noites frias
+sorte|O trevo de quatro folhas dá
+surfe|Esporte de Gabriel Medina
+tábua|A carne é cortada em cima dela
+taipa|Parede de barro e madeira
+tanga|Biquíni bem pequeno
+tapas|Petiscos da Espanha
+tarde|Vem depois do almoço e antes da noite
+teias|Enfeitam a casa mal-assombrada
+telão|Mostra o show para quem está longe
+telas|Os quadros são pintados nelas
+telha|Peça de barro que cobre a casa
+temer|Ter medo
+temor|O mesmo que medo
+tenor|Voz aguda de homem na ópera
+tenra|Macia, fácil de mastigar
+termo|O mesmo que palavra ou prazo final
+terra|Nosso planeta
+testa|Fica acima das sobrancelhas
+teste|Prova rápida
+tiara|A princesa usa na cabeça
+tiras|Faixas estreitas de papel ou de pano
+tiros|O bangue-bangue é cheio deles
+titãs|Gigantes que lutaram contra Zeus
+toque|Som do celular quando alguém liga
+touca|O nadador usa na cabeça
+tribo|Povo que vive junto na aldeia
+trios|Elétricos, eles puxam o Carnaval da Bahia
+unção|Ato de passar óleo santo
+vales|Ficam entre as montanhas
+varal|Roupa molhada pendurada
+velas|Uma para cada ano, no bolo
+venda|O pirata usa uma no olho
+verão|Estação do calor
+verso|Cada linha de um poema
+vilão|Quer acabar com o herói
+vinda|O contrário de ida
+viola|Instrumento caipira de dez cordas
+vírus|Causa gripe e estraga computador
+visor|Parte da câmera por onde se olha
+vocal|A parte cantada da música
+abater|Derrubar, ou descontar do preço
+aberta|Como está a porta sem trancar
+aldeia|Povoado pequeno
+alegar|Dizer como desculpa
+alvará|Papel que deixa a loja funcionar
+antiga|Muito velha, do tempo da vovó
+apurar|Investigar até descobrir
+aranha|Tem oito patas e inspira super-herói
+argila|Barro de fazer vaso
+arruda|Planta que espanta mau-olhado
+árvore|Tem raiz, tronco e copa
+astros|Brilham no céu e no cinema
+avaria|Estrago em uma máquina
+boiada|Um monte de gado na estrada
+brinde|Tim-tim! Copos se encontram
+câmara|Onde trabalham os vereadores
+canção|Música com letra
+capela|Igrejinha
+carnal|Complete: primo ___, aquele de sangue
+casual|Roupa do dia a dia, nada formal
+cavalo|Relincha e galopa
+caviar|Ovas caríssimas de peixe
+cigana|Mulher de um povo viajante, como a Esmeralda
+clipes|Vídeos de música
+cocada|Doce branco vendido pela baiana
+cometa|O Halley passa a cada setenta e seis anos
+concha|Dizem que dá para ouvir o mar nela
+cordel|Livrinho de versos pendurado no barbante
+coruja|Ave da noite que gira a cabeça
+culpas|O arrependido carrega as suas
+detrás|O lugar de quem não está na frente
+diesel|Combustível do caminhão
+eleita|Ganhou a votação
+elites|Grupos dos privilegiados
+elogio|“Você joga muito bem!” é um
+entrar|Passar da porta para dentro
+equipe|O mesmo que time
+escada|Tem degraus
+estada|Tempo que se passa num hotel
+etária|Faixa que depende da idade
+eterna|Que nunca acaba
+fatais|Que causam a morte
+fatias|Pedaços da pizza
+fingir|Fazer de conta
+galera|A turma toda
+hérnia|Problema de quem carrega muito peso
+igreja|Tem sino, altar e missa
+jabuti|Parece tartaruga, mas só anda na terra
+jacaré|Bocão cheio de dentes do Pantanal
+janela|Abre para o ar entrar e fecha quando chove
+lançar|Jogar longe
+lancha|Barco rápido com motor
+letras|Você embaralha aqui no jogo
+macaco|Pula de galho em galho e come banana
+malaio|Quem nasce em Kuala Lumpur
+manada|Bando de elefantes
+marcas|Pegadas são estas, deixadas na areia
+mascar|O que se faz com o chiclete
+mentes|Ideias moram nelas
+nervos|Quem se irrita fica com eles à flor da pele
+nevada|Coberta de branco no inverno
+órbita|Caminho da Lua em volta da Terra
+ostras|Guardam pérolas
+paçoca|Doce de amendoim que esfarela
+paleta|O pintor mistura as cores nela
+panela|Cozinha o feijão
+parada|Lugar de esperar o ônibus
+passar|Usar o ferro na roupa
+passas|Uvas secas que dividem opiniões
+pastas|Guardam os arquivos no computador
+pipoca|Companheira do cinema
+pistas|O detetive junta todas
+placas|Indicam o caminho na estrada
+planta|Vive no vaso e bebe água pela raiz
+poeira|A casa fechada junta
+quanto|Complete: ___ custa?
+radial|Que vai do centro para fora, como a roda
+rainha|Peça mais forte do xadrez
+rápida|Como a lebre
+raposa|Queria as uvas da fábula
+rebate|Devolve a bola no beisebol
+reinos|Terras de príncipes e princesas
+remoto|Tipo de controle que some no sofá
+sátira|Humor que critica
+selfie|Foto que a gente tira da gente mesmo
+sênior|Profissional com muita experiência
+tanque|Veículo de guerra, ou lugar de lavar roupa
+tardes|Vêm depois das manhãs
+trilha|Caminho no meio do mato
+tucano|Ave de bico enorme e colorido
+uniões|Casamentos são estas
+alegria|A Bahia tem de sobra, e o palhaço espalha
+alergia|Faz espirrar perto do gato
+apurada|Investigada, ou com bom gosto
+arraial|Lugar da festa de São João
+artista|Pinta, canta ou atua
+avançar|Ir para a frente
+avenida|Rua larga em que passa o desfile
+azulejo|Quadradinho na parede da cozinha
+bateria|Coração da escola de samba
+caipira|Chico Bento é um
+câmaras|Os vereadores trabalham nelas
+canalha|Sujeito sem caráter
+cangaço|Lampião e Maria Bonita viveram nele
+canjica|Doce junino de milho branco
+cápsula|Remédio que se engole inteiro
+casarão|Moradia enorme e antiga
+chalana|Barco do Pantanal que vira canção
+confete|Papelzinho colorido do Carnaval
+desfile|Modelos na passarela, escolas na avenida
+eclipse|O Sol some no meio do dia
+eleitas|Ganharam os votos
+energia|Sem ela, a geladeira desliga
+enviada|Como fica a mensagem depois do clique
+errante|Que anda sem destino
+estrada|Liga uma cidade à outra
+estrela|Brilha no céu e premia as suas fases
+farinha|Vira pão e farofa
+fazenda|Tem gado, plantação e porteira
+galáxia|A nossa é a Via Láctea
+galeria|Lugar de expor quadros
+goleiro|O único que pode pegar a bola com a mão
+inverso|Ao contrário
+jumento|Animal orelhudo e teimoso do sertão
+ladeira|Rua inclinada que cansa as pernas
+lampião|Rei do cangaço
+máscara|O Zorro usa para esconder o rosto
+meteoro|Risca o céu como uma estrela cadente
+mineiro|Fala uai e adora pão de queijo
+minério|O ferro sai da terra assim
+pamonha|Milho cozido dentro da palha
+pássaro|Canário ou sabiá
+planeta|Marte, Vênus ou Saturno
+quentão|Bebida junina com gengibre
+raposas|Animais espertos de rabo peludo
+rebanho|Muitas ovelhas juntas
+rebater|Devolver a bola
+relógio|Tem ponteiros e faz tique-taque
+repique|Tambor agudo da bateria do samba
+sanfona|Abre, fecha e toca forró
+semente|Enterrada, vira planta
+sorteio|Bingo e loteria dependem dele
+telhado|Protege a casa da chuva
+varanda|Lugar da rede, com vista para fora
+ariranha|Lontra gigante dos rios brasileiros
+bandeira|A do Brasil é verde e amarela
+batucada|Som de muitos tambores juntos
+berrante|Chifre que o boiadeiro toca
+caatinga|Vegetação seca do sertão, com mandacaru
+capivara|O maior roedor do mundo
+carnaval|Festa de fevereiro com samba e folia
+fantasia|Roupa de pirata ou de princesa
+figurino|As roupas dos atores da peça
+pantanal|Terra alagada do tuiuiú e do jacaré
+passista|Tem samba no pé e brilha na avenida
+rapadura|Doce de cana, mas não é mole, não
+satélite|A Lua é o da Terra
+tamanduá|Come formigas com a língua comprida
+universo|Tudo o que existe, com todas as galáxias
+`;

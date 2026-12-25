@@ -72,7 +72,7 @@
   // Neblina: aparece o que já foi achado, os vizinhos no quadro e o que recebeu dica.
   L.semNeblina = (tab, g) => {
     const achadas = tab.palavras.map((n) => g.a.includes(n) || g.r.includes(n));
-    return new Set(tab.palavras.filter((n, i) => g.d[n]?.length || achadas.slice(Math.max(0, i - 2), i + 3).some(Boolean)));
+    return new Set(tab.palavras.filter((n, i) => g.d[n]?.length || g.c?.includes(n) || achadas.slice(Math.max(0, i - 2), i + 3).some(Boolean)));
   };
 
   // Posições que a fase entrega de graça na palavra. Nunca todas, a não ser no segredo do cofre.

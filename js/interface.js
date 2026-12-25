@@ -110,6 +110,7 @@
     if (!f) return;
     f.className = 'fala ' + tipo;
     f.textContent = texto;
+    f._em = performance.now();
     if (!L.calmo()) gsap.fromTo(f, { scale: 0.8 }, { scale: 1, duration: 0.3, ease: 'back.out(2.5)', transformOrigin: '0% 100%', overwrite: true });
   };
 
