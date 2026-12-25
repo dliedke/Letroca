@@ -3,8 +3,8 @@
 // O login é por redirecionamento e vale cerca de 1 hora. Depois é renovado sem tela, ao abrir o jogo ou sair da partida.
 (function () {
   const L = Letroca, E = L.estado, $ = L.$;
-  // É o mesmo cliente OAuth do neon-dungeon. Só o ID é público: o "client secret" nunca entra aqui.
-  const CLIENTE = '737867009905-hc0ilsd0gdedsen98tfmg0qakpnqn0ah.apps.googleusercontent.com';
+  // Cliente OAuth "Letroca", no mesmo projeto do Google Cloud que o do neon-dungeon. Só o ID é público: o "client secret" nunca entra aqui.
+  const CLIENTE = '737867009905-iceaarv2q6l8lkj8gga52kn06jgq8oak.apps.googleusercontent.com';
   const ESCOPO = 'https://www.googleapis.com/auth/drive.appdata';
   // Tem de ser igual ao "URI de redirecionamento autorizado" no Google Cloud, sem barra no fim.
   const VOLTA = location.origin + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
@@ -193,7 +193,7 @@
     sincronizar,
     async sair() {
       if (valido() && E.s.em !== enviado) await Promise.race([sincronizar(), new Promise((r) => setTimeout(r, 4000))]);
-      // O acesso não é revogado no Google porque isso também desligaria o neon-dungeon, que usa o mesmo cliente.
+      // O acesso não é revogado no Google porque a permissão vale para o projeto inteiro e isso também desligaria o neon-dungeon.
       conta = null;
       falta = false;
       enviado = -1;
