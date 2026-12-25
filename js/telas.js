@@ -157,11 +157,12 @@
   L.copiar = async (texto) => { try { await navigator.clipboard.writeText(texto); return true; } catch { return false; } };
 
   // ---------- Janelas ----------
+  const VOZ = 'Usa a voz do seu aparelho';
   L.abrirAjustes = (aoFechar) => {
     const a = E.s.ajustes;
     const caixa = L.janela(`<h2>Ajustes</h2>
 <label class="controle" for="aj-sons">Sons<input type="range" id="aj-sons" min="0" max="1" step=".05" value="${a.sons}" style="--p:${a.sons * 100}%"></label>
-<label class="controle" for="aj-fala"><span>Lero repete as palavras<small>Usa a voz do seu aparelho</small></span><input type="checkbox" id="aj-fala" ${a.fala ? 'checked' : ''}></label>
+<label class="controle" for="aj-fala"><span>Lero repete as palavras<small aria-live="polite">${VOZ}</small></span><input type="checkbox" id="aj-fala" ${a.fala ? 'checked' : ''}></label>
 <label class="controle" for="aj-vibrar">Vibrar<input type="checkbox" id="aj-vibrar" ${a.vibrar ? 'checked' : ''}></label>
 <label class="controle" for="aj-calmo">Menos animação<input type="checkbox" id="aj-calmo" ${a.calmo ? 'checked' : ''}></label>
 <div class="linha"><button class="bt pequeno claro" data-acao="regras">Como jogar</button><button class="bt pequeno claro" data-acao="apagar">Apagar progresso</button></div>`, {
@@ -181,7 +182,11 @@
     });
     caixa.addEventListener('change', (e) => {
       if (e.target.id === 'aj-sons') L.som.tocar('certo', 4, 1);
-      if (e.target.id === 'aj-fala' && a.fala) L.falar('Currupaco!');
+      if (e.target.id === 'aj-fala') {
+        const nota = $('small', e.target.closest('.controle'));
+        nota.textContent = VOZ;
+        L.falar('Currupaco!', (ok) => { if (a.fala) nota.textContent = ok ? VOZ : 'A voz não respondeu neste navegador. Tente abrir o jogo no Chrome.'; });
+      }
       if (e.target.id === 'aj-vibrar') L.vibrar(30);
     });
   };

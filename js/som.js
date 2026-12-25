@@ -126,25 +126,33 @@
     },
   };
 
-  // Papagaio que é papagaio repete: voz do próprio aparelho, se houver uma em português.
+  // Papagaio que é papagaio repete, com a voz do próprio aparelho.
   // Chame antes de tocar qualquer efeito do mesmo lance: sem voz disponível, os efeitos tocam normalmente.
-  L.falar = (texto) => {
-    if (!L.estado.s.ajustes.fala || !('speechSynthesis' in globalThis)) return;
+  // aoSaber(true) avisa que a voz começou; aoSaber(false), que não há voz ou ela não respondeu.
+  L.falar = (texto, aoSaber = () => {}) => {
+    if (!L.estado.s.ajustes.fala) return;
+    if (!('speechSynthesis' in globalThis)) return aoSaber(false);
     try {
-      const voz = speechSynthesis.getVoices().find((v) => /^pt[-_]BR/i.test(v.lang)) || speechSynthesis.getVoices().find((v) => /^pt/i.test(v.lang));
-      if (!voz) return;
+      const vozes = speechSynthesis.getVoices();
+      const voz = vozes.find((v) => /^pt[-_]BR/i.test(v.lang)) || vozes.find((v) => /^pt/i.test(v.lang));
+      if (!voz && vozes.length) return aoSaber(false);
       const u = new SpeechSynthesisUtterance(texto);
-      Object.assign(u, { voice: voz, lang: voz.lang, pitch: 1.9, rate: 1.15, volume: L.estado.s.ajustes.sons });
+      Object.assign(u, { lang: 'pt-BR', pitch: 1.9, rate: 1.15, volume: L.estado.s.ajustes.sons });
+      // O Edge do Android nunca lista as vozes. Sem lista, vai só o idioma e o aparelho escolhe.
+      if (voz) Object.assign(u, { voice: voz, lang: voz.lang });
       let comecou = false;
-      u.onstart = () => { comecou = true; vozFalha = false; fala = u; falaAte = Date.now() + 3000; };
+      u.onstart = () => { comecou = true; vozFalha = false; fala = u; falaAte = Date.now() + 3000; aoSaber(true); };
       u.onend = u.onerror = () => { if (fala === u) fala = null; };
       // Cancelar sem ter o que cancelar faz alguns Androids engolirem a fala seguinte.
       if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
       fala = u;
       falaAte = Date.now() + (vozFalha ? 0 : 800);
       setTimeout(() => { if (fala === u && !comecou) { vozFalha = true; fala = null; } }, 800);
+      setTimeout(() => { if (!comecou) aoSaber(false); }, 5000);
       speechSynthesis.speak(u);
-    } catch { fala = null; /* sem voz, sem fala */ }
+    } catch { fala = null; aoSaber(false); }
   };
+  // A primeira consulta costuma vir vazia; perguntar cedo dá tempo de a lista chegar.
+  if (L.estado.s.ajustes.fala) try { speechSynthesis.getVoices(); } catch { /* sem voz */ }
   L.vibrar = (p) => { if (L.estado.s.ajustes.vibrar) try { navigator.vibrate?.(p); } catch { /* sem vibração */ } };
 })();
