@@ -35,7 +35,7 @@ Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pen
 - **Progresso salvo** (`localStorage`, chave `letroca:v1`): não quebre o de quem já joga. Campo novo entra em `novo()` e também em `completar()`, que refaz cada campo no tipo certo.
 - **Segurança**: as telas montam HTML com texto, e o progresso pode vir de um código colado por outra pessoa. Valide em `completar()` e use `L.esc()` em texto livre, como o nome.
 - **Sorteios do dia e da semana** usam `L.sorteador(semente)` para saírem iguais para todo mundo. Não troque por `Math.random`.
-- **Som**: só efeitos gerados na hora com Tone.js, sem música e sem arquivos de áudio. Prefira sons suaves, inclusive no erro.
+- **Som**: só efeitos gerados na hora com Tone.js, sem música e sem arquivos de áudio. Prefira sons suaves, inclusive no erro. O celular pode suspender o áudio a qualquer hora: `L.som.acordar()` precisa continuar rodando em todo toque, não só no primeiro.
 - **Fala**: enquanto o Lero fala uma palavra, nenhum efeito toca. Por isso `L.falar()` vem antes de qualquer `L.som.tocar()` do mesmo lance.
 - **Animação**: respeite `L.calmo()` (ajuste "Menos animação" e preferência do sistema).
 - `vendor/` são bibliotecas de terceiros: não edite.

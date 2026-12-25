@@ -42,11 +42,9 @@
     if (b.dataset.fazer) FAZER[b.dataset.fazer]();
   });
 
-  // O navegador só libera som depois de um gesto.
-  const acordar = () => {
-    L.som.iniciar()?.then(() => { if (L.som.pronto) for (const ev of ['pointerup', 'keydown']) removeEventListener(ev, acordar, true); });
-  };
-  for (const ev of ['pointerup', 'keydown']) addEventListener(ev, acordar, true);
+  // O navegador só libera som depois de um gesto, e o celular pode suspendê-lo a qualquer hora.
+  // Por isso todo toque confere, e não só o primeiro.
+  for (const ev of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, () => L.som.acordar(), { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { L.som.dormir(document.hidden); if (document.hidden) E.salvar(); });
 
   E.aoMudar(() => { if (L.rota !== 'jogo') L.pintarTopo(); });

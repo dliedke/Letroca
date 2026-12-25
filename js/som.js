@@ -3,11 +3,14 @@
 (function () {
   const L = Letroca;
   const T = globalThis.Tone;
-  let pronto = false, iniciando = null;
+  let pronto = false;
   let sons = null;
   const I = {};
   // Enquanto o Lero fala, os efeitos se calam. O prazo evita silêncio eterno se o navegador não avisar o fim.
-  let fala = null, falaAte = 0;
+  // No Android a voz às vezes não começa e ninguém avisa: aí vozFalha deixa os efeitos tocarem.
+  let fala = null, falaAte = 0, vozFalha = false;
+  // Efeito pedido com o áudio ainda desligado, e o relógio do áudio visto no último toque.
+  let espera = null, visto = { audio: -1, em: 0 };
 
   // ---------- Amostras ----------
   const amostra = (dur, f) => {
@@ -46,28 +49,41 @@
     I.fxVoz.chain(new T.Filter(2100, 'bandpass', { Q: 1.4 }), sons);
   };
 
+  const contexto = () => T.getContext().rawContext;
+  const religar = () => {
+    const ctx = contexto(), em = performance.now();
+    if (ctx.state !== 'running') { visto = { audio: -1, em }; return ctx.resume(); }
+    if (em - visto.em < 300) return Promise.resolve();
+    // Diz que está tocando, mas o relógio não andou desde o último toque: travou.
+    const travou = ctx.currentTime === visto.audio;
+    visto = { audio: travou ? -1 : ctx.currentTime, em };
+    return travou ? ctx.suspend().then(() => ctx.resume()) : Promise.resolve();
+  };
+
   const S = (L.som = {
     get pronto() { return pronto; },
-    // Precisa vir de um toque ou tecla: os navegadores só liberam áudio assim.
-    iniciar() {
-      if (!T || iniciando) return iniciando;
-      iniciando = T.start().then(() => {
-        montar();
-        pronto = true;
-        S.volumes();
-      }).catch(() => { iniciando = null; });
-      return iniciando;
+    // Chamado em todo toque e tecla: liga o som na primeira vez e o religa se o aparelho o tiver suspendido.
+    // Precisa vir de um gesto, porque os navegadores só liberam áudio assim.
+    acordar() {
+      if (!T) return;
+      religar().then(() => {
+        if (!pronto) { montar(); pronto = true; S.volumes(); }
+        const e = espera;
+        espera = null;
+        if (e && Date.now() - e.em < 800) S.tocar(e.nome, ...e.args);
+      }).catch(() => { /* tenta de novo no próximo toque */ });
     },
     volumes() {
       if (pronto) sons.gain.rampTo(L.estado.s.ajustes.sons ** 1.5, 0.05);
     },
     dormir(sim) {
       if (!pronto) return;
-      const ctx = T.getContext().rawContext;
-      if (sim) ctx.suspend?.(); else ctx.resume?.();
+      (sim ? contexto().suspend() : religar()).catch(() => { /* o próximo toque religa */ });
     },
     tocar(nome, ...args) {
-      if (!pronto || !L.estado.s.ajustes.sons || (fala && Date.now() < falaAte)) return;
+      if (!T || !L.estado.s.ajustes.sons || (fala && Date.now() < falaAte)) return;
+      // Com o áudio parado, os sons se acumulariam e sairiam todos juntos na volta: guarda só o último.
+      if (!pronto || contexto().state !== 'running') { espera = { nome, args, em: Date.now() }; return; }
       try { EFEITOS[nome]?.(T.immediate() + 0.005, ...args); } catch { /* som nunca pode travar o jogo */ }
     },
   });
@@ -119,10 +135,14 @@
       if (!voz) return;
       const u = new SpeechSynthesisUtterance(texto);
       Object.assign(u, { voice: voz, lang: voz.lang, pitch: 1.9, rate: 1.15, volume: L.estado.s.ajustes.sons });
+      let comecou = false;
+      u.onstart = () => { comecou = true; vozFalha = false; fala = u; falaAte = Date.now() + 3000; };
       u.onend = u.onerror = () => { if (fala === u) fala = null; };
-      speechSynthesis.cancel();
+      // Cancelar sem ter o que cancelar faz alguns Androids engolirem a fala seguinte.
+      if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
       fala = u;
-      falaAte = Date.now() + 3000;
+      falaAte = Date.now() + (vozFalha ? 0 : 800);
+      setTimeout(() => { if (fala === u && !comecou) { vozFalha = true; fala = null; } }, 800);
       speechSynthesis.speak(u);
     } catch { fala = null; /* sem voz, sem fala */ }
   };
