@@ -78,7 +78,6 @@ test('desafios: um por fase, sempre igual, possível e sem repetir em seguida', 
       assert.ok(tab.palavras.length >= 6 && tab.conjunto.has(L.jornada[m.id][i]), onde);
       if (d.tipo === 'grandes') assert.ok(tab.palavras.every((n) => n.length >= 4), onde);
       if (d.tipo === 'ouro') assert.equal(new Set(d.palavras.filter((n) => tab.conjunto.has(n))).size, 3, onde);
-      if (d.tipo === 'misterio') { const com = tab.palavras.filter((n) => n.includes(d.letra)).length; assert.ok(com > 0, onde); }
       if (d.tipo === 'adivinha') assert.ok(d.charada?.length > 20 && !L.normalizar(d.charada).includes(d.chave), onde);
       assert.equal(d.tipo === 'chefao', i === L.FASES_POR_MUNDO - 1, onde);
       if (d.tipo === 'chefao') assert.ok(d.rival.nome && d.meta > 10 && L.cumpriuDesafio(d, { a: tab.palavras, b: [] }, {}) && !L.cumpriuDesafio(d, { a: [], b: [] }, {}), onde);
@@ -182,17 +181,62 @@ test('pistas: vogais, cores, cofre, gêmeas e bingo', () => {
   }
 });
 
-test('neblina, golpes e baú', () => {
+test('quadro grande já abre com letras: mais palavras, mais letras, e nenhuma completa', () => {
+  const quadros = L.MUNDOS.flatMap((m) => L.jornada[m.id].map((_, i) => [`${m.id} ${i + 1}`, () => L.montarFase(m.id, i)]));
+  for (const p of ['porto', 'jacare', 'semente', 'cavaquinho', 'universo']) quadros.push([p, () => L.montarLivre(p)]);
+  for (const [onde, montar] of quadros) {
+    const { tab, desafio: d } = montar(), t = tab.palavras.length, com = tab.palavras.filter((n) => d.presentes[n]);
+    assert.deepEqual(montar().desafio.presentes, d.presentes, onde);
+    const jaDa = ['iniciais', 'finais', 'vogais'].includes(d.tipo), esperado = t < 12 || jaDa ? 0 : t < 18 ? Math.floor(t / 2) : t;
+    assert.ok(Math.abs(com.length - esperado) <= (d.tipo === 'cofre' ? 1 : 0), `${onde}: ${com.length} de ${t}`);
+    for (const n of com) {
+      const casas = d.presentes[n];
+      assert.equal(new Set(casas).size, t >= 30 && n.length >= 5 ? 2 : 1, `${onde} ${n}`);
+      assert.ok(casas.length < n.length && casas.every((i) => i >= 0 && i < n.length), `${onde} ${n}`);
+      if (d.curingas?.includes(n)) assert.ok(!casas.includes(L.descobertas(n, tab.letras)[0]), `${onde} ${n}`);
+      // Quem já tinha todas as outras letras abertas não ganha a palavra pronta.
+      const outras = [...n].map((_, i) => i).filter((i) => !casas.includes(i));
+      assert.deepEqual(L.entregues(d, n, { ...vazia(), d: { [n]: outras } }), [], `${onde} ${n}`);
+      assert.deepEqual(L.entregues(d, n, vazia()), casas, `${onde} ${n}`);
+    }
+  }
+});
+
+test('sementes: toda palavra do quadro rende, e a letroca rende mais', () => {
+  assert.deepEqual(['sol', 'casa', 'praia', 'sereia', 'piscina'].map((n) => L.sementesDaPalavra(n, 'alvo')), [1, 1, 2, 2, 3]);
+  assert.ok(L.sementesDaPalavra('porto', 'letroca') > L.sementesDaPalavra('piscina', 'alvo'));
+  // Um quadro da Jornada paga várias dicas.
+  for (const m of L.MUNDOS) for (let i = 0; i < L.FASES_POR_MUNDO; i++) assert.ok(L.montarFase(m.id, i).tab.palavras.length >= L.PRECO_DICA.letras * 2, `${m.id} ${i + 1}`);
+});
+
+test('raspadinha: três raspadas e mais uma por palavra, sem completar nenhuma', () => {
+  for (const { tab, desafio: d, onde } of fasesDe('raspadinha')) {
+    assert.ok(tab.palavras.every((n) => d.prata[n] >= 0 && d.prata[n] < n.length && !d.presentes[n]?.includes(d.prata[n])), onde);
+    assert.equal(new Set(d.premiadas.filter((n) => tab.conjunto.has(n))).size, 3, onde);
+    const [n, outra] = tab.palavras, i = d.prata[n], g = vazia();
+    assert.equal(L.raspadas(d, g), 3, onde);
+    assert.equal(L.prataDe(d, n, []), i, onde);
+    g.d[n] = [i];
+    assert.equal(L.prataDe(d, n, [i]), -1, onde);
+    assert.equal(L.raspadas(d, g), 2, onde);
+    assert.equal(L.raspadas(d, { ...g, a: [outra] }), 3, onde);
+    assert.equal(L.raspadas(d, { ...g, d: Object.fromEntries(tab.palavras.map((x) => [x, [d.prata[x]]])) }), 0, onde);
+    assert.equal(L.prataDe(d, n, [...n].map((_, k) => k).filter((k) => k !== i)), -1, onde); // só faltava ela
+  }
+  assert.equal(L.prataDe({ tipo: 'classica' }, 'porto', []), -1);
+});
+
+test('neblina, golpes e surpresas', () => {
   const t = L.montarTabuleiro('canoa'), g = { a: [], r: [], d: {} };
   assert.equal(L.semNeblina(t, g).size, 0);
   assert.equal(L.semNeblina(t, { ...g, a: [t.palavras[0]] }).size, 3);
   assert.deepEqual([...L.semNeblina(t, { ...g, d: { canoa: [1] } })], ['canoa']);
   assert.equal(L.semNeblina(t, { ...g, a: t.palavras }).size, t.palavras.length);
   assert.ok(L.golpe('siri', 8) > L.golpe('sol', 8) && L.golpe('siri', 4) > L.golpe('siri', 5));
-  for (let i = 0; i < 50; i++) assert.notEqual(L.abrirBau(true), 'sementes');
+  for (let i = 0; i < 50; i++) assert.notEqual(L.sortearSurpresa(true), 'sementes');
 });
 
-test('dica de três letras: espalha, não repete e nunca completa uma palavra', () => {
+test('dica das letras: espalha, não repete e nunca completa uma palavra', () => {
   for (let v = 0; v < 200; v++) {
     const d = {}, abertas = (n) => d[n] || [], faltam = ['por', 'opor', 'porto', 'potro'];
     const primeira = L.sortearLetras(faltam, abertas, 3);
@@ -206,6 +250,7 @@ test('dica de três letras: espalha, não repete e nunca completa uma palavra', 
   }
   assert.equal(L.sortearLetras(['por'], () => [], 3).length, 2);
   assert.deepEqual(L.sortearLetras([], () => [], 3), []);
+  assert.deepEqual([6, 11, 12, 17, 18, 29, 30, 57].map(L.letrasDaDica), [3, 3, 5, 5, 7, 7, 9, 9]);
 });
 
 test('charada: toda palavra da Jornada tem descrição, que não entrega a resposta', () => {

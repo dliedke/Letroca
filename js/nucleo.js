@@ -98,6 +98,8 @@
     }
     return saem;
   };
+  // Quadro maior, dica maior, pelo mesmo preço.
+  L.letrasDaDica = (palavras) => (palavras < 12 ? 3 : palavras < 18 ? 5 : palavras < 30 ? 7 : 9);
 
   // ---------- Pontos ----------
   const PONTOS = { 3: 30, 4: 60, 5: 100, 6: 160, 7: 240, 8: 340, 9: 460, 10: 600 };
@@ -107,6 +109,9 @@
     if (tipo === 'bonus') return 50;
     return Math.round((PONTOS[n.length] + (tipo === 'letroca' ? 200 : 0)) * L.multiplicador(combo));
   };
+
+  // Toda palavra do quadro rende semente, para dica nunca faltar.
+  L.sementesDaPalavra = (n, tipo) => (tipo === 'letroca' ? 5 : tipo === 'bonus' ? 2 : n.length < 5 ? 1 : n.length < 7 ? 2 : 3);
 
   L.METAS_ESTRELAS = [0.4, 0.7, 1];
   L.estrelas = (achadas, total) => L.METAS_ESTRELAS.filter((m) => achadas >= Math.ceil(total * m)).length;

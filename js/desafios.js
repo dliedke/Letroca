@@ -7,19 +7,21 @@
   L.PREMIO_DESAFIO = { xp: 20, sementes: 10 };
   L.PREMIO_CHEFAO = { xp: 80, sementes: 30 };
   L.SEMENTES_OURO = 5;
-  L.SEMENTES_BAU = 5;
+  L.SEMENTES_SURPRESA = 5; // no baú, no balão e na raspadinha
   L.TEMPO_CORRIDA = 90;
   L.TEMPO_MARE = 25;
   L.MACACO = { chega: 15, fica: 12 }; // segundos até roubar e até devolver
-  L.TEMPO_MEMORIA = 6; // segundos com as letras à vista
   L.TEMPO_GELO = 20; // derrete sozinho, para ninguém ficar preso
   L.PONTOS_ELO = 25;
+  L.PEDRAS_DOMINO = 2; // letras que cada palavra achada derruba
+  L.RASPADAS = 3; // para começar; cada palavra achada dá mais uma
+  L.BALOES_A_CADA = 2; // palavras
 
   L.DESAFIOS = {
     classica: { nome: 'Clássica' },
     iniciais: { nome: 'Primeira letra', icone: 'lapis', texto: () => 'Toda palavra já vem com a primeira letra.' },
     finais: { nome: 'Última letra', icone: 'regua', texto: () => 'Toda palavra já vem com a última letra.' },
-    misterio: { nome: 'Letra misteriosa', icone: 'lua', texto: () => 'Uma peça está escondida. Que letra será?' },
+    domino: { nome: 'Dominó', icone: 'domino', texto: () => `Cada palavra achada derruba ${L.PEDRAS_DOMINO} letras em outras palavras!` },
     ouro: { nome: 'Palavras de ouro', icone: 'diamante', texto: () => `As três douradas valem +${L.SEMENTES_OURO} sementes cada.` },
     corrida: { nome: 'Corrida', icone: 'raio', texto: (d) => `Ache ${d.meta} palavras em ${L.TEMPO_CORRIDA} segundos.` },
     embalo: { nome: 'Embalo', icone: 'fogo', texto: (d) => `Chegue ao combo ${d.meta}.` },
@@ -42,7 +44,8 @@
     cofre: { nome: 'Cofre', icone: 'cofre', texto: (d) => `Letra no mesmo lugar abre o segredo de ${d.chave.length} letras. Descubra!` },
     gemeas: { nome: 'Gêmeas', icone: 'gemeas', texto: (d) => `Mesmo símbolo, mesmas letras em outra ordem. Complete ${d.meta} famílias!` },
     bingo: { nome: 'Bingo', icone: 'bingo', texto: () => 'Ache uma palavra de cada tamanho e grite bingo!' },
-    memoria: { nome: 'Memória', icone: 'cartas', texto: () => 'Decore! As letras vão virar. Embaralhar mostra de novo.' },
+    raspadinha: { nome: 'Raspadinha', icone: 'moeda', texto: () => 'Toque numa casa prateada e raspe! Cada palavra achada dá mais uma.' },
+    baloes: { nome: 'Balões', icone: 'festa', texto: () => `A cada ${L.BALOES_A_CADA} palavras sobem 3 balões. Estoure um e fique com o prêmio!` },
     gelo: { nome: 'Geada', icone: 'floco', texto: () => 'Cada palavra congela uma letra sua até a próxima.' },
     chefao: { nome: 'Chefão', icone: 'chefe', texto: () => 'Cada palavra é um golpe. As longas batem mais forte!' },
   };
@@ -75,8 +78,25 @@
     return new Set(tab.palavras.filter((n, i) => g.d[n]?.length || g.c?.includes(n) || achadas.slice(Math.max(0, i - 2), i + 3).some(Boolean)));
   };
 
+  // Quadro grande já começa com letras à vista: quanto mais palavras, mais letras. Devolve { palavra: [posições] }.
+  // Sai sempre igual para as mesmas letras, então não precisa ser salvo e o Desafio do dia fica igual para todos.
+  L.presentear = (tab, d) => {
+    const t = tab.palavras.length, presentes = {}, rng = L.sorteador('presente ' + tab.letras);
+    if (t < 12 || ['iniciais', 'finais', 'vogais'].includes(d.tipo)) return presentes; // estas já dão letra
+    for (const n of t < 18 ? tab.palavras.slice(-Math.floor(t / 2)) : tab.palavras) {
+      if (d.tipo === 'cofre' && n === d.chave) continue; // esse abre com as palavras achadas
+      const reservadas = [d.prata?.[n], ...(d.curingas?.includes(n) ? L.descobertas(n, tab.letras) : [])];
+      const casas = L.embaralhar([...n].map((_, i) => i).filter((i) => !reservadas.includes(i)), rng);
+      presentes[n] = casas.slice(0, t >= 30 && n.length >= 5 ? 2 : 1);
+    }
+    return presentes;
+  };
+
   // Posições que a fase entrega de graça na palavra. Nunca todas, a não ser no segredo do cofre.
   L.entregues = (d, n, g) => {
+    const dadas = d.presentes?.[n];
+    // Quem já tinha dicas nesta palavra podia ficar com ela inteira aberta: aí o presente não entra.
+    if (dadas) return new Set([...dadas, ...(g.d[n] || [])]).size < n.length ? dadas : [];
     if (d.tipo === 'iniciais') return [0];
     if (d.tipo === 'finais') return [n.length - 1];
     if (d.tipo === 'vogais') return [...n].map((_, i) => i).filter((i) => 'aeiou'.includes(n[i])).slice(0, n.length - 1);
@@ -102,9 +122,13 @@
     return ficam.join('') + novas.join('');
   };
 
-  // Quem repete a fase não ganha sementes, então o baú traz outra coisa.
-  L.abrirBau = (repetindo, rng = Math.random) => {
-    const tem = repetindo ? ['letra', 'dobro'] : ['sementes', 'letra', 'dobro'];
+  // Raspadinha: a casa prateada da palavra, ou -1 se já foi raspada ou se completaria a palavra.
+  L.prataDe = (d, n, abertas) => (d.prata && !abertas.includes(d.prata[n]) && abertas.length < n.length - 1 ? d.prata[n] : -1);
+  L.raspadas = (d, g) => Math.max(0, L.RASPADAS + g.a.length - Object.keys(d.prata).filter((n) => g.d[n]?.includes(d.prata[n])).length);
+
+  // O que vem no baú e no balão. Quem repete a fase não ganha sementes, então vem outra coisa.
+  L.sortearSurpresa = (repetindo, rng = Math.random) => {
+    const tem = repetindo ? ['letras', 'dobro'] : ['sementes', 'letras', 'dobro'];
     return tem[Math.floor(rng() * tem.length)];
   };
 
@@ -165,12 +189,17 @@
       d.letra = [...new Set(chave)].sort((a, b) => com(b) - com(a) || (a < b ? -1 : 1))[0];
       d.meta = Math.min(4, com(d.letra));
     }
-    if (tipo === 'misterio') {
-      // Uma letra que não se repete e que aparece em cerca de metade do quadro.
-      const longe = (l) => Math.abs(tab.palavras.filter((n) => n.includes(l)).length - t / 2);
-      d.letra = [...chave].filter((l) => chave.split(l).length === 2).sort((a, b) => longe(a) - longe(b) || (a < b ? -1 : 1))[0];
+    if (tipo === 'raspadinha') {
+      d.prata = Object.fromEntries(tab.palavras.map((n) => [n, Math.floor(rng() * n.length)]));
+      d.premiadas = L.embaralhar(tab.palavras, rng).slice(0, 3); // debaixo destas tem sementes
     }
+    d.presentes = L.presentear(tab, d);
     return { tab, desafio: d };
+  };
+  // Os outros modos: só as letras, sem variação.
+  L.montarLivre = (palavra) => {
+    const tab = L.montarTabuleiro(palavra), desafio = { tipo: 'classica' };
+    return { tab, desafio: { ...desafio, presentes: L.presentear(tab, desafio) } };
   };
 
   // Quanto já foi feito da meta. g é a partida salva; vez é o momento: { combo, certas }.

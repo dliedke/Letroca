@@ -10,11 +10,11 @@ Funciona no celular e no computador, direto no navegador. Dá para instalar na t
 
 | No computador | No celular |
 | --- | --- |
-| ![Partida no mundo Ladeira](capturas/jogo.jpg) | <img src="capturas/celular.jpg" width="230" alt="Partida no mundo Arraial, no celular"> |
+| ![Partida no mundo Ladeira](capturas/jogo.jpg) | <img src="capturas/celular.jpg" width="230" alt="Partida no mundo Espaço, no celular"> |
 
 ## O que tem
 
-- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema, quase todas têm uma variação (são 27, de letra curinga e pista de cores a macaco ladrão, cofre e bingo) e cada mundo termina com um chefão. As palavras vão crescendo ao longo de cada mundo, da primeira fase ao chefão, e chegam a 10 letras.
+- **Jornada**: 96 fases em 8 mundos brasileiros (Praia, Floresta, Sertão, Ladeira, Arraial, Pantanal, Carnaval e Espaço). Cada fase esconde uma palavra do tema, quase todas têm uma variação (são 28, de letra curinga e balões a raspadinha, macaco ladrão, cofre e bingo) e cada mundo termina com um chefão. As palavras vão crescendo ao longo de cada mundo, da primeira fase ao chefão, e chegam a 10 letras.
 - **Desafio do dia**: o mesmo quadro para todo mundo, com resultado para copiar e mandar aos amigos.
 - **Contra o relógio**: rodadas cada vez maiores, e cada palavra devolve segundos.
 - **Treino**: de 5 a 8 letras, sem pressa.
@@ -32,7 +32,8 @@ Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kb
 - Usar todas as letras é uma **letroca** e vale muito mais.
 - Palavra válida, mas rara, não é exigida no quadro: vira bônus.
 - Na fase com **curinga**, a peça ★ vale qualquer letra, e as casas com ★ precisam dela.
-- Travou? Gaste sementes: uma letra (5), três letras ao acaso (6), uma **charada** em que o Lero descreve uma palavra que falta (8) ou uma palavra inteira (15).
+- Quadro com muitas palavras já começa com algumas letras à vista.
+- Toda palavra achada dá sementes. Travou? Gaste com letras ao acaso (3 sementes, e quanto maior o quadro, mais letras: de 3 a 9) ou com uma **charada** (4), em que o Lero descreve uma palavra que falta.
 
 O progresso fica guardado no navegador. Para jogar em mais de um aparelho, entre com o Google na tela inicial ou no perfil (toque no seu nível): o jogo junta os progressos e fica com o melhor de cada um. Ele é salvo numa pasta escondida do seu Google Drive, e o jogo não vê seus outros arquivos.
 

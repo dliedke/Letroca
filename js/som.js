@@ -115,6 +115,9 @@
     tique: (t, forte) => toca('fxMarimba', forte ? 91 : 84, t, forte ? 0.7 : 0.4),
     rodada: (t) => [67, 71, 74, 79, 83].forEach((n, i) => toca('fxCorda', n, t + i * 0.06, 0.9, 0.8)),
     fim: (t) => [67, 63, 60, 55].forEach((n, i) => toca('fxCorda', n, t + i * 0.17, 0.9, 1)),
+    domino: (t, n = 2) => { for (let i = 0; i < n; i++) { toca('fxMarimba', 67 - i * 5, t + i * 0.14, 0.5); toca('fxMarimba', 55 - i * 5, t + i * 0.14 + 0.05, 0.3); } },
+    raspar: (t) => { I.fxSopro.triggerAttackRelease(0.08, t); I.fxSopro.triggerAttackRelease(0.08, t + 0.14); toca('fxSino', 86, t + 0.26, 0.35); },
+    estouro: (t) => { toca('fxMarimba', 55, t, 0.6, 0.1); toca('fxMarimba', 79, t + 0.03, 0.5, 0.1); [84, 88, 91].forEach((n, i) => toca('fxSino', n, t + 0.16 + i * 0.05, 0.3)); },
     dica: (t) => [81, 85, 88].forEach((n, i) => toca('fxSino', n, t + i * 0.05, 0.4)),
     abrir: (t) => I.fxSopro.triggerAttackRelease(0.2, t),
     lero: (t) => {

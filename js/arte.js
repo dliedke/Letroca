@@ -21,7 +21,9 @@
     cofre: '<rect x="3.500" y="4" width="17" height="14.500" rx="2.500"/><circle cx="12" cy="11.200" r="3.300"/><path d="M12 7.900V6.800M12 15.600v-1.100M7 18.500V21M17 18.500V21"/>',
     gemeas: '<circle cx="8" cy="8" r="3.500"/><circle cx="16" cy="8" r="3.500"/><path d="M2.500 19.500c0-4 2-6 5.500-6 1.800 0 3.100.5 4 1.500.9-1 2.200-1.500 4-1.500 3.500 0 5.500 2 5.500 6"/>',
     bingo: '<rect x="3.500" y="3.500" width="17" height="17" rx="2.500"/><path d="M3.500 9.200h17M3.500 14.800h17M9.200 3.500v17M14.800 3.500v17"/>',
-    cartas: '<rect x="3.500" y="6.500" width="10.500" height="14" rx="2"/><path d="M8.500 3.500H18A2.500 2.500 0 0 1 20.500 6v11.500"/><path d="M8.800 11.500v4"/>',
+    domino: '<rect x="7" y="2.500" width="10" height="19" rx="2.200" transform="rotate(14 12 12)"/><path d="m7.300 10.900 9.400 2.300"/><path d="M13.300 6.800v.1M8.700 15.500v.1M12.700 18.300v.1"/>',
+    moeda: '<circle cx="9.500" cy="9.500" r="6"/><path d="M9.500 7v5"/><path d="m13 20.500 2-2.200 1.800 1.700 2-2.300 1.700 1.500M15.500 14.500l1.500-1.200 1.500 1.200"/>',
+    festa: '<path d="M12 2.500c3.400 0 6 2.700 6 6.300s-3.200 7-6 7-6-3.400-6-7 2.600-6.300 6-6.300z"/><path d="m12 15.800-1.500 2h3zM12 17.800c0 2-2 1.700-2 3.700M9 8.500A3.200 3.200 0 0 1 11.500 5.500"/>',
     floco: '<path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200 3.800 16.800M9.500 4 12 6.500 14.500 4M9.500 20l2.500-2.500 2.500 2.500"/>',
     casa: '<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10.5 19.500v-5h3v5"/>',
     mapa: '<path d="M4 6.500 9.500 4l5 2.500L20 4v13.500L14.500 20l-5-2.500L4 20z"/><path d="M9.500 4v13.500M14.500 6.500V20"/>',
@@ -34,8 +36,6 @@
     embaralhar: '<path d="M3.500 7h3.200c2 0 3 .8 4.100 2.600l2.400 4.300c1 1.800 2.100 2.600 4.100 2.600h3"/><path d="M3.500 16.500h3.200c1.500 0 2.500-.5 3.400-1.600M13.500 8.700c.9-1.200 2-1.700 3.800-1.700h3"/><path d="m18 4.200 2.800 2.800L18 9.800M18 13.700l2.800 2.800-2.800 2.800"/>',
     apagar: '<path d="M8.500 5.500H20v13H8.500L3 12z"/><path d="m11.500 9.500 5 5M16.500 9.500l-5 5"/>',
     enviar: '<path d="m4.500 12.500 5 5.200L19.500 6.500"/>',
-    letra: '<path d="M9 17.500h6M10 20.500h4"/><path d="M8.800 14.500C7 13.300 6 11.500 6 9.500a6 6 0 0 1 12 0c0 2-1 3.800-2.800 5z"/>',
-    palavra: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
     relogio: '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.600 1.700M9.500 3h5M12 3v3"/>',
     fechar: '<path d="m6 6 12 12M18 6 6 18"/>', mais: '<path d="M12 5v14M5 12h14"/>',
     copiar: '<rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6A2.500 2.500 0 0 0 3.500 6v7A2.500 2.500 0 0 0 6 15.500h2.500"/>',
@@ -121,6 +121,8 @@ ${poleiro ? '<path d="M6 282c70-10 160-10 238 2 5 1 5 15 0 15-78-8-168-8-238 1-6
     espaco: () => `<path d="M34 26 24 8M66 26 76 8" stroke="#4fae5b" stroke-width="5"/><circle cx="23" cy="8" r="6" fill="#ff6fae"/><circle cx="77" cy="8" r="6" fill="#ff6fae"/><path d="M50 18C18 18 8 44 18 64c8 16 22 30 32 30s24-14 32-30c10-20 0-46-32-46z" fill="#7fdc7a"/><ellipse cx="32" cy="52" rx="13" ry="17" transform="rotate(-24 32 52)" fill="#22122c"/><ellipse cx="68" cy="52" rx="13" ry="17" transform="rotate(24 68 52)" fill="#22122c"/><circle cx="29" cy="45" r="4.500" fill="#fff"/><circle cx="65" cy="45" r="4.500" fill="#fff"/><path d="M42 80q8-6 16 0" stroke="#22122c" stroke-width="4" stroke-linecap="round" fill="none"/>`,
     macaco: () => `<circle cx="14" cy="50" r="13" fill="#7a4526"/><circle cx="86" cy="50" r="13" fill="#7a4526"/><circle cx="14" cy="50" r="6" fill="#f0c49a"/><circle cx="86" cy="50" r="6" fill="#f0c49a"/><circle cx="50" cy="48" r="36" fill="#7a4526"/><path d="M50 34c-9-12-29-4-26 14 2 9 8 10 7 17 2 14 36 14 38 0-1-7 5-8 7-17 3-18-17-26-26-14z" fill="#f0c49a"/>${olhos(38, 62, 46, 7, '#fff', false)}<path d="M36 66q14 15 28 0z" fill="#8c2a2a"/><path d="M42 12q8-10 16 0" stroke="#7a4526" stroke-width="7" stroke-linecap="round" fill="none"/>`,
   };
+  const BALOES = [['#ff5a3c', '#c93a20'], ['#ffc21a', '#d18f00'], ['#1aa39b', '#0b6f69']];
+  L.balao = (i) => `<svg viewBox="0 0 80 130" aria-hidden="true"><path d="M40 94c0 12-9 12-7 22 1 6 6 7 5 13" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/><path d="m40 84-8 13h16z" fill="${BALOES[i][1]}"/><path d="M40 3c22 0 36 16 36 38S55 89 40 89 4 63 4 41 18 3 40 3z" fill="${BALOES[i][0]}"/><path d="M76 41C76 63 55 89 40 89c-6 0-13-4-19-10 26 2 44-22 41-68 9 7 14 17 14 30z" fill="${BALOES[i][1]}" opacity=".55"/><path d="M16 36c1-10 6-16 13-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><text x="40" y="58" text-anchor="middle" font-family="Bagel Fat One, sans-serif" font-size="34" fill="#fff">?</text></svg>`;
   L.rival = (id) => `<svg class="rival" viewBox="0 0 100 100" aria-hidden="true">${RIVAL[id]()}</svg>`;
 
   // ---------- Cenários ----------
