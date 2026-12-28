@@ -26,7 +26,7 @@
     const tecla = (e) => {
       if (e.key === 'Escape' && !obrigatoria) { e.stopPropagation(); fechar(); }
       if (e.key !== 'Tab') return;
-      const f = [...caixa.querySelectorAll('button:not(:disabled), input, textarea, a[href]')];
+      const f = [...caixa.querySelectorAll('button:not(:disabled), input, select:not(:disabled), textarea, a[href]')];
       if (!f.length) return;
       const i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }

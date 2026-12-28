@@ -20,7 +20,8 @@ Funciona no celular e no computador, direto no navegador. Dá para instalar na t
 - **Treino**: de 5 a 8 letras, sem pressa.
 - **Progresso**: XP e níveis, missões do dia e da semana, 19 medalhas (4 secretas), combos e dias seguidos.
 - **Lojinha**: troque sementes por peças novas e roupas para o Lero.
-- **Som**: efeitos gerados na hora, sem arquivos de áudio. O Lero também repete as palavras em voz alta (dá para desligar em Ajustes).
+- **Música**: sete músicas calmas para relaxar enquanto joga, algumas com mar ou chuva ao fundo. Em Ajustes dá para escolher uma, deixar variar, mudar o volume ou desligar.
+- **Som**: efeitos e música gerados na hora, sem arquivos de áudio. O Lero também repete as palavras em voz alta (dá para desligar em Ajustes).
 
 ## Como jogar
 
@@ -46,10 +47,11 @@ HTML, CSS e JavaScript, sem etapa de build. Baixe e abra o `index.html`, ou sirv
 | `js/nucleo.js` | regras: tabuleiro, pontos, níveis, sorteios |
 | `js/conteudo.js` | mundos, missões, medalhas e lojinha |
 | `js/desafios.js` | variações das fases e chefões |
+| `js/musicas.js` | acordes e melodias das músicas |
 | `js/estado.js` | progresso salvo e mescla entre aparelhos |
 | `js/google.js` | login com Google e progresso no Google Drive |
 | `js/jogo.js`, `js/telas.js`, `js/interface.js` | partida, telas e janelas |
-| `js/som.js`, `js/arte.js` | efeitos sonoros e desenhos |
+| `js/som.js`, `js/arte.js` | efeitos, música tocando e desenhos |
 | `dados/` | dicionário, fases e descrições da dica Charada |
 
 Faltou uma palavra, ou sobrou alguma? Edite `dados/palavras.js`: `alvos` são as exigidas, `bonus` as que só dão prêmio. As contagens se ajustam sozinhas. As fases e suas variações ficam em `dados/fases.js`.
@@ -61,7 +63,7 @@ Ao publicar uma mudança, aumente o número em `CACHE` no `sw.js`.
 ## Créditos
 
 - Ideia do jogo: **Carlyn Kerr**
-- Bibliotecas: [GSAP](https://gsap.com) (animações), [Tone.js](https://tonejs.github.io) (efeitos sonoros), [canvas-confetti](https://github.com/catdad/canvas-confetti) (confete)
+- Bibliotecas: [GSAP](https://gsap.com) (animações), [Tone.js](https://tonejs.github.io) (sons), [canvas-confetti](https://github.com/catdad/canvas-confetti) (confete)
 - Fontes: [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) e [Figtree](https://fonts.google.com/specimen/Figtree)
 - Palavras: seleção feita a partir do [VERO](https://pt-br.libreoffice.org/), corretor ortográfico do LibreOffice (LGPLv3/MPL), do br.ispell do IME-USP (GPL) e das frequências do [wordfreq](https://github.com/rspeer/wordfreq) (CC BY-SA 4.0), com revisão manual. As conjugações foram tiradas com a ajuda do [MorphoBr](https://github.com/LR-POR/MorphoBr) (Apache 2.0) e do dicionário português do [FreeLing](https://github.com/TALP-UPC/FreeLing)
 

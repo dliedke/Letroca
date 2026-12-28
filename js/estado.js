@@ -16,7 +16,7 @@
     missoes: { dia: '', prog: [0, 0, 0], pegas: [0, 0, 0], bau: 0, semana: '', progS: [0, 0], pegasS: [0, 0] },
     medalhas: {},   // id: quantos graus já ganhou
     loja: { pecas: ['marfim'], acessorios: ['nada'], peca: 'marfim', acessorio: 'nada' },
-    ajustes: { sons: 0.8, vibrar: true, fala: true, calmo: false },
+    ajustes: { musica: 0.5, faixa: 'variar', sons: 0.8, vibrar: true, fala: true, calmo: false },
     tutorial: false,
     ultima: null,   // última partida aberta, para voltar a ela depois de recarregar
   });
@@ -57,7 +57,7 @@
       missoes: { dia: texto(m.dia, DIA), prog: contas(3, m.prog), pegas: contas(3, m.pegas), bau: num(m.bau), semana: texto(m.semana, /^[\w-]{1,12}$/), progS: contas(2, m.progS), pegasS: contas(2, m.pegasS) },
       medalhas: mapa(s.medalhas, /^[a-zA-Z]+$/, (v) => Math.min(3, num(v))),
       loja: { pecas, acessorios, peca: pecas.includes(loja.peca) ? loja.peca : 'marfim', acessorio: acessorios.includes(loja.acessorio) ? loja.acessorio : 'nada' },
-      ajustes: Object.fromEntries(Object.entries(base.ajustes).map(([k, v]) => [k, typeof v === 'number' ? Math.min(1, num(aj[k], v)) : typeof aj[k] === 'boolean' ? aj[k] : v])),
+      ajustes: { ...Object.fromEntries(Object.entries(base.ajustes).map(([k, v]) => [k, typeof v === 'number' ? Math.min(1, num(aj[k], v)) : typeof aj[k] === 'boolean' ? aj[k] : v])), faixa: L.musica(aj.faixa)?.id || base.ajustes.faixa },
       tutorial: s.tutorial === true,
       ultima: ['diario', 'relogio', 'treino'].includes(u.modo) ? { modo: u.modo } : u.modo === 'jornada' && mundo && Number.isInteger(u.fase) && u.fase >= 0 && u.fase < L.FASES_POR_MUNDO ? { modo: 'jornada', mundo, fase: u.fase } : null,
     };

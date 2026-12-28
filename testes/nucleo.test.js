@@ -5,7 +5,7 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 
 const guardado = {};
 globalThis.localStorage = { getItem: (k) => guardado[k] ?? null, setItem: (k, v) => { guardado[k] = v; } };
-for (const f of ['dados/palavras.js', 'dados/fases.js', 'dados/descricoes.js', 'js/nucleo.js', 'js/conteudo.js', 'js/desafios.js', 'js/estado.js'])
+for (const f of ['dados/palavras.js', 'dados/fases.js', 'dados/descricoes.js', 'js/nucleo.js', 'js/conteudo.js', 'js/desafios.js', 'js/musicas.js', 'js/estado.js'])
   vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), f);
 const L = globalThis.Letroca, E = L.estado;
 const zerar = () => E.trocar({});
@@ -395,9 +395,11 @@ test('progresso adulterado não carrega HTML para as telas', () => {
   const mau = '"><img src=x onerror=alert(1)>';
   const p = { e: mau, a: [mau, 'por'], b: [mau], r: mau, c: [mau, 'pro'], d: { [mau]: [0], por: [mau, 1] }, p: mau, palavra: mau, tempo: mau };
   zerar();
-  guardado['letroca:v1'] = JSON.stringify({ v: 1, xp: 5, sementes: mau, fases: { 'praia-0': p, [mau]: p }, diarios: { [mau]: p }, andamento: { relogio: p, treino: { ...p, palavra: 'praia' } }, recordes: { relogio: mau }, stats: { palavras: mau }, sequencia: { dias: mau, ultimo: mau }, missoes: { dia: mau, prog: [mau], semana: mau }, medalhas: { [mau]: 1, palavras: mau }, loja: { pecas: [mau], peca: mau, acessorio: mau }, ajustes: { sons: mau, musica: 0.6 }, ultima: { modo: 'jornada', mundo: mau, fase: mau } });
+  guardado['letroca:v1'] = JSON.stringify({ v: 1, xp: 5, sementes: mau, fases: { 'praia-0': p, [mau]: p }, diarios: { [mau]: p }, andamento: { relogio: p, treino: { ...p, palavra: 'praia' } }, recordes: { relogio: mau }, stats: { palavras: mau }, sequencia: { dias: mau, ultimo: mau }, missoes: { dia: mau, prog: [mau], semana: mau }, medalhas: { [mau]: 1, palavras: mau }, loja: { pecas: [mau], peca: mau, acessorio: mau }, ajustes: { sons: mau, musica: 0.6, faixa: mau }, ultima: { modo: 'jornada', mundo: mau, fase: mau } });
   E.reler();
   assert.ok(!JSON.stringify(E.s).includes('<'));
+  assert.equal(E.s.ajustes.faixa, 'variar');
+  assert.equal(E.s.ajustes.musica, 0.6);
   assert.deepEqual(E.s.fases['praia-0'].a, ['por']);
   assert.deepEqual(E.s.fases['praia-0'].c, ['pro']);
   assert.deepEqual(E.s.fases['praia-0'].d, { por: [1] });
@@ -504,4 +506,35 @@ test('salvar sem mudança não finge que jogou agora', () => {
   E.s.xp = 1;
   E.salvar();
   assert.ok(E.s.em > 0);
+});
+
+test('músicas: sete, com padrões do tamanho do compasso', () => {
+  assert.equal(L.MUSICAS.length, 7);
+  assert.equal(new Set(L.MUSICAS.map((m) => m.id)).size, 7);
+  for (const m of L.MUSICAS) {
+    for (const c of m.camadas) for (const p of c.padroes) assert.match(p, new RegExp(`^[rqx0-7.]{${m.tempos * 2}}$`), m.id);
+    for (const f of m.melodia.frases) assert.match(f, new RegExp(`^[x.]{${m.tempos * 4}}$`), m.id);
+  }
+});
+
+test('músicas: a melodia nunca arranha o acorde, e o mesmo compasso sai sempre igual', () => {
+  const semitom = (a, b) => [1, 11].includes((((a - b) % 12) + 12) % 12);
+  for (const m of L.MUSICAS) for (let n = 0; n < m.acordes.length * 9; n++) {
+    const { dura, notas } = L.comporCompasso(m, n), sem = L.comporCompasso({ ...m, melodia: { ...m.melodia, frases: ['.'.repeat(m.tempos * 4)] } }, n).notas;
+    assert.deepEqual(L.comporCompasso(m, n), { dura, notas });
+    const solo = notas.slice(sem.length);
+    for (const x of notas) assert.ok(x.midi >= 40 && x.midi <= 100 && x.em >= 0 && x.em < dura && x.dura > 0 && x.forca > 0 && x.forca < 1, `${m.id} ${n}`);
+    for (const x of solo) for (const y of sem) assert.ok(!semitom(x.midi, y.midi), `${m.id}, compasso ${n}: ${x.midi} com ${y.midi}`);
+  }
+});
+
+test('ajuste da música é guardado, e música que não existe volta a variar', () => {
+  zerar();
+  Object.assign(E.s.ajustes, { musica: 0, faixa: 'chuva' });
+  E.salvar();
+  E.reler();
+  assert.equal(E.s.ajustes.musica, 0);
+  assert.equal(E.s.ajustes.faixa, 'chuva');
+  E.trocar({ ajustes: { faixa: 'samba' } });
+  assert.equal(E.s.ajustes.faixa, 'variar');
 });

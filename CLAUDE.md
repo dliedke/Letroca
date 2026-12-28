@@ -5,7 +5,8 @@ Jogo de formar palavras em português do Brasil, com o papagaio Lero. HTML, CSS 
 ## Fluxo de trabalho
 
 - Trabalhe sempre direto no `main`, sem feature branch nem pull request.
-- **Ao terminar uma mudança, sempre faça commit, push e publique**, sem perguntar antes. Só com os testes passando; depois confira se a versão nova entrou no ar.
+- **Ao terminar uma mudança, sempre faça commit, push e publique**, sem perguntar antes. Só com os testes passando.
+- **Depois do push, espere a versão nova entrar no ar e avise que está online, já com o link do jogo**: https://dliedke.github.io/Letroca/. Confira pelo número do `CACHE` no `sw.js` publicado.
 - **Push no `main` publica o jogo**: o GitHub Pages serve a raiz do `main` em https://dliedke.github.io/Letroca/. Rode os testes antes.
 - Ao publicar mudança em arquivo do jogo, aumente o número de `CACHE` no `sw.js`. Arquivo novo do jogo também entra na lista `ARQUIVOS`, senão falta no modo offline.
 - Textos, comentários, nomes no código e mensagens de commit são em português.
@@ -21,9 +22,9 @@ Jogo de formar palavras em português do Brasil, com o papagaio Lero. HTML, CSS 
 
 Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pendura o que exporta em `globalThis.Letroca` (`L` no código). A ordem das tags `<script>` no `index.html` é a ordem de dependência:
 
-`vendor/` → `dados/palavras.js` → `dados/fases.js` → `dados/descricoes.js` → `nucleo` → `conteudo` → `desafios` → `estado` → `som` → `arte` → `interface` → `google` → `telas` → `jogo` → `app`
+`vendor/` → `dados/palavras.js` → `dados/fases.js` → `dados/descricoes.js` → `nucleo` → `conteudo` → `desafios` → `musicas` → `estado` → `som` → `arte` → `interface` → `google` → `telas` → `jogo` → `app`
 
-- `nucleo`, `conteudo`, `desafios` e `estado` não tocam no DOM, porque os testes os carregam no Node. Mantenha assim.
+- `nucleo`, `conteudo`, `desafios`, `musicas` e `estado` não tocam no DOM, porque os testes os carregam no Node. Mantenha assim.
 - `app.js` cuida das rotas pelo `#` da URL; `L.telas[rota]` desenha cada tela.
 - `jogo.js` tem a partida dos quatro modos: `jornada`, `diario`, `relogio` e `treino`.
 
@@ -44,7 +45,8 @@ Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pen
 - **Login com Google** (`js/google.js`): OAuth por redirecionamento, sem servidor, com o cliente "Letroca", que é próprio do jogo mas fica no mesmo projeto do Google Cloud que o do neon-dungeon. Só o Client ID vai no código, **nunca o client secret**. Os URIs autorizados no Google Cloud são `https://dliedke.github.io/Letroca` e `http://localhost:5080`, sem barra no fim: mudou o endereço ou a porta, cadastre lá. Durante a partida só envia, nunca troca o progresso nem redireciona. Não revogue o token ao sair, porque a permissão é do projeto inteiro e isso desconecta o neon-dungeon.
 - **Segurança**: as telas montam HTML com texto, e o progresso e o nome da conta vêm de fora. Valide em `completar()` e use `L.esc()` em texto livre, como o nome.
 - **Sorteios do dia e da semana** usam `L.sorteador(semente)` para saírem iguais para todo mundo. Não troque por `Math.random`.
-- **Som**: só efeitos gerados na hora com Tone.js, sem música e sem arquivos de áudio. Prefira sons suaves, inclusive no erro. O celular pode suspender o áudio a qualquer hora: `L.som.acordar()` precisa continuar rodando em todo toque, não só no primeiro.
-- **Fala**: enquanto o Lero fala uma palavra, nenhum efeito toca. Por isso `L.falar()` vem antes de qualquer `L.som.tocar()` do mesmo lance.
+- **Som**: tudo gerado na hora com Tone.js e Web Audio, sem arquivos de áudio. Prefira sons suaves, inclusive no erro. O celular pode suspender o áudio a qualquer hora: `L.som.acordar()` precisa continuar rodando em todo toque, não só no primeiro.
+- **Música**: sete, em `js/musicas.js` (`L.MUSICAS` e `L.comporCompasso` decidem as notas; `js/som.js` toca). É para relaxar: lenta, baixinha, sem percussão e só em dó, ré ou sol, para combinar com os efeitos. A primeira versão, com bandas de samba e baião, foi tirada porque era ruim: não volte àquilo. Mexeu num instrumento ou numa música? Grave no navegador e confira se as sete continuam com o mesmo volume.
+- **Fala**: enquanto o Lero fala uma palavra, a música baixa e nenhum efeito toca. Por isso `L.falar()` vem antes de qualquer `L.som.tocar()` do mesmo lance.
 - **Animação**: respeite `L.calmo()` (ajuste "Menos animação" e preferência do sistema).
 - `vendor/` são bibliotecas de terceiros: não edite.

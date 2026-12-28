@@ -151,6 +151,8 @@ ${L.google.disponivel ? `<section class="painel empilha" id="conta">${L.google.p
   L.abrirAjustes = (aoFechar) => {
     const a = E.s.ajustes;
     const caixa = L.janela(`<h2>Ajustes</h2>
+<label class="controle" for="aj-musica">Música<input type="range" id="aj-musica" min="0" max="1" step=".05" value="${a.musica}" style="--p:${a.musica * 100}%"></label>
+<label class="controle" for="aj-faixa"><span>Qual toca<small id="tocando" aria-live="polite"></small></span><select id="aj-faixa"><option value="variar">Variar todas</option>${L.MUSICAS.map((m) => `<option value="${m.id}">${m.nome}</option>`).join('')}</select></label>
 <label class="controle" for="aj-sons">Sons<input type="range" id="aj-sons" min="0" max="1" step=".05" value="${a.sons}" style="--p:${a.sons * 100}%"></label>
 <label class="controle" for="aj-fala"><span>Lero repete as palavras<small aria-live="polite">${VOZ}</small></span><input type="checkbox" id="aj-fala" ${a.fala ? 'checked' : ''}></label>
 <label class="controle" for="aj-vibrar">Vibrar<input type="checkbox" id="aj-vibrar" ${a.vibrar ? 'checked' : ''}></label>
@@ -162,12 +164,22 @@ ${L.google.disponivel ? `<section class="painel empilha" id="conta">${L.google.p
         apagar: () => L.confirmar('Apagar tudo?', `Fases, XP, medalhas e sementes voltam ao zero${L.google.conectado() ? ', aqui, no Google e nos seus outros aparelhos' : ''}. Não dá para desfazer.`, 'Apagar', () => { E.apagar(L.google.conectado()); L.ir('inicio', true); }),
       },
     });
+    // Variando, mostra qual é a da vez. Com a música no zero, não há o que escolher.
+    const pintarMusica = () => {
+      const m = a.musica && a.faixa === 'variar' && L.som.musicaAtual;
+      $('#tocando', caixa).textContent = m ? `Agora: ${m.nome}` : '';
+      $('#aj-faixa', caixa).disabled = !a.musica;
+    };
+    $('#aj-faixa', caixa).value = a.faixa;
+    L.som.aoTrocar = pintarMusica;
+    pintarMusica();
     caixa.addEventListener('input', (e) => {
       const k = e.target.id.slice(3);
       if (!(k in a)) return;
-      a[k] = e.target.type === 'checkbox' ? e.target.checked : +e.target.value;
+      a[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.type === 'range' ? +e.target.value : e.target.value;
       if (e.target.type === 'range') e.target.style.setProperty('--p', a[k] * 100 + '%');
       L.aplicarAjustes();
+      pintarMusica();
       E.salvar();
     });
     caixa.addEventListener('change', (e) => {
