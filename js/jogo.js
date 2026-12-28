@@ -39,6 +39,7 @@
     }
     E.s.ultima = { modo: o.modo, mundo: o.mundo, fase: o.fase };
     abrir(o, palavra);
+    L.som.novaFase([o.modo, o.mundo, o.fase, palavra].join(' '));
     E.salvar();
     if (L.rota !== 'jogo') L.ir('jogo'); else L.mostrar();
   };

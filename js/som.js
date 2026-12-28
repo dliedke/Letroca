@@ -98,6 +98,14 @@
     caixinha: { fazer: batida(3, [[1, 0.45, 1.8], [2, 0.08, 3], [3, 0.06, 4.5], [5.4, 0.02, 11]]), notas: [60, 72, 84], ataque: 0.008, solta: 0.8, volume: 0.6 },
     baixo: { fazer: batida(4, [[1, 0.6, 0.9], [2, 0.16, 1.6], [3, 0.04, 3]]), notas: [40, 47], ataque: 0.02, solta: 0.5, volume: 0.8 },
     flauta: { fazer: continua(1, [[1, 0.5], [2, 0.09], [3, 0.03]], 0.12), notas: [69, 76, 83], ataque: 0.09, solta: 0.35, volume: 0.6 },
+    // Percussão macia, sempre na nota 60: um chocalho de areia e um toque de mão no tambor.
+    chocalho: { fazer: (freq) => ({ freq, buf: amostra(0.16, (d) => {
+      const rng = L.sorteador('areia');
+      for (let i = 0, a = 0, b = 0; i < d.length; i++) { const x = rng() * 2 - 1; a += (x - a) * 0.75; b += (a - b) * 0.45; d[i] = (a - b) * Math.min(1, i / 330) * Math.exp(-i / 500); }
+    }, TAXA) }), notas: [60], ataque: 0.002, solta: 0.05, volume: 0.6 },
+    bumbo: { fazer: (freq) => ({ freq, buf: amostra(0.4, (d) => {
+      for (let i = 0, fase = 0; i < d.length; i++) { const t = i / TAXA; fase += (2 * Math.PI * (82 + 60 * Math.exp(-t * 45))) / TAXA; d[i] = Math.sin(fase) * Math.min(1, i / 60) * Math.exp(-t * 13); }
+    }, TAXA) }), notas: [60], ataque: 0.002, solta: 0.1, volume: 0.8 },
     coro: { fazer: continua(4, [[1, 0.2], [1, 0.16, 0.5], [1, 0.16, -0.5], [2, 0.05, 0.25], [2, 0.05, -0.5], [3, 0.018, 0.5]]), notas: [57, 66], ataque: 1.3, solta: 1.8, volume: 0.5 },
   };
   // Mar e chuva: ruído abafado que se emenda com o próprio começo.
@@ -129,7 +137,7 @@
   const ADIANTE = 1.5;  // segundos marcados com antecedência: um engasgo da tela não atrasa a música
   const VOLTAS = 5;     // no modo "variar", quantas vezes a sequência de acordes passa antes de trocar
   const feitas = {};    // amostras prontas, por instrumento e ambiente
-  let mesa = null, tocando = null;
+  let mesa = null, tocando = null, faseAtual = '';
   const montarMesa = () => {
     const ctx = contexto(), volume = ctx.createGain(), abafo = ctx.createGain(), sala = ctx.createConvolver(), eco = ctx.createGain();
     const n = Math.floor(ctx.sampleRate * 2.6), resposta = ctx.createBuffer(2, n, ctx.sampleRate);
@@ -177,6 +185,7 @@
     f.saida.gain.setTargetAtTime(0, contexto().currentTime, seg / 4);
     setTimeout(() => { f.ambiente?.stop(); f.saida.disconnect(); }, seg * 1500);
   };
+  const seguinte = (id) => L.MUSICAS[(L.MUSICAS.indexOf(L.musica(id)) + 1) % L.MUSICAS.length].id;
   const tocarMusica = async (id) => {
     pararMusica(1.6);
     const m = L.musica(id), f = (tocando = { id });
@@ -202,7 +211,7 @@
       if (proximo > agora + ADIANTE) return;
       if (n >= VOLTAS * m.acordes.length && L.estado.s.ajustes.faixa === 'variar') {
         // Acabou: espera a última nota sumir e passa à seguinte da lista.
-        if (agora > proximo + 1) tocarMusica(L.MUSICAS[(L.MUSICAS.indexOf(m) + 1) % L.MUSICAS.length].id);
+        if (agora > proximo + 1) tocarMusica(seguinte(id));
         return;
       }
       if (proximo < agora) proximo = agora + 0.1;
@@ -244,6 +253,12 @@
       if (!pronto) return;
       sons.gain.rampTo(L.estado.s.ajustes.sons ** 1.5, 0.05);
       try { conferirMusica(); } catch { /* sem música, o jogo segue */ }
+    },
+    // Quadro novo, música nova, se for para variar. Voltar ao mesmo quadro não troca.
+    novaFase(qual) {
+      const mudou = faseAtual && faseAtual !== qual;
+      faseAtual = qual;
+      if (mudou && tocando && L.estado.s.ajustes.faixa === 'variar') tocarMusica(seguinte(tocando.id));
     },
     dormir(sim) {
       if (!pronto) return;

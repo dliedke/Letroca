@@ -508,11 +508,12 @@ test('salvar sem mudança não finge que jogou agora', () => {
   assert.ok(E.s.em > 0);
 });
 
-test('músicas: sete, com padrões do tamanho do compasso', () => {
-  assert.equal(L.MUSICAS.length, 7);
-  assert.equal(new Set(L.MUSICAS.map((m) => m.id)).size, 7);
+test('músicas: sete calmas e quatro animadas, com padrões do tamanho do compasso', () => {
+  assert.equal(new Set(L.MUSICAS.map((m) => m.id)).size, 11);
+  assert.equal(L.MUSICAS.filter((m) => m.animada).length, 4);
+  L.MUSICAS.forEach((m, i) => assert.ok(!m.animada || !L.MUSICAS[(i + 1) % 11].animada, 'duas animadas seguidas: ' + m.id));
   for (const m of L.MUSICAS) {
-    for (const c of m.camadas) for (const p of c.padroes) assert.match(p, new RegExp(`^[rqx0-7.]{${m.tempos * 2}}$`), m.id);
+    for (const c of m.camadas) for (const p of c.padroes) assert.match(p, new RegExp(`^[rqxbf0-7.]{${m.tempos * 2}}$`), m.id);
     for (const f of m.melodia.frases) assert.match(f, new RegExp(`^[x.]{${m.tempos * 4}}$`), m.id);
   }
 });
@@ -524,7 +525,7 @@ test('músicas: a melodia nunca arranha o acorde, e o mesmo compasso sai sempre 
     assert.deepEqual(L.comporCompasso(m, n), { dura, notas });
     const solo = notas.slice(sem.length);
     for (const x of notas) assert.ok(x.midi >= 40 && x.midi <= 100 && x.em >= 0 && x.em < dura && x.dura > 0 && x.forca > 0 && x.forca < 1, `${m.id} ${n}`);
-    for (const x of solo) for (const y of sem) assert.ok(!semitom(x.midi, y.midi), `${m.id}, compasso ${n}: ${x.midi} com ${y.midi}`);
+    for (const x of solo) for (const y of sem.filter((s) => !['chocalho', 'bumbo'].includes(s.inst))) assert.ok(!semitom(x.midi, y.midi), `${m.id}, compasso ${n}: ${x.midi} com ${y.midi}`);
   }
 });
 

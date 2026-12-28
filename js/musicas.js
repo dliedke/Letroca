@@ -1,4 +1,4 @@
-// As músicas calmas do jogo: acordes, padrões e melodia. Aqui só se decide quais notas tocar; quem toca é js/som.js.
+// As músicas do jogo: acordes, padrões e melodia. Aqui só se decide quais notas tocar; quem toca é js/som.js.
 (function () {
   const L = Letroca;
 
@@ -10,7 +10,8 @@
   // Um caractere por colcheia: r é o baixo na raiz, q o baixo na quinta, x o acorde inteiro,
   // 0 a 3 as notas do acorde, da grave para a aguda, e 4 a 7 as mesmas uma oitava acima.
   // `acordes`: [semitons acima do tom, tipo], um por compasso. `padroes` se revezam a cada compasso.
-  // `volume` iguala as sete ao ouvido.
+  // Na percussão, b é batida forte e f é fraca. `suingue` atrasa o contratempo, em fração de colcheia.
+  // `volume` iguala todas ao ouvido. A ordem é a de tocar no modo "variar": as animadas ficam no meio das calmas.
   // `frases` são ritmos de melodia, de dois compassos. Os tons são só dó, ré e sol, que combinam com os efeitos.
   L.MUSICAS = [
     {
@@ -20,6 +21,16 @@
       melodia: { inst: 'flauta', piso: 69, forca: 0.32, frases: ['..x.x.x...x.....', 'x...x.x.x.......', '..x...x.x.......'] },
     },
     {
+      id: 'bicicleta', nome: 'Passeio de bicicleta', animada: true, tom: SOL, bpm: 108, suingue: 0.22, tempos: 4, volume: 1.25,
+      acordes: [[0, '6'], [9, 'm7'], [2, 'm7'], [7, 'sus'], [0, '6'], [4, 'm7'], [5, 'M9'], [7, 'sus']],
+      camadas: [
+        { inst: 'violao', padroes: ['..x...x.', '..x..xx.'], forca: 0.42, tempos: 0.5 },
+        { inst: 'baixo', padroes: ['r...q...', 'r...q.r.'], forca: 0.2, tempos: 1 },
+        { inst: 'chocalho', padroes: ['f.b.f.bf'], forca: 0.22, tempos: 0.5 },
+      ],
+      melodia: { inst: 'marimba', piso: 72, forca: 0.5, frases: ['x.xx.x..x.......', '..x.xx.xx.......', 'x..x..x.x.x.....'] },
+    },
+    {
       id: 'mare', nome: 'Maré mansa', tom: RE, bpm: 58, tempos: 4, volume: 0.8, ambiente: 'ondas',
       acordes: [[0, 'M9'], [5, 'M9'], [0, 'M9'], [5, 'M9'], [9, 'm7'], [5, 'M9'], [2, 'm7'], [7, 'sus']],
       camadas: [
@@ -27,6 +38,16 @@
         { inst: 'piano', padroes: ['r.0.2.4.', 'r.1.3.5.'], forca: 0.42, tempos: 3 },
       ],
       melodia: { inst: 'piano', piso: 74, forca: 0.45, frases: ['....x...x.......', '..x.x...x.......', '....x.x.x.......'] },
+    },
+    {
+      id: 'pipoca', nome: 'Pipoca na panela', animada: true, tom: DO, bpm: 114, tempos: 4, volume: 0.75,
+      acordes: [[0, '6'], [5, 'M9'], [0, '6'], [7, 'sus'], [9, 'm7'], [5, 'M9'], [2, 'm7'], [7, 'sus']],
+      camadas: [
+        { inst: 'marimba', padroes: ['02.13.2.', '0.21.32.'], forca: 0.32, tempos: 0.5 },
+        { inst: 'baixo', padroes: ['r...r...', 'r...q...'], forca: 0.32, tempos: 1 },
+        { inst: 'bumbo', padroes: ['b...f...'], forca: 0.3, tempos: 0.5 },
+      ],
+      melodia: { inst: 'piano', piso: 72, forca: 0.5, frases: ['x.x.xx..x.......', '..xx.x.xx.......', 'x..xx.x...x.....'] },
     },
     {
       id: 'chuva', nome: 'Chuva no telhado', tom: DO, bpm: 62, tempos: 4, volume: 0.8, ambiente: 'chuva',
@@ -47,6 +68,16 @@
       melodia: { inst: 'caixinha', piso: 79, forca: 0.42, frases: ['x...x.x.....', 'x.x.x.x.....', '..x.x.x.....'] },
     },
     {
+      id: 'feira', nome: 'Feira de domingo', animada: true, tom: RE, bpm: 100, tempos: 4, volume: 1,
+      acordes: [[0, '6'], [4, 'm7'], [5, 'M9'], [7, 'sus'], [9, 'm7'], [5, 'M9'], [2, 'm7'], [7, 'sus']],
+      camadas: [
+        { inst: 'violao', padroes: ['r.02q.13', 'r.13q.20'], forca: 0.42, tempos: 1 },
+        { inst: 'chocalho', padroes: ['bffbffbf'], forca: 0.18, tempos: 0.5 },
+        { inst: 'bumbo', padroes: ['b..f..b.'], forca: 0.26, tempos: 0.5 },
+      ],
+      melodia: { inst: 'flauta', piso: 72, forca: 0.3, frases: ['x..x..x.x.......', '..x.x.xx..x.....', 'x.x.x..x........'] },
+    },
+    {
       id: 'ceu', nome: 'Céu estrelado', tom: RE, bpm: 50, tempos: 4, volume: 1.1,
       acordes: [[0, 'M9'], [0, '6'], [9, 'm7'], [9, 'm7'], [5, 'M9'], [5, '6'], [2, 'm7'], [7, 'sus']],
       camadas: [
@@ -64,6 +95,17 @@
         { inst: 'baixo', padroes: ['r.......', 'r...q...'], forca: 0.26, tempos: 2 },
       ],
       melodia: { inst: 'flauta', piso: 72, forca: 0.26, frases: ['x.....x.x.......', '....x.x.x.......', '..x.x...x.......'] },
+    },
+    {
+      id: 'coco', nome: 'Água de coco', animada: true, tom: DO, bpm: 92, suingue: 0.12, tempos: 4, volume: 1.4,
+      acordes: [[0, '6'], [0, '6'], [5, 'M9'], [7, 'sus'], [9, 'm7'], [4, 'm7'], [5, 'M9'], [7, 'sus']],
+      camadas: [
+        { inst: 'violao', padroes: ['..x...x.', '..x...xx'], forca: 0.4, tempos: 0.4 },
+        { inst: 'baixo', padroes: ['r..r..q.', 'r..q..r.'], forca: 0.18, tempos: 1 },
+        { inst: 'bumbo', padroes: ['....b...'], forca: 0.3, tempos: 0.5 },
+        { inst: 'chocalho', padroes: ['f.f.f.f.'], forca: 0.2, tempos: 0.5 },
+      ],
+      melodia: { inst: 'marimba', piso: 72, forca: 0.5, frases: ['x..x..x.x.......', '..x.x..xx.......', '..x..xx...x.....'] },
     },
     {
       id: 'tarde', nome: 'Fim de tarde', tom: RE, bpm: 64, tempos: 4, volume: 1.2,
@@ -114,11 +156,12 @@
   // Tudo o que soa no compasso n: tempos em segundos, a partir do começo dele. O mesmo n dá sempre as mesmas notas.
   L.comporCompasso = (m, n) => {
     const colcheia = 30 / m.bpm, a = acorde(m, n), rng = L.sorteador(`toque ${m.id} ${n}`), notas = [];
-    const por = (inst, midi, em, dura, forca) => notas.push({ inst, midi, em: em * colcheia + rng() * 0.012, dura: dura * colcheia, forca: forca * (0.85 + rng() * 0.15) });
+    const por = (inst, midi, em, dura, forca) => notas.push({ inst, midi, em: (em + (em % 2 >= 1 ? m.suingue || 0 : 0)) * colcheia + rng() * 0.012, dura: dura * colcheia, forca: forca * (0.85 + rng() * 0.15) });
     for (const c of m.camadas) [...c.padroes[n % c.padroes.length]].forEach((s, i) => {
       if (s === '.') return;
       const dura = c.tempos * 2;
       if (s === 'x') a.vozes.forEach((v, k) => por(c.inst, v, i + k * 0.03, dura, c.forca * 0.75));
+      else if (s === 'b' || s === 'f') por(c.inst, 60, i, dura, s === 'b' ? c.forca : c.forca * 0.5);
       else por(c.inst, s === 'r' ? a.baixo : s === 'q' ? a.quinta : a.vozes[s % 4] + (s > 3 ? 12 : 0), i, dura, c.forca);
     });
     const { inst, forca } = m.melodia, total = m.acordes.length;

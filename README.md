@@ -20,7 +20,7 @@ Funciona no celular e no computador, direto no navegador. Dá para instalar na t
 - **Treino**: de 5 a 8 letras, sem pressa.
 - **Progresso**: XP e níveis, missões do dia e da semana, 19 medalhas (4 secretas), combos e dias seguidos.
 - **Lojinha**: troque sementes por peças novas e roupas para o Lero.
-- **Música**: sete músicas calmas para relaxar enquanto joga, algumas com mar ou chuva ao fundo. Em Ajustes dá para escolher uma, deixar variar, mudar o volume ou desligar.
+- **Música**: sete músicas calmas, algumas com mar ou chuva ao fundo, e quatro mais animadas. Troca a cada fase; em Ajustes dá para escolher uma, deixar variar, mudar o volume ou desligar.
 - **Som**: efeitos e música gerados na hora, sem arquivos de áudio. O Lero também repete as palavras em voz alta (dá para desligar em Ajustes).
 
 ## Como jogar
