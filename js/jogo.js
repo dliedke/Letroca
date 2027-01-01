@@ -71,12 +71,12 @@
 <section class="placar painel" aria-label="Placar"></section>
 <section class="quadro painel" aria-label="Palavras do quadro"></section>
 <section class="mesa" aria-label="Suas letras">
-<div class="dono">${L.lero({ poleiro: false }).replace('viewBox="0 -34 250 384"', 'viewBox="20 -20 215 300"')}<p class="fala" aria-live="polite"></p><button class="bt pequeno folha seguir" data-j="seguir" hidden></button></div>
+<div class="dono">${L.lero({ poleiro: false }).replace('viewBox="0 -34 250 384"', 'viewBox="20 -20 215 300"')}<p class="fala" aria-live="polite"></p><button class="bt pequeno folha seguir" data-j="seguir" aria-keyshortcuts="ArrowRight" hidden></button></div>
 <div class="escrita" aria-live="off"></div>
 <div class="letras"></div>
 <div class="acoes"><button class="bt claro" data-j="apagar" aria-label="Apagar">${L.icone('apagar')}</button><button class="bt mar" data-j="embaralhar" aria-label="Embaralhar">${L.icone('embaralhar')}</button><button class="bt" data-j="enviar">Enviar</button></div>
-<div class="dicas"><button data-j="letras" aria-label="${letrasDaDica()} letras ao acaso, ${L.PRECO_DICA.letras} sementes">${L.icone('pecas')}${letrasDaDica()} letras ${preco('letras')}</button><button data-j="charada" aria-label="Charada: o Lero descreve uma palavra, ${L.PRECO_DICA.charada} sementes">${L.icone('balao')}Charada ${preco('charada')}</button>${relogio ? `<button data-j="tempo" aria-label="Mais 20 segundos, ${L.PRECO_DICA.tempo} sementes">${L.icone('relogio')}+20 s ${preco('tempo')}</button>` : ''}</div>
-<p class="atalhos"><kbd>Enter</kbd> envia, <kbd>Espaço</kbd> embaralha, <kbd>Backspace</kbd> apaga</p>
+<div class="dicas"><button data-j="letras" aria-keyshortcuts="1" aria-label="${letrasDaDica()} letras ao acaso, ${L.PRECO_DICA.letras} sementes">${L.icone('pecas')}${letrasDaDica()} letras ${preco('letras')}<kbd>1</kbd></button><button data-j="charada" aria-keyshortcuts="2" aria-label="Charada: o Lero descreve uma palavra, ${L.PRECO_DICA.charada} sementes">${L.icone('balao')}Charada ${preco('charada')}<kbd>2</kbd></button>${relogio ? `<button data-j="tempo" aria-keyshortcuts="3" aria-label="Mais 20 segundos, ${L.PRECO_DICA.tempo} sementes">${L.icone('relogio')}+20 s ${preco('tempo')}<kbd>3</kbd></button>` : ''}</div>
+<p class="atalhos"><kbd>Enter</kbd> envia, <kbd>Espaço</kbd> embaralha, <kbd>Backspace</kbd> apaga, <kbd>Esc</kbd> limpa</p>
 </section></div>`;
     tela.onclick = (e) => {
       const p = e.target.closest('.letras .peca');
@@ -245,7 +245,7 @@
   const entradaDoChefao = (depois) => {
     const { rival, mundo } = J.desafio;
     L.som.tocar('rodada');
-    L.janela(`<div class="cartaz">${L.rival(mundo)}</div><h2>${rival.nome}</h2><p>“${rival.entrada}”</p><p>Cada palavra tira vida do chefão. As longas batem mais forte, e a <b>letroca</b> é golpe especial!</p><div class="botoes"><button class="bt" data-acao="fechar">Encarar!</button></div>`, { classe: 'centro', aoFechar: depois });
+    L.janela(`<div class="cartaz">${L.rival(mundo)}</div><h2>${rival.nome}</h2><p>“${rival.entrada}”</p><p>Cada palavra tira vida do chefão. As longas batem mais forte, e a <b>letroca</b> é golpe especial!</p><div class="botoes"><button class="bt" data-acao="fechar">Encarar!</button></div>`, { classe: 'centro', enter: true, aoFechar: depois });
     if (!L.calmo()) gsap.from('.cartaz .rival', { scale: 0, rotation: -40, duration: 0.7, ease: 'back.out(2)' });
   };
   const golpear = (dano, caiu) => {
@@ -435,7 +435,7 @@
     if (!b) return;
     const pode = J.modo === 'relogio' ? L.passouRodada(J.tab, J.g.a) : J.modo === 'treino' ? feitas() > 0 : J.g.e > 0;
     b.hidden = !pode;
-    b.innerHTML = `${J.modo === 'relogio' ? 'Próxima' : J.modo === 'treino' ? 'Encerrar' : 'Concluir'} ${L.icone('avancar')}`;
+    b.innerHTML = `${J.modo === 'relogio' ? 'Próxima' : J.modo === 'treino' ? 'Encerrar' : 'Concluir'} ${L.icone('avancar')}<kbd>→</kbd>`;
   };
 
   // ---------- Escrever ----------
@@ -898,7 +898,8 @@
   const sair = () => { L.som.tocar('clique'); L.ir(J.modo === 'jornada' ? 'jornada' : 'inicio'); };
   const ACOES = { explicar, sair, pausa, seguir, apagar: () => apagar(), embaralhar, enviar, letras: dicaLetras, charada: dicaCharada, tempo: dicaTempo };
 
-  // Teclado do computador
+  // Teclado do computador. Os números são as dicas, na ordem dos botões, e a seta é o botão de concluir.
+  const TECLAS = { 1: 'letras', 2: 'charada', 3: 'tempo' };
   document.addEventListener('keydown', (e) => {
     if (L.rota !== 'jogo' || !J || J.fim || L.janelaAberta() || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
@@ -906,6 +907,8 @@
     else if (k === ' ') { e.preventDefault(); embaralhar(); }
     else if (k === 'Backspace') { e.preventDefault(); apagar(); }
     else if (k === 'Escape') { if (J.dedo.length) { J.dedo = []; pintarEscrita(); } else pausa(); }
+    else if (TECLAS[k]) { if (!e.repeat) ACOES[TECLAS[k]](); } // segurar a tecla não pode gastar sementes sem parar
+    else if (k === 'ArrowRight') { if (!e.repeat && !$('.seguir').hidden) { e.preventDefault(); seguir(); } }
     else if (k.length === 1) {
       const l = L.normalizar(k);
       const achar = (c) => [...J.ordem].findIndex((x, p) => x === c && p !== J.roubada && !J.dedo.includes(p));

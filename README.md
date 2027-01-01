@@ -25,7 +25,7 @@ Funciona no celular e no computador, direto no navegador. Dá para instalar na t
 
 ## Como jogar
 
-Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kbd> embaralha, <kbd>Backspace</kbd> apaga.
+Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kbd> embaralha, <kbd>Backspace</kbd> apaga, <kbd>Esc</kbd> limpa a palavra (ou pausa, se não houver nenhuma), <kbd>1</kbd> dá letras, <kbd>2</kbd> conta uma charada, <kbd>3</kbd> dá mais 20 segundos no Contra o relógio e <kbd>→</kbd> conclui a fase. Nas janelas de resultado, <kbd>Enter</kbd> segue em frente.
 
 - Valem palavras de 3 letras ou mais. Acento e cedilha não contam: C vale Ç, A vale Ã.
 - Verbo só vale no infinitivo: *cantar* vale, *cantou* não. Plural e feminino valem.

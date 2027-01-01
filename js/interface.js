@@ -15,7 +15,8 @@
   L.fecharSemAviso = () => fechar?.(true);
   L.janelaAberta = () => !!fechar;
   // Fecha com X, Esc ou toque fora, a menos que seja uma decisão obrigatória.
-  L.janela = (html, { classe = '', obrigatoria = false, aoFechar, acoes = {} } = {}) => {
+  // Com `enter`, a tecla Enter aperta o primeiro botão. Não use em janela que apaga ou gasta alguma coisa.
+  L.janela = (html, { classe = '', obrigatoria = false, enter = obrigatoria, aoFechar, acoes = {} } = {}) => {
     fechar?.(true);
     const antes = document.activeElement, veu = document.createElement('div');
     veu.className = 'veu';
@@ -23,7 +24,16 @@
     const caixa = veu.firstElementChild;
     const titulo = $('h2', caixa);
     if (titulo) { titulo.id = 'janela-titulo'; caixa.setAttribute('aria-labelledby', 'janela-titulo'); }
+    const principal = enter && $('.botoes .bt', caixa), aberta = performance.now();
+    principal?.insertAdjacentHTML('beforeend', ' <kbd>Enter</kbd>');
     const tecla = (e) => {
+      if (e.key === 'Enter' && principal && !e.target.closest?.('button, a, input, select')) {
+        e.preventDefault();
+        e.stopPropagation();
+        // Quem ainda estava enviando palavra quando a janela abriu não pode pular o resultado sem ver.
+        if (!e.repeat && performance.now() - aberta > 800) principal.click();
+        return;
+      }
       if (e.key === 'Escape' && !obrigatoria) { e.stopPropagation(); fechar(); }
       if (e.key !== 'Tab') return;
       const f = [...caixa.querySelectorAll('button:not(:disabled), input, select:not(:disabled), textarea, a[href]')];

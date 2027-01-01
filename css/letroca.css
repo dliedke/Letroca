@@ -290,6 +290,12 @@ input[type=checkbox] { appearance: none; -webkit-appearance: none; justify-self:
   .escrita { --larg: 445px; --t: min(50px, var(--cabe)); height: 72px; } .letras, .longa .letras { --t: min(80px, calc((460px - (var(--col) - 1) * 12px) / var(--col))); gap: 18px 12px; padding: 4px 0 14px; }
   .atalhos { display: block; text-align: center; color: #fff; font-size: 14px; font-weight: 650; text-shadow: 0 1px 3px #32123a, 0 0 10px #32123a; } .atalhos kbd { font: inherit; font-weight: 800; background: #32123ab8; border-radius: 7px; padding: 2px 8px; }
 }
+/* Teclas de atalho nos botões: só em computador com mouse */
+.bt kbd, .dicas kbd { display: none; }
+@media (min-width: 900px) and (min-height: 561px) and (hover: hover) and (pointer: fine) {
+  .bt kbd, .dicas kbd { display: inline-block; font: 800 13px/1 Figtree, sans-serif; letter-spacing: 0; border-radius: 7px; padding: 4px 8px; margin-left: 5px; } .dicas kbd { background: #32123a; color: #fff; } .bt kbd { background: #32123a59; color: #fff; vertical-align: middle; }
+  .seguir .ic { display: none; }
+}
 /* Celular deitado e janelas baixas */
 @media (max-height: 560px) and (min-width: 560px) {
   .entrar { display: none; }
