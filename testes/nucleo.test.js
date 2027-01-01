@@ -33,8 +33,8 @@ test('dicionário: verbo só no infinitivo', () => {
 
 test('tabuleiro: só palavras possíveis, incluindo a palavra-chave', () => {
   const t = L.montarTabuleiro('porto');
-  assert.deepEqual(t.palavras, ['por', 'pro', 'opor', 'topo', 'porto', 'potro']);
-  assert.deepEqual(t.grupos.map((g) => [g.tamanho, g.palavras.length]), [[3, 2], [4, 2], [5, 2]]);
+  assert.deepEqual(t.palavras, ['por', 'pro', 'top', 'opor', 'topo', 'toro', 'porto', 'potro']);
+  assert.deepEqual(t.grupos.map((g) => [g.tamanho, g.palavras.length]), [[3, 3], [4, 3], [5, 2]]);
   assert.ok(!L.cabe('pororo', 'porto'));
   assert.ok(!L.cabe('topoo', 'porto'));
 });
@@ -106,6 +106,28 @@ test('desafios com meta: contam só o que vale', () => {
   assert.ok(L.cumpriuDesafio({ tipo: 'tropeco', meta: 5 }, g([]), { certas: 5 }));
   assert.ok(L.cumpriuDesafio({ tipo: 'adivinha', meta: 1, chave: 'porto' }, g(['porto']), {}));
   assert.deepEqual([[], ['rua'], ['rua', 'amor', 'rato'], ['rua', 'amor', 'lua']].map(L.elos), [0, 1, 3, 1]);
+});
+
+test('revezamento: as palavras curtas variam de uma fase para outra, sem esvaziar o quadro', () => {
+  const fases = L.MUNDOS.flatMap((m) => L.jornada[m.id].map((chave, i) => ({ chave, onde: `${m.id} ${i + 1}`, ...L.montarFase(m.id, i) })));
+  const vezes = {};
+  for (const { tab, desafio: d, chave, onde } of fases) {
+    const inteiro = L.montarTabuleiro(chave, tab.minimo);
+    for (const k of [3, 4]) {
+      const cabem = inteiro.palavras.filter((n) => n.length === k), ficaram = cabem.filter((n) => tab.conjunto.has(n));
+      assert.ok(ficaram.length >= Math.min(cabem.length, Math.max(4, cabem.length / 2)), `${onde} ${k}`);
+      if (k === 3) for (const n of ficaram) vezes[n] = (vezes[n] || 0) + 1;
+    }
+    // Só descansa palavra curta, e quem descansa vale como bônus.
+    for (const n of inteiro.palavras.filter((n) => !tab.conjunto.has(n))) {
+      assert.ok(n.length < 5 && d.tipo !== 'gemeas', `${onde} ${n}`);
+      assert.equal(L.avaliar(tab, n, [], []), 'bonus', `${onde} ${n}`);
+    }
+  }
+  assert.ok(Math.max(...Object.values(vezes)) <= 10, JSON.stringify(vezes)); // já houve palavra em 21 das 96
+  assert.ok(Object.keys(vezes).length >= 150);
+  // Nos outros modos o quadro sai sempre igual para as mesmas letras.
+  for (const p of ['porto', 'jacare', 'semente', 'universo']) assert.deepEqual(L.montarLivre(p).tab.palavras, L.montarLivre(p).tab.palavras);
 });
 
 // Todas as fases de um tipo, já montadas.
@@ -270,8 +292,8 @@ test('charada: toda palavra da Jornada tem descrição, que não entrega a respo
 
 test('sorteios: toda palavra-chave rende um tabuleiro de tamanho razoável', () => {
   for (const n of L.TAMANHOS_TREINO) for (const w of LETROCA_FASES.sorteio[n].split(' ')) {
-    const t = L.montarTabuleiro(w);
-    assert.ok(w.length === n && t.conjunto.has(w) && t.palavras.length >= 6 && t.palavras.length <= 58, `${w}: ${t.palavras.length}`);
+    const t = L.montarLivre(w).tab;
+    assert.ok(w.length === n && t.conjunto.has(w) && t.palavras.length >= 6 && t.palavras.length <= 60, `${w}: ${t.palavras.length}`);
   }
 });
 

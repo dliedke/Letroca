@@ -31,7 +31,7 @@ Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kb
 - Verbo só vale no infinitivo: *cantar* vale, *cantou* não. Plural e feminino valem.
 - 40% das palavras dão uma estrela e abrem a próxima fase, 70% dão duas, todas dão três.
 - Usar todas as letras é uma **letroca** e vale muito mais.
-- Palavra válida, mas rara, não é exigida no quadro: vira bônus.
+- Palavra válida que não está no quadro vira bônus. São as raras e algumas curtas: elas se revezam, para cada fase pedir palavras diferentes.
 - Na fase com **curinga**, a peça ★ vale qualquer letra, e as casas com ★ precisam dela.
 - Quadro com muitas palavras já começa com algumas letras à vista.
 - Toda palavra achada dá sementes. Travou? Gaste com letras ao acaso (3 sementes, e quanto maior o quadro, mais letras: de 3 a 9) ou com uma **charada** (4), em que o Lero descreve uma palavra que falta.

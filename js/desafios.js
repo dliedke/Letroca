@@ -133,9 +133,41 @@
   };
 
   // Tabuleiro e desafio de uma fase. Sempre iguais: o que é sorteado sai da própria fase.
+  // ---------- Revezamento ----------
+  // Palavra curta cabe em muito quadro: sem isto, "ira" e "ana" voltavam toda hora. Quem acabou de sair em uma fase descansa
+  // nas seguintes, e ali vale como bônus. Pelo menos metade das que cabem fica, para o quadro não esvaziar.
+  const DESCANSO = 12; // fases
+  const revezar = (palavras, cansaco) => {
+    const saem = new Set();
+    for (const k of [3, 4]) {
+      const grupo = palavras.filter((n) => n.length === k).map((n) => [n, cansaco(n)]).sort((a, b) => a[1] - b[1]);
+      for (const [n, c] of grupo.slice(Math.max(4, Math.ceil(grupo.length / 2)))) if (c > 0) saem.add(n);
+    }
+    return palavras.filter((n) => !saem.has(n));
+  };
+  // Percorre a Jornada uma vez só e guarda quem está cansado em cada fase e em quantas fases cada palavra cabe.
+  let agenda = null;
+  const fazerAgenda = () => {
+    const mascara = (p) => [...p].reduce((m, l) => m | (1 << (l.charCodeAt(0) - 97)), 0); // só para descartar depressa
+    const curtas = L.curtas.map((n) => [n, mascara(n)]), ultima = {}, usos = {}, cabem = {}, cansadas = {};
+    let i = 0;
+    for (const mundo in L.jornada) cansadas[mundo] = L.jornada[mundo].map((chave) => {
+      const c = {}, m = mascara(chave);
+      for (const n in ultima) if (i - ultima[n] < DESCANSO) c[n] = DESCANSO - (i - ultima[n]) + usos[n];
+      const servem = curtas.filter(([n, x]) => !(x & ~m) && L.cabe(n, chave)).map(([n]) => n);
+      for (const n of servem) cabem[n] = (cabem[n] || 0) + 1;
+      for (const n of revezar(servem, (x) => c[x] || 0)) { ultima[n] = i; usos[n] = (usos[n] || 0) + 1; }
+      i++;
+      return c;
+    });
+    return { cansadas, cabem };
+  };
+
   L.montarFase = (mundo, fase) => {
     const chave = L.jornada[mundo][fase], tipo = L.tipoDaFase(mundo, fase), rng = L.sorteador(`fase ${mundo} ${fase}`);
     let tab = L.montarTabuleiro(chave, tipo === 'grandes' ? 4 : 3);
+    const inteiro = tab.palavras.length, cansadas = (agenda ||= fazerAgenda()).cansadas[mundo][fase], cansaco = (n) => cansadas[n] || 0;
+    if (tipo !== 'gemeas') tab = L.montarQuadro(chave, revezar(tab.palavras, cansaco), tab.minimo); // as gêmeas precisam das famílias inteiras
     const t = tab.palavras.length, d = { tipo, ...L.DESAFIOS[tipo] };
     if (tipo === 'curinga') {
       // Cinco palavras a mais, cada uma pedindo ao curinga uma letra diferente.
@@ -148,10 +180,11 @@
     }
     if (tipo === 'visita') {
       // A letra que traz umas oito palavras: nem visita à toa, nem multidão.
-      const ganho = (l) => L.montarTabuleiro(chave + l).palavras.length - t;
+      const ganho = (l) => L.montarTabuleiro(chave + l).palavras.length - inteiro;
       const [[letra]] = [...'abcdefghijlmnopqrstuvxz'].map((l) => [l, Math.abs(ganho(l) - 8)]).sort((a, b) => a[1] - b[1]);
       Object.assign(d, { base: chave, letra, chega: Math.max(3, Math.ceil(t * 0.4)) });
-      tab = L.montarQuadro(chave + letra, L.montarTabuleiro(chave + letra).palavras, 3, chave.length);
+      const novas = L.montarTabuleiro(chave + letra).palavras.filter((n) => !L.cabe(n, chave));
+      tab = L.montarQuadro(chave + letra, [...tab.palavras, ...revezar(novas, cansaco)], 3, chave.length);
     }
     if (tipo === 'intrusa') {
       // Uma consoante que forma pouca coisa com as outras, sem ser sempre a mais esquisita.
@@ -196,9 +229,13 @@
     d.presentes = L.presentear(tab, d);
     return { tab, desafio: d };
   };
-  // Os outros modos: só as letras, sem variação.
+  // Os outros modos: só as letras, sem variação. Ali não há fase anterior: as curtas que cabem em muito quadro entram em uns e
+  // em outros não, por sorteio fixo das letras, para o Desafio do dia sair igual para todos.
+  const CABE_MUITO = 10; // das 96 fases
   L.montarLivre = (palavra) => {
-    const tab = L.montarTabuleiro(palavra), desafio = { tipo: 'classica' };
+    const { cabem } = (agenda ||= fazerAgenda());
+    const cansaco = (n) => { const sorte = L.sorteador(`reveza ${palavra} ${n}`)(); return sorte * (cabem[n] || 0) > CABE_MUITO ? sorte : 0; };
+    const tab = L.montarQuadro(palavra, revezar(L.montarTabuleiro(palavra).palavras, cansaco)), desafio = { tipo: 'classica' };
     return { tab, desafio: { ...desafio, presentes: L.presentear(tab, desafio) } };
   };
 

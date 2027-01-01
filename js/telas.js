@@ -205,7 +205,7 @@ ${r('fogo', 'mar', 'Acerte em sequência para subir o <b>combo</b>. Usar todas a
 ${r('lapis', 'mar', 'Verbo só vale no <b>infinitivo</b>: cantar vale, cantou não. Plural e feminino valem.')}
 ${r('diamante', 'roxo', 'Na Jornada, o desenho no canto da fase avisa que ela tem uma <b>variação</b>: balões, raspadinha, macaco ladrão… No fim de cada mundo tem um <b>chefão</b>!')}
 ${r('balao', 'mar', 'Cada palavra dá sementes, que compram dicas: <b>letras</b> ao acaso (quanto maior o quadro, mais letras) ou uma <b>charada</b>, em que o Lero descreve uma palavra que falta.')}
-${r('enviar', 'folha', 'Acento e cedilha não contam: C vale Ç, A vale Ã. Palavra rara que não está no quadro vira bônus.')}
+${r('enviar', 'folha', 'Acento e cedilha não contam: C vale Ç, A vale Ã. Palavra que vale mas não está no quadro vira bônus.')}
 <div class="botoes"><button class="bt" data-acao="fechar">Entendi</button></div>`, { aoFechar: depois });
   };
 })();

@@ -35,6 +35,9 @@
   // Palavras-alvo que só precisam de uma letra a mais: as que o curinga completa.
   L.quaseCabem = (letras, de, ate) => [...alvos.keys()].filter((n) => n.length >= de && n.length <= ate && L.descobertas(n, letras).length === 1);
 
+  // As de 3 e 4 letras, que cabem em muitos quadros.
+  L.curtas = [...alvos.keys()].filter((n) => n.length < 5);
+
   // Todas as palavras-alvo que dá para formar, das curtas às longas, em ordem alfabética.
   L.montarTabuleiro = (letras, minimo = 3) => {
     const c = contar(letras);
