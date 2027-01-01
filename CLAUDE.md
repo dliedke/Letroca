@@ -14,7 +14,7 @@ Jogo de formar palavras em português do Brasil, com o papagaio Lero. HTML, CSS 
 ## Comandos
 
 - Testes: `node --test testes/*.test.js`
-- Rodar: abra `Letroca.slnx` no Visual Studio 2026 e tecle F5, ou `dotnet run`. Sobe em http://localhost:5080.
+- Rodar: abra `Letroca.slnx` no Visual Studio 2026 e tecle F5, ou `dotnet run`. Sobe em http://localhost:5080. Sem o .NET, `npx serve` ou abrir o `index.html` também serve, mas o login com Google só funciona na porta 5080.
 
 `Letroca.csproj`, `Program.cs` e `Properties/` são só um servidor de arquivos para desenvolver (.NET 11). Nada do jogo depende deles.
 
@@ -28,10 +28,22 @@ Scripts clássicos, não módulos. Cada arquivo é uma função imediata que pen
 - `app.js` cuida das rotas pelo `#` da URL; `L.telas[rota]` desenha cada tela.
 - `jogo.js` tem a partida dos quatro modos: `jornada`, `diario`, `relogio` e `treino`.
 
+| Arquivo | O que guarda |
+| --- | --- |
+| `js/nucleo.js` | regras: tabuleiro, pontos, níveis, sorteios |
+| `js/conteudo.js` | mundos, missões, medalhas e lojinha |
+| `js/desafios.js` | variações das fases e chefões |
+| `js/musicas.js` | acordes e melodias das músicas |
+| `js/estado.js` | progresso salvo e mescla entre aparelhos |
+| `js/google.js` | login com Google e progresso no Google Drive |
+| `js/jogo.js`, `js/telas.js`, `js/interface.js` | partida, telas e janelas |
+| `js/som.js`, `js/arte.js` | efeitos, música tocando e desenhos |
+| `dados/` | dicionário, fases e descrições da dica Charada |
+
 ## Cuidados
 
 - **Palavras**: por dentro circulam sem acento e em minúsculas (`L.normalizar`). Para mostrar ou falar, use `L.escrever(n)`.
-- **Dicionário** (`dados/palavras.js`): uma linha por tamanho, em ordem alfabética (`alvos` de 3 a 10 letras, `bonus` de 3 a 8) e sem repetição entre `alvos` e `bonus`. `alvos` são exigidas no quadro; `bonus` só dão prêmio. **Conjugação de verbo não entra**: só o infinitivo e as formas que também são substantivo, adjetivo ou outra palavra (`canto`, `casa`, `cansado`).
+- **Dicionário** (`dados/palavras.js`): uma linha por tamanho, em ordem alfabética (`alvos` de 3 a 10 letras, `bonus` de 3 a 8) e sem repetição entre `alvos` e `bonus`. `alvos` são exigidas no quadro; `bonus` só dão prêmio. As contagens se ajustam sozinhas. **Conjugação de verbo não entra**: só o infinitivo e as formas que também são substantivo, adjetivo ou outra palavra (`canto`, `casa`, `cansado`).
 - **Revezamento das curtas** (`revezar` em `js/desafios.js`): palavra de 3 ou 4 letras cabe em muito quadro, e antes "ira" saía em 21 das 96 fases. Quem acabou de sair em uma fase descansa nas 12 seguintes e ali vale como bônus. Fica sempre pelo menos metade das que cabem, e a fase `gemeas` não reveza. Nos outros modos vale um sorteio fixo pelas letras. Por isso `L.montarTabuleiro` dá todas as palavras que cabem, e o quadro de verdade vem de `L.montarFase` e `L.montarLivre`. Palavra nova deve ser conhecida de qualquer pessoa: mais variedade de 3 e 4 letras foi pedido de quem joga.
 - **Variações das fases**: uma por fase em `LETROCA_FASES.desafios`, com os tipos em `L.DESAFIOS` e a montagem em `L.montarFase` (`js/desafios.js`). A fase 12 de cada mundo é sempre `chefao`. Fase `adivinha` precisa de charada em `LETROCA_FASES.charadas`. Os tipos com meta gravam `m: 1` ao pagar: trocar o tipo de uma fase já paga por outro com meta a deixa como cumprida. Nenhuma pode travar o avanço: estrela vem só das palavras do quadro.
 - **Tamanho das palavras-chave**: até 10 letras. Elas crescem ao longo de cada mundo, da fase 1 à 12: de uma fase para a outra o tamanho fica igual ou aumenta uma letra, no máximo 4 fases seguidas com o mesmo tamanho, e a do chefão é a maior do mundo. As de 9 e 10 letras só existem no dicionário para isso. Mais que 10 não cabe na faixa da palavra escrita no celular.

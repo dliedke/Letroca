@@ -52,28 +52,6 @@ Toque nas letras ou digite. No teclado: <kbd>Enter</kbd> envia, <kbd>Espaço</kb
 
 O progresso fica guardado no navegador. Para jogar em mais de um aparelho, entre com o Google na tela inicial ou no perfil (toque no seu nível): o jogo junta os progressos e fica com o melhor de cada um. Ele é salvo numa pasta escondida do seu Google Drive, e o jogo não vê seus outros arquivos.
 
-## Para mexer no código
-
-HTML, CSS e JavaScript, sem etapa de build. Baixe e abra o `index.html`, ou sirva a pasta com `npx serve`. No Visual Studio 2026, abra `Letroca.slnx` e tecle F5 (precisa do .NET 11; ele só serve a pasta, o jogo não usa .NET).
-
-| Pasta | O que guarda |
-| --- | --- |
-| `js/nucleo.js` | regras: tabuleiro, pontos, níveis, sorteios |
-| `js/conteudo.js` | mundos, missões, medalhas e lojinha |
-| `js/desafios.js` | variações das fases e chefões |
-| `js/musicas.js` | acordes e melodias das músicas |
-| `js/estado.js` | progresso salvo e mescla entre aparelhos |
-| `js/google.js` | login com Google e progresso no Google Drive |
-| `js/jogo.js`, `js/telas.js`, `js/interface.js` | partida, telas e janelas |
-| `js/som.js`, `js/arte.js` | efeitos, música tocando e desenhos |
-| `dados/` | dicionário, fases e descrições da dica Charada |
-
-Faltou uma palavra, ou sobrou alguma? Edite `dados/palavras.js`: `alvos` são as exigidas, `bonus` as que só dão prêmio. As contagens se ajustam sozinhas. As fases e suas variações ficam em `dados/fases.js`.
-
-Testes: `node --test testes/*.test.js`
-
-Ao publicar uma mudança, aumente o número em `CACHE` no `sw.js`.
-
 ## Créditos
 
 - Ideia do jogo: **Carlyn Kerr**
